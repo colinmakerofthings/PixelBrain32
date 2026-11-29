@@ -1,4 +1,4 @@
-# 🧠✨ PixelBrain32
+# PixelBrain32
 
 > A small brain for addressable LEDs.
 
@@ -18,11 +18,14 @@ checks below are complete.** Keep the project files, library tables, custom symb
 Open the PCB in KiCad and select **View > 3D Viewer** to explore it. The other components use KiCad's standard 3D library.
 [View the bare-board preview](hardware/PixelBrain32-draft-preview.png); components are not shown.
 
-The compact draft is **100 x 65 mm**, down from 152 x 98 mm (about **56% less board area**).
+The compact draft is **99 x 63 mm**, a further **4% smaller** than the previous 100 x 65 mm layout and about
+**58% less board area** than the original 152 x 98 mm layout.
 The ESP32 is rotated so its USB connector faces the left board edge; the screw terminals face the right edge.
 There are three M3 mounting holes and a provisional two-layer copper keepout around and beyond the ESP32 antenna.
-The stackup specifies **white solder mask and black silkscreen on both sides**. Select those colors explicitly
-when ordering from a PCB manufacturer; Gerber files alone do not communicate solder-mask or silkscreen colors.
+The stackup specifies **black solder mask and white silkscreen on both sides**. The bold project URL is exposed
+front-layer copper with an ENIG finish for a metallic-gold appearance; its matching solder-mask opening is included.
+A white silkscreen version of the supplied logo artwork is placed in the open central area.
+Select ENIG and the black/white colors explicitly when ordering; Gerber files alone do not communicate those choices.
 The silkscreen date uses KiCad's `${CURRENT_DATE}` variable, so it shows the date the Gerbers or render were
 generated; it does not change when the file is saved.
 
@@ -33,8 +36,8 @@ The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered
 - Two push buttons: GPIO33 toggles the lights; GPIO32 adjusts brightness.
 - A 1000 uF bulk capacitor and a separately fused ESP32/buffer supply.
 
-The PCB was checked with KiCad 9.0.7: electrical rules and PCB rules reported no violations, unconnected items, or
-schematic/PCB parity issues. **Those checks do not establish current capacity, safe wiring, physical fit, or correct
+KiCad 9.0.7 DRC and schematic-parity checks for the resized PCB reported zero rule violations, zero unconnected items,
+and zero parity issues. **Those checks do not establish current capacity, safe wiring, physical fit, or correct
 operation.**
 
 ### Critical checks before fabrication
