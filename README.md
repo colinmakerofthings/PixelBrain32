@@ -2,128 +2,142 @@
 
 > A small brain for addressable LEDs.
 
-PixelBrain32 is a personal ESP32-based controller for addressable LED strips, designed for use with ESPHome and Home Assistant.
+PixelBrain32 is an ESP32-based controller for addressable LED strips, designed for use with ESPHome and Home Assistant.
 
-It's a small custom PCB that powers an ESP32 from the same 5 V supply as the LEDs, provides proper signal conditioning
-for WS2812-style strips, and exposes a physical button for local control.
+## Hardware status: draft
 
----
+The [KiCad 9 project](hardware/PixelBrain32.kicad_pro) contains an editable
+[schematic](hardware/PixelBrain32.kicad_sch) and [PCB layout](hardware/PixelBrain32.kicad_pcb).
+**This is a draft, not a fabrication-ready or safety-certified design. Do not order or energize the board until the
+checks below are complete.** Keep the project files, library tables, custom symbol library, footprint folder, and
+3D model folder together.
 
-## Features
+![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
 
-- ESP32 dev board (socketed / swappable)
-- Single 5 V power input for ESP32 and LED strip
-- Designed for WS2812B / NeoPixel-compatible LEDs
-- Proper LED data conditioning:
-  - Series resistor
-  - Bulk power smoothing capacitor for LED inrush current
-- Two physical push buttons for local control:
-  - SW1 (GPIO33): toggle on/off
-  - SW2 (GPIO32): short press = brightness up, hold = brightness down
-- Screw terminals for high-current LED connections
-- Simple, reliable, and ESPHome-friendly
+*Illustration only: the ESP32 and fuse models are approximate, not verified for physical fit.*
+Open the PCB in KiCad and select **View > 3D Viewer** to explore it. The other components use KiCad's standard 3D library.
+[View the bare-board preview](hardware/PixelBrain32-draft-preview.png); components are not shown.
 
----
+The compact draft is **100 x 65 mm**, down from 152 x 98 mm (about **56% less board area**).
+The ESP32 is rotated so its USB connector faces the left board edge; the screw terminals face the right edge.
+There are three M3 mounting holes and a provisional two-layer copper keepout around and beyond the ESP32 antenna.
+The stackup specifies **white solder mask and black silkscreen on both sides**. Select those colors explicitly
+when ordering from a PCB manufacturer; Gerber files alone do not communicate solder-mask or silkscreen colors.
+The silkscreen date uses KiCad's `${CURRENT_DATE}` variable, so it shows the date the Gerbers or render were
+generated; it does not change when the file is saved.
 
-## Hardware Overview
+The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered at both ends:
 
-| Component   | Details                          |
-|-------------|----------------------------------|
-| MCU         | ESP32 DevKit (plug-in headers)   |
-| LED Power   | External 5 V PSU                 |
-| LED Data    | 3.3 V direct drive               |
-| Control     | ESPHome + Home Assistant         |
-| Form factor | Custom PCB                       |
+- One 5 V DC input and two separately fused LED power feeds.
+- An SN74AHCT125N buffer translates ESP32 GPIO16 data to 5 V, with a 330 ohm series resistor.
+- Two push buttons: GPIO33 toggles the lights; GPIO32 adjusts brightness.
+- A 1000 uF bulk capacitor and a separately fused ESP32/buffer supply.
 
----
+The PCB was checked with KiCad 9.0.7: electrical rules and PCB rules reported no violations, unconnected items, or
+schematic/PCB parity issues. **Those checks do not establish current capacity, safe wiring, physical fit, or correct
+operation.**
 
-## Power & Safety Notes
+### Critical checks before fabrication
 
-- LED strips are powered directly from the external 5 V PSU
-- ESP32 is powered from the same 5 V rail via its onboard regulator
-- Bulk capacitance is used to protect LEDs from inrush current
-- High-current paths are routed separately from logic signals
+1. Measure the actual ESP32 board and confirm every connected pin against its labels/datasheet. The provisional
+   footprint assumes 15 pins per row, 2.54 mm pin pitch, and **25.4 mm between row centers**. Verify the USB end,
+   VIN, GND, GPIO16, GPIO32, and GPIO33 positions; similar-looking 30-pin boards can differ.
+2. Verify the ESP32 antenna clearance, board overhang, USB access, socket height, button access, mounting holes,
+   enclosure, and all component footprints against the actual parts.
+3. Have the power routing, fuse selection, connectors, wiring, strip copper and fault paths reviewed for the intended
+   installation. The draft uses two layers, with 5 mm input/bus traces and 3 mm LED branch traces; evaluate these
+   assuming at least 1 oz (35 um) copper, **including pad necks and through-hole connections**. Trace width and a clean
+   DRC are not an ampacity or thermal certification.
+4. Verify the ESP32 VIN and 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage. D1 drops voltage
+   before VIN; the actual dev board's regulator may need more headroom.
 
----
+## Connections
+
+The two outputs are for **opposite ends of the same strip**, not two independently controlled strips:
+
+| Terminal | Pin | Connection |
+|----------|-----|------------|
+| J1, power input | 1 | Regulated 5 V DC positive |
+| J1, power input | 2 | Supply ground |
+| J2, LED start | 1 / 2 / 3 | Strip input end: 5 V / ground / data in |
+| J3, LED end | 1 / 2 | Strip far end: 5 V / ground |
+
+Use the strip's data-direction arrows: J2 data goes to the first LED's **DIN**, not the far-end data output. Both
+power feeds must come from this same supply. Check the actual pin numbers and polarity rather than relying on wire
+colors.
+
+```text
+5 V supply --> J1.1 --> F1 7.5 A --> + --> F2 4 A --> J2.1 --> strip start 5 V
+                                     + --> F3 4 A --> J3.1 --> strip end 5 V
+                                     + --> F4 1 A --> buffer VCC
+                                                   + --> D1 --> ESP32 VIN
+Supply ground --> J1.2 --> J2.2, J3.2, buffer ground and ESP32 ground
+ESP32 GPIO16 --> SN74AHCT125N --> R1 330 ohm --> J2.3 --> strip DIN
+```
+
+### Power and safety
+
+- At the strip's advertised maximum of 0.3 W per LED, 90 LEDs can draw approximately **27 W / 5.4 A**, plus the
+  ESP32 and other losses. Actual current and the division between the two feeds vary. The strip manufacturer advises
+  against prolonged full-brightness mixed white; follow its thermal and mounting guidance.
+- A possible supply is the enclosed [PowerPax SW3100B](https://www.farnell.com/datasheets/3681049.pdf), rated
+  5 V / 10 A. It has a **4-pin DIN output**, not a barrel plug: obtain a compatible lead and connector rated for
+  the current and verify the manufacturer's pinout and polarity. Its specified overcurrent protection can be as high
+  as 180% of its rating; do not rely on it alone to protect downstream wiring.
+- The proposed F1 7.5 A, F2/F3 4 A, and F4 1 A MINI blade fuses are **preliminary**, not approved values. Size the
+  fuses using the actual load, ambient temperature, fuse time-current curves, and the weakest conductor, connector,
+  strip copper and component in each fault path. The current may not split evenly between strip ends.
+- F1 cannot protect the supply cable upstream of the PCB. Fit appropriately rated overcurrent protection as close as
+  practicable to the supply's output connector, and size the whole cable and connector path for that protection.
+  Protection after the supply's molded lead cannot protect that lead; confirm its rating and built-in protection too.
+  For planning short copper power leads, 16 AWG is a starting point, not a substitute for checking the installation,
+  insulation, temperature, voltage drop, connector ratings and fuse behavior. Verify or upgrade the strip's factory
+  leads and connectors; do not assume they can carry the full load.
+- Both ends can feed the same strip. If one LED fuse opens, the other end can still energize it; parallel fault paths
+  and thin strip traces are not automatically protected by a 4 A fuse. Disconnect power before servicing.
+- There is **no reverse-polarity protection**. Check J1 polarity and the electrolytic capacitor's polarity before
+  connecting power. Do not connect mains voltage to the PCB.
+- **Never connect USB and the external 5 V supply at the same time.** For USB programming, disconnect the external
+  supply and all strip connections first. D1 reduces backfeeding toward the LED rail; it is not a power-source
+  interlock and does not make simultaneous USB/external operation safe. The buffer is unpowered during USB-only use,
+  so no strip output is expected; use the specified TI SN74AHCT125N rather than assuming any 125-family substitute
+  has the same unpowered-input behavior.
+
+After review, use a current-limited bench supply for initial tests. With the ESP32 and strip disconnected, check for
+shorts and verify connector and diode polarity. Then check the ESP32 supply, buffered signal and both fused outputs
+before attaching a strip. Validate voltage drop, fuse current sharing and temperatures with the actual installation;
+stop if anything overheats or behaves unexpectedly.
+
+## Components
+
+All values and selections are provisional and must be checked against the exact parts:
+
+| Reference | Component | Draft selection |
+|-----------|-----------|-----------------|
+| J1, J3 | Two-position screw terminals | Phoenix MKDS 3 style, 5.08 mm pitch |
+| J2 | Three-position screw terminal | Phoenix MKDS 3 style, 5.08 mm pitch |
+| F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; 7.5 A, 4 A, 4 A and 1 A respectively |
+| U1 | Quad buffer | TI SN74AHCT125N, DIP-14 |
+| U2 | Controller | 30-pin ESP32 dev board in two 15-pin sockets; footprint unverified |
+| D1 | Schottky diode | 1N5817, DO-41; cathode toward ESP32 VIN |
+| C1 | Polarized capacitor | 1000 uF, at least 10 V; 10 mm diameter, 5 mm lead spacing |
+| C2 | Buffer decoupling capacitor | 100 nF, 5 mm lead spacing |
+| C3, C4 | Button capacitors | 100 nF each, 5 mm lead spacing |
+| R1 | Data series resistor | 330 ohm |
+| R2 | GPIO16 pulldown | 10 kohm |
+| SW1, SW2 | Normally open momentary switches | 6 mm through-hole tactile switches |
+| H1–H3 | Mounting holes | Three M3 clearance holes, 3.2 mm |
+
+## ESPHome configuration
+
+See [pixelbrain32.yaml](pixelbrain32.yaml). It currently defaults to 60 LEDs. Set `num_leds` to the actual count;
+for example, 1.5 m, 2 m and 3 m at 30 LEDs/m correspond to 45, 60 and 90 LEDs. Changing the count does not make
+the hardware safe for a higher load.
 
 ## Why This Exists
 
-PixelBrain32 exists because:
-
-- I wanted a clean, single-PSU LED controller
-- I didn't want dangling dev boards or breadboards
-- I wanted something reliable, understandable, and repairable
-- I enjoy making things
-
----
-
-## Circuit Diagram
-
-```text
-                          DC Jack (5 V in)
-                               │
-                         +─────┴─────+
-                         │           │
-                        +5V         GND
-                         │           │
-          ───────────────┼───────────┼───────────────────────────
-                         │           │
-                         ├──[1000µF]─┤   (bulk smoothing cap,
-                         │  10 V     │    electrolytic, near
-                         │           │    LED terminal)
-                         │           │
-                         ├───────────┴──────────────> LED GND (screw terminal)
-                         │                            ESP32 GND
-                         │
-                         ├───────────────────────────> LED +5V (screw terminal)
-                         │
-                         ├───────────────────────────> ESP32 VIN (+5V)
-                         │
-ESP32 GPIO ──[330Ω]────────────────────────────────> LED DATA (screw terminal)
-
-Push Button SW1 (Toggle on/off):
-                         +3.3V (internal pull-up via INPUT_PULLUP)
-                               │
-ESP32 GPIO33 ─────────────────┤
-                               │
-                          [Button SW1]
-                               │
-                             GND
-                    (100 nF C3 across button terminals for debounce)
-
-Push Button SW2 (Brightness: short press = up, hold = down):
-                         +3.3V (internal pull-up via INPUT_PULLUP)
-                               │
-ESP32 GPIO32 ─────────────────┤
-                               │
-                          [Button SW2]
-                               │
-                             GND
-                    (100 nF C4 across button terminals for debounce)
-```
-
-### Component Reference
-
-| Reference | Component            | Value / Part          | Notes                                      |
-|-----------|----------------------|-----------------------|--------------------------------------------|
-| J1        | DC Jack              | 5.5 / 2.1 mm barrel   | 5 V power input                            |
-| J2        | Screw terminal (2P)  | —                     | LED +5V and GND output                     |
-| J3        | Screw terminal (1P)  | —                     | LED DATA output                            |
-| C1        | Electrolytic cap     | 1000 µF, 10 V         | Bulk smoothing, near LED terminal          |
-| C3        | Ceramic cap          | 100 nF                | Across SW1 button terminals (debounce)     |
-| C4        | Ceramic cap          | 100 nF                | Across SW2 button terminals (debounce)     |
-| R1        | Resistor             | 330 Ω                 | Series data resistor, ESP32 → LED data     |
-| SW1       | Push button          | Tactile / momentary   | GPIO33, INPUT_PULLUP — toggle on/off       |
-| SW2       | Push button          | Tactile / momentary   | GPIO32, INPUT_PULLUP — brightness control  |
-| U2        | MCU                  | ESP32 DevKit          | Socketed on pin headers                    |
-
----
-
-## ESPHome Configuration
-
-See [pixelbrain32.yaml](pixelbrain32.yaml).
-
----
+PixelBrain32 exists because I wanted a clean, single-supply, repairable LED controller without a dangling dev board
+or breadboard, and I enjoy making things.
 
 ## License
 
