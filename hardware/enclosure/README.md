@@ -18,4 +18,3 @@ does not change the PCB.
 The ESP32 module and component heights are provisional. Measure and compare
 the actual parts before relying on the model for fit. It is a sizing aid, not
 a verified component library model or a complete enclosure design.
-
