@@ -9,10 +9,10 @@ does not change the PCB.
 - `PixelBrain32-component-fit-check.stl` — PCB outline with simple placeholder
   volumes, in millimetres. Import it into a slicer or 3D viewer for sizing.
 
-- PCB: 99 x 63 x 1.6 mm.
+- PCB: 99 x 45.5 x 1.6 mm.
 - The STL uses the KiCad board-only mesh for the board outline and drilled
   holes, then adds simple component-shaped placeholders.
-- The fit-check mesh bounds are approximately 99 x 63 x 18.5 mm. The ESP32
+- The fit-check mesh bounds are approximately 101 x 45.5 x 18.6 mm. The ESP32
   extends slightly beyond the PCB outline in the current provisional layout.
 
 The ESP32 module and component heights are provisional. Measure and compare
