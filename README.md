@@ -21,13 +21,12 @@ Open the PCB in KiCad and select **View > 3D Viewer** to explore it. The other c
 The compact draft is **99 x 63 mm**, a further **4% smaller** than the previous 100 x 65 mm layout and about
 **58% less board area** than the original 152 x 98 mm layout.
 The ESP32 is rotated so its USB connector faces the left board edge; the screw terminals face the right edge.
+All four fuse holders sit in a single column beside the screw terminals.
 There are three M3 mounting holes and a provisional two-layer copper keepout around and beyond the ESP32 antenna.
 The stackup specifies **black solder mask and white silkscreen on both sides**. The bold project URL is exposed
 front-layer copper with an ENIG finish for a metallic-gold appearance; its matching solder-mask opening is included.
 A white silkscreen version of the supplied logo artwork is placed in the open central area.
 Select ENIG and the black/white colors explicitly when ordering; Gerber files alone do not communicate those choices.
-The silkscreen date uses KiCad's `${CURRENT_DATE}` variable, so it shows the date the Gerbers or render were
-generated; it does not change when the file is saved.
 
 The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered at both ends:
 
@@ -36,7 +35,7 @@ The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered
 - Two push buttons: GPIO33 toggles the lights; GPIO32 adjusts brightness.
 - A 1000 uF bulk capacitor and a separately fused ESP32/buffer supply.
 
-KiCad 9.0.7 DRC and schematic-parity checks for the resized PCB reported zero rule violations, zero unconnected items,
+KiCad 9.0.7 DRC and schematic-parity checks for the current PCB reported zero rule violations, zero unconnected items,
 and zero parity issues. **Those checks do not establish current capacity, safe wiring, physical fit, or correct
 operation.**
 
@@ -70,10 +69,10 @@ power feeds must come from this same supply. Check the actual pin numbers and po
 colors.
 
 ```text
-5 V supply --> J1.1 --> F1 7.5 A --> + --> F2 4 A --> J2.1 --> strip start 5 V
-                                     + --> F3 4 A --> J3.1 --> strip end 5 V
-                                     + --> F4 1 A --> buffer VCC
-                                                   + --> D1 --> ESP32 VIN
+5 V supply --> J1.1 --> F1 7.5 A --> + --> F3 4 A --> J2.1 --> strip start 5 V
+                                     + --> F4 4 A --> J3.1 --> strip end 5 V
+                                     + --> F2 1 A --> buffer VCC
+                                                     + --> D1 --> ESP32 VIN
 Supply ground --> J1.2 --> J2.2, J3.2, buffer ground and ESP32 ground
 ESP32 GPIO16 --> SN74AHCT125N --> R1 330 ohm --> J2.3 --> strip DIN
 ```
@@ -87,7 +86,7 @@ ESP32 GPIO16 --> SN74AHCT125N --> R1 330 ohm --> J2.3 --> strip DIN
   5 V / 10 A. It has a **4-pin DIN output**, not a barrel plug: obtain a compatible lead and connector rated for
   the current and verify the manufacturer's pinout and polarity. Its specified overcurrent protection can be as high
   as 180% of its rating; do not rely on it alone to protect downstream wiring.
-- The proposed F1 7.5 A, F2/F3 4 A, and F4 1 A MINI blade fuses are **preliminary**, not approved values. Size the
+- The proposed F1 7.5 A, F2 1 A, and F3/F4 4 A MINI blade fuses are **preliminary**, not approved values. Size the
   fuses using the actual load, ambient temperature, fuse time-current curves, and the weakest conductor, connector,
   strip copper and component in each fault path. The current may not split evenly between strip ends.
 - F1 cannot protect the supply cable upstream of the PCB. Fit appropriately rated overcurrent protection as close as
@@ -119,7 +118,7 @@ All values and selections are provisional and must be checked against the exact 
 |-----------|-----------|-----------------|
 | J1, J3 | Two-position screw terminals | Phoenix MKDS 3 style, 5.08 mm pitch |
 | J2 | Three-position screw terminal | Phoenix MKDS 3 style, 5.08 mm pitch |
-| F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; 7.5 A, 4 A, 4 A and 1 A respectively |
+| F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; 7.5 A, 1 A, 4 A and 4 A respectively |
 | U1 | Quad buffer | TI SN74AHCT125N, DIP-14 |
 | U2 | Controller | 30-pin ESP32 dev board in two 15-pin sockets; footprint unverified |
 | D1 | Schottky diode | 1N5817, DO-41; cathode toward ESP32 VIN |
