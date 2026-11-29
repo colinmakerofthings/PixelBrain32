@@ -47,28 +47,3 @@ binary_sensor:
     on_press:
       then:
         - light.toggle: strip_light
-
-  - platform: gpio
-    pin:
-      number: GPIO32
-      mode: INPUT_PULLUP
-      inverted: true
-    name: "LED Brightness Button"
-    on_multi_click:
-      # Short press → brightness up 25%
-      - timing:
-          - ON for at most 350ms
-          - OFF for at least 50ms
-        then:
-          - light.dim_relative:
-              id: strip_light
-              relative_brightness: 25%
-              transition_length: 300ms
-      # Long press → brightness down 25%
-      - timing:
-          - ON for at least 500ms
-        then:
-          - light.dim_relative:
-              id: strip_light
-              relative_brightness: -25%
-              transition_length: 300ms

@@ -14,14 +14,17 @@ checks below are complete.** Keep the project files, library tables, custom symb
 
 ![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
 
+![Bird's-eye view of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-birds-eye.png)
+
 *Illustration only: the ESP32 and fuse models are approximate, not verified for physical fit.*
 Open the PCB in KiCad and select **View > 3D Viewer** to explore it. The other components use KiCad's standard 3D library.
 [View the bare-board preview](hardware/PixelBrain32-draft-preview.png); components are not shown.
 
-The compact draft is **99 x 63 mm**, a further **4% smaller** than the previous 100 x 65 mm layout and about
-**58% less board area** than the original 152 x 98 mm layout.
-The ESP32 is rotated so its USB connector faces the left board edge; the screw terminals face the right edge.
+The compact draft is **99 x 45.5 mm**, about **31% less board area** than the previous 100 x 65 mm layout and about
+**70% less board area** than the original 152 x 98 mm layout. The ESP32 USB connector faces the fuse column; the
+screw terminals face the right edge.
 All four fuse holders sit in a single column beside the screw terminals.
+The brightness button and its GPIO32 circuit have been removed; only the GPIO33 toggle button remains.
 There are three M3 mounting holes and a provisional two-layer copper keepout around and beyond the ESP32 antenna.
 The stackup specifies **black solder mask and white silkscreen on both sides**. The bold project URL is exposed
 front-layer copper with an ENIG finish for a metallic-gold appearance; its matching solder-mask opening is included.
@@ -32,7 +35,7 @@ The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered
 
 - One 5 V DC input and two separately fused LED power feeds.
 - An SN74AHCT125N buffer translates ESP32 GPIO16 data to 5 V, with a 330 ohm series resistor.
-- Two push buttons: GPIO33 toggles the lights; GPIO32 adjusts brightness.
+- One push button: GPIO33 toggles the lights.
 - A 1000 uF bulk capacitor and a separately fused ESP32/buffer supply.
 
 KiCad 9.0.7 DRC and schematic-parity checks for the current PCB reported zero rule violations, zero unconnected items,
@@ -43,10 +46,15 @@ operation.**
 
 1. Measure the actual ESP32 board and confirm every connected pin against its labels/datasheet. The provisional
    footprint assumes 15 pins per row, 2.54 mm pin pitch, and **25.4 mm between row centers**. Verify the USB end,
-   VIN, GND, GPIO16, GPIO32, and GPIO33 positions; similar-looking 30-pin boards can differ.
+   VIN, GND, GPIO16, and GPIO33 positions; similar-looking 30-pin boards can differ.
 2. Verify the ESP32 antenna clearance, board overhang, USB access, socket height, button access, mounting holes,
    enclosure, and all component footprints against the actual parts.
-3. Have the power routing, fuse selection, connectors, wiring, strip copper and fault paths reviewed for the intended
+3. The selected YIXISI terminal-block listing specifies 5 mm pitch and 8 A. The PCB footprint is 5.08 mm pitch,
+   with 1.3 mm drill holes; verify that the actual pins fit before soldering. J1 carries the combined load, so its
+   listed 8 A rating has limited margin relative to the provisional 7.5 A input fuse. Fuse ratings alone do not
+   guarantee a maximum current under all conditions. Verify the block's rating, wire size, temperature rise, and
+   fuse time-current behavior under the intended load; use a suitably higher-rated input connector if needed.
+4. Have the power routing, fuse selection, connectors, wiring, strip copper and fault paths reviewed for the intended
    installation. The draft uses two layers, with 5 mm input/bus traces and 3 mm LED branch traces; evaluate these
    assuming at least 1 oz (35 um) copper, **including pad necks and through-hole connections**. Trace width and a clean
    DRC are not an ampacity or thermal certification.
@@ -116,18 +124,18 @@ All values and selections are provisional and must be checked against the exact 
 
 | Reference | Component | Draft selection |
 |-----------|-----------|-----------------|
-| J1, J3 | Two-position screw terminals | Phoenix MKDS 3 style, 5.08 mm pitch |
-| J2 | Three-position screw terminal | Phoenix MKDS 3 style, 5.08 mm pitch |
+| J1, J3 | Two-position screw terminals | YIXISI PCB-mount blocks, 5 mm pitch, listing specifies 8 A |
+| J2 | Three-position screw terminal | YIXISI PCB-mount block, 5 mm pitch, listing specifies 8 A |
 | F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; 7.5 A, 1 A, 4 A and 4 A respectively |
 | U1 | Quad buffer | TI SN74AHCT125N, DIP-14 |
 | U2 | Controller | 30-pin ESP32 dev board in two 15-pin sockets; footprint unverified |
 | D1 | Schottky diode | 1N5817, DO-41; cathode toward ESP32 VIN |
 | C1 | Polarized capacitor | 1000 uF, at least 10 V; 10 mm diameter, 5 mm lead spacing |
 | C2 | Buffer decoupling capacitor | 100 nF, 5 mm lead spacing |
-| C3, C4 | Button capacitors | 100 nF each, 5 mm lead spacing |
+| C3 | Button debounce capacitor | 100 nF, 5 mm lead spacing |
 | R1 | Data series resistor | 330 ohm |
 | R2 | GPIO16 pulldown | 10 kohm |
-| SW1, SW2 | Normally open momentary switches | 6 mm through-hole tactile switches |
+| SW1 | Normally open momentary switch | 6 mm through-hole tactile switch |
 | H1–H3 | Mounting holes | Three M3 clearance holes, 3.2 mm |
 
 ## ESPHome configuration
