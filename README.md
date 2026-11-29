@@ -58,7 +58,7 @@ operation.**
    installation. The draft uses two layers, with 5 mm input/bus traces and 3 mm LED branch traces; evaluate these
    assuming at least 1 oz (35 um) copper, **including pad necks and through-hole connections**. Trace width and a clean
    DRC are not an ampacity or thermal certification.
-4. Verify the ESP32 VIN and 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage. D1 drops voltage
+5. Verify the ESP32 VIN and 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage. D1 drops voltage
    before VIN; the actual dev board's regulator may need more headroom.
 
 ## Connections
