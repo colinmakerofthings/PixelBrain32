@@ -947,7 +947,7 @@
 		(at 80 45 180)
 		(descr "fuse holder, car blade fuse mini, http://www.keyelco.com/product-pdf.cfm?p=306")
 		(tags "car blade fuse mini")
-		(property "Reference" "F3"
+		(property "Reference" "F4"
 			(at 4.96 -2.67 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1423,11 +1423,11 @@
 	(footprint "Fuse:Fuseholder_Blade_Mini_Keystone_3568"
 		(layer "F.Cu")
 		(uuid "792a2bd4-18b5-4a2b-84b2-bc951443f05b")
-		(at 48 42)
+		(at 80 22 180)
 		(descr "fuse holder, car blade fuse mini, http://www.keyelco.com/product-pdf.cfm?p=306")
 		(tags "car blade fuse mini")
-		(property "Reference" "F4"
-			(at 4.96 -2.67 0)
+		(property "Reference" "F2"
+			(at 4.96 -2.67 180)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "0b611ab0-e642-4b3d-91de-ac532a68a22e")
@@ -1439,7 +1439,7 @@
 			)
 		)
 		(property "Value" "1A MINI"
-			(at 4.96 6.07 0)
+			(at 4.96 6.07 180)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "12ba291a-cb9c-4892-81b6-baeb153d64b7")
@@ -1451,7 +1451,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1464,7 +1464,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -1479,54 +1479,14 @@
 		(path "/16e3956c-a0ea-5170-8f24-caa70607ecc3")
 		(attr through_hole)
 		(fp_line
-			(start -3.14 -1.77)
-			(end -3.14 5.17)
+			(start 13.06 5.17)
+			(end 13.06 -1.77)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "2852d65d-63da-4e73-b880-432c4f2aa203")
-		)
-		(fp_line
-			(start -3.14 5.17)
-			(end 13.06 5.17)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f2312f38-a104-43ae-9587-965c97868730")
-		)
-		(fp_line
-			(start 3.36 -0.3)
-			(end 6.56 -0.3)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "f3c2402a-dd6f-4213-984a-07ab87cc343c")
-		)
-		(fp_line
-			(start 4.21 1.7)
-			(end 5.71 1.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "adf36fd4-1623-4ba0-a013-bbbcd28e42a6")
-		)
-		(fp_line
-			(start 6.56 3.7)
-			(end 3.36 3.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "3e5d3af8-b850-4329-acd4-667a0dc5ad5e")
+			(uuid "1ad1f57a-a970-49fc-a954-2ac884a12c4a")
 		)
 		(fp_line
 			(start 13.06 -1.77)
@@ -1539,44 +1499,54 @@
 			(uuid "e7069d28-2fde-4d2a-9953-7644beacc42a")
 		)
 		(fp_line
-			(start 13.06 5.17)
-			(end 13.06 -1.77)
+			(start 6.56 3.7)
+			(end 3.36 3.7)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "1ad1f57a-a970-49fc-a954-2ac884a12c4a")
+			(uuid "3e5d3af8-b850-4329-acd4-667a0dc5ad5e")
 		)
 		(fp_line
-			(start -3.29 -1.92)
-			(end -3.29 5.32)
+			(start 4.21 1.7)
+			(end 5.71 1.7)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "08e80f7c-b4e0-4bc2-9c85-7091baf55f46")
+			(layer "F.SilkS")
+			(uuid "adf36fd4-1623-4ba0-a013-bbbcd28e42a6")
 		)
 		(fp_line
-			(start -3.29 5.32)
-			(end 13.21 5.32)
+			(start 3.36 -0.3)
+			(end 6.56 -0.3)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "7ca5069f-85f9-4a62-9ad7-4251208b5707")
+			(layer "F.SilkS")
+			(uuid "f3c2402a-dd6f-4213-984a-07ab87cc343c")
 		)
 		(fp_line
-			(start 13.21 -1.92)
-			(end -3.29 -1.92)
+			(start -3.14 5.17)
+			(end 13.06 5.17)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "b316f41e-d294-438e-a0c2-aa5bdd3d7f39")
+			(layer "F.SilkS")
+			(uuid "f2312f38-a104-43ae-9587-965c97868730")
+		)
+		(fp_line
+			(start -3.14 -1.77)
+			(end -3.14 5.17)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2852d65d-63da-4e73-b880-432c4f2aa203")
 		)
 		(fp_line
 			(start 13.21 5.32)
@@ -1589,24 +1559,44 @@
 			(uuid "ac4520e9-944a-465b-9e74-b99005ce1b3c")
 		)
 		(fp_line
-			(start -3.04 -1.67)
-			(end -3.04 5.07)
+			(start 13.21 -1.92)
+			(end -3.29 -1.92)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "3c88d43a-be6e-4c08-98bf-e3ba9dc2a3ba")
+			(layer "F.CrtYd")
+			(uuid "b316f41e-d294-438e-a0c2-aa5bdd3d7f39")
 		)
 		(fp_line
-			(start -3.04 5.07)
-			(end 12.96 5.07)
+			(start -3.29 5.32)
+			(end 13.21 5.32)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "7ca5069f-85f9-4a62-9ad7-4251208b5707")
+		)
+		(fp_line
+			(start -3.29 -1.92)
+			(end -3.29 5.32)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "08e80f7c-b4e0-4bc2-9c85-7091baf55f46")
+		)
+		(fp_line
+			(start 12.96 5.07)
+			(end 12.96 -1.67)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "9b697557-2ffc-4163-b7de-6fa2aa282968")
+			(uuid "e4d191e0-f012-430d-bdbc-4b1e337d999a")
 		)
 		(fp_line
 			(start 12.96 -1.67)
@@ -1619,17 +1609,27 @@
 			(uuid "a86601df-4839-4bd8-94a9-df343d01b313")
 		)
 		(fp_line
-			(start 12.96 5.07)
-			(end 12.96 -1.67)
+			(start -3.04 5.07)
+			(end 12.96 5.07)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "e4d191e0-f012-430d-bdbc-4b1e337d999a")
+			(uuid "9b697557-2ffc-4163-b7de-6fa2aa282968")
+		)
+		(fp_line
+			(start -3.04 -1.67)
+			(end -3.04 5.07)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3c88d43a-be6e-4c08-98bf-e3ba9dc2a3ba")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 4.96 1.7 0)
+			(at 4.96 1.7 180)
 			(layer "F.Fab")
 			(uuid "dd8d0245-7937-4a10-9bda-abeadc58d31e")
 			(effects
@@ -1640,7 +1640,7 @@
 			)
 		)
 		(pad "1" thru_hole circle
-			(at 0 0)
+			(at 0 0 180)
 			(size 2.78 2.78)
 			(drill 1.78)
 			(layers "*.Cu" "*.Mask")
@@ -1649,7 +1649,7 @@
 			(uuid "5ea67a7f-c37d-4a01-b4f7-764b8db84b7e")
 		)
 		(pad "1" thru_hole circle
-			(at 0 3.4)
+			(at 0 3.4 180)
 			(size 2.78 2.78)
 			(drill 1.78)
 			(layers "*.Cu" "*.Mask")
@@ -1658,7 +1658,7 @@
 			(uuid "708eeb2c-9352-4027-81de-3dd3bdd9b658")
 		)
 		(pad "2" thru_hole circle
-			(at 9.92 0)
+			(at 9.92 0 180)
 			(size 2.78 2.78)
 			(drill 1.78)
 			(layers "*.Cu" "*.Mask")
@@ -1667,7 +1667,7 @@
 			(uuid "07477ed3-e3c4-4c1e-8973-f2196a88c620")
 		)
 		(pad "2" thru_hole circle
-			(at 9.92 3.4)
+			(at 9.92 3.4 180)
 			(size 2.78 2.78)
 			(drill 1.78)
 			(layers "*.Cu" "*.Mask")
@@ -1705,7 +1705,7 @@
 		(at 80 32 180)
 		(descr "fuse holder, car blade fuse mini, http://www.keyelco.com/product-pdf.cfm?p=306")
 		(tags "car blade fuse mini")
-		(property "Reference" "F2"
+		(property "Reference" "F3"
 			(at 4.96 -2.67 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11605,7 +11605,7 @@
 			)
 		)
 	)
-	(gr_text "F3 4A"
+	(gr_text "F4 4A"
 		(at 76 37.5 0)
 		(layer "F.SilkS")
 		(uuid "07371a83-2ee2-47ab-ad03-6c795a534f47")
@@ -11682,32 +11682,10 @@
 			)
 		)
 	)
-	(gr_text "${CURRENT_DATE}"
-		(at 55 27 0)
-		(layer "F.SilkS")
-		(uuid "4b0f3c1e-7a52-4d0e-9c61-2f8a5e9d1a02")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
 	(gr_text "-"
 		(at 86 39.92 0)
 		(layer "F.SilkS")
 		(uuid "4d73c379-8997-4fa3-b85b-17f202c6744a")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "DRAFT"
-		(at 55 18 0)
-		(layer "F.SilkS")
-		(uuid "641a3918-da59-4b12-858e-499e31335152")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -11737,8 +11715,8 @@
 			)
 		)
 	)
-	(gr_text "F4 1A"
-		(at 52 38.2 0)
+	(gr_text "F2 1A"
+		(at 76 15.3 0)
 		(layer "F.SilkS")
 		(uuid "77477d63-13ae-4192-a6cf-d35ad038d2f3")
 		(effects
@@ -11748,8 +11726,8 @@
 			)
 		)
 	)
-	(gr_text "F2 4A"
-		(at 76 24.5 0)
+	(gr_text "F3 4A"
+		(at 76 25.3 0)
 		(layer "F.SilkS")
 		(uuid "792f5972-b624-46d3-9597-e2b9ff166546")
 		(effects
@@ -11946,28 +11924,12 @@
 		(uuid "a5513df1-1cd9-4e28-a18f-0ed04e33696d")
 	)
 	(segment
-		(start 57.92 42)
-		(end 70.08 42)
-		(width 1)
-		(layer "F.Cu")
-		(net 3)
-		(uuid "4f5c5037-0e5d-4586-b4eb-79eee6e1bd59")
-	)
-	(segment
 		(start 70.08 8.6)
 		(end 70.08 52)
 		(width 5)
 		(layer "F.Cu")
 		(net 3)
 		(uuid "7da137fb-197a-46f9-b970-5000bcdf61de")
-	)
-	(segment
-		(start 57.92 45.4)
-		(end 57.92 42)
-		(width 1)
-		(layer "F.Cu")
-		(net 3)
-		(uuid "b2f51a07-5246-49b1-a564-dce218ec410e")
 	)
 	(segment
 		(start 58 57)
@@ -12018,6 +11980,22 @@
 		(uuid "05c99043-543e-4b52-8200-bcaaea5eceb6")
 	)
 	(segment
+		(start 71.5 55.25)
+		(end 60.25 55.25)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 5)
+		(uuid "06936d98-bca3-4048-8f3b-fa9c70e22c12")
+	)
+	(segment
+		(start 80 22)
+		(end 73.5 28.5)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 5)
+		(uuid "069b3529-74ef-4584-b542-c89d607a3836")
+	)
+	(segment
 		(start 23.25 51.5)
 		(end 23.25 50.25)
 		(width 0.6)
@@ -12042,12 +12020,28 @@
 		(uuid "1fba752e-024e-49a0-8f2f-c9c939ef24ce")
 	)
 	(segment
+		(start 48.5 45.25)
+		(end 45 41.75)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 5)
+		(uuid "30b4a906-6eaf-4ddc-bf2e-43785c912962")
+	)
+	(segment
 		(start 20.5 58)
 		(end 22.5 56)
 		(width 0.6)
 		(layer "F.Cu")
 		(net 5)
 		(uuid "39914120-a3ec-46ad-b210-b8c233d7d0b4")
+	)
+	(segment
+		(start 73.5 53.25)
+		(end 71.5 55.25)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 5)
+		(uuid "46f3ea0f-3dd2-4792-afe3-eeded9871af8")
 	)
 	(segment
 		(start 20.5 43)
@@ -12098,6 +12092,14 @@
 		(uuid "75290b19-db47-498d-8b14-1a05e1a3441f")
 	)
 	(segment
+		(start 73.5 28.5)
+		(end 73.5 53.25)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 5)
+		(uuid "77d699b9-58c7-4eeb-8565-b8cefbf33de5")
+	)
+	(segment
 		(start 15.5 51.5)
 		(end 16.25 50.75)
 		(width 0.6)
@@ -12114,20 +12116,20 @@
 		(uuid "83e5444c-8a0f-49ef-8b1e-1e53d527865b")
 	)
 	(segment
+		(start 45 41.75)
+		(end 45 40.5)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 5)
+		(uuid "8bd7fd2d-4e60-487f-a9df-3cb678d8e983")
+	)
+	(segment
 		(start 20.25 43.25)
 		(end 20.5 43)
 		(width 0.6)
 		(layer "F.Cu")
 		(net 5)
 		(uuid "9a5d13b1-a9b2-4cf9-a416-285d5d9c593d")
-	)
-	(segment
-		(start 48 42)
-		(end 45 40.5)
-		(width 0.8)
-		(layer "F.Cu")
-		(net 5)
-		(uuid "9d876d26-b7df-4b5c-8ebf-5ea039a0a8d6")
 	)
 	(segment
 		(start 16.25 49.5)
@@ -12186,20 +12188,20 @@
 		(uuid "c3c53d90-638e-45bd-8096-1b62b1b447c9")
 	)
 	(segment
-		(start 48 45.4)
-		(end 48 42)
-		(width 0.8)
-		(layer "F.Cu")
-		(net 5)
-		(uuid "e1c9a50e-29dd-4284-a251-5d64ea019294")
-	)
-	(segment
 		(start 22.5 56)
 		(end 22.5 52.25)
 		(width 0.6)
 		(layer "F.Cu")
 		(net 5)
 		(uuid "e314cfde-24de-42f0-aa4d-ca56228efc77")
+	)
+	(segment
+		(start 80 18.6)
+		(end 80 22)
+		(width 0.8)
+		(layer "F.Cu")
+		(net 5)
+		(uuid "f94ba9cb-fe94-4024-84f0-82157b8151a8")
 	)
 	(segment
 		(start 20.5 59)
@@ -12216,6 +12218,54 @@
 		(layer "F.Cu")
 		(net 5)
 		(uuid "ff7a1917-4642-49b0-900b-b421ca6227d1")
+	)
+	(via
+		(at 48.5 45.25)
+		(size 1)
+		(drill 0.5)
+		(layers "F.Cu" "B.Cu")
+		(net 5)
+		(uuid "08706404-f517-490c-8877-d21e4d0b8893")
+	)
+	(via
+		(at 60.25 55.25)
+		(size 1)
+		(drill 0.5)
+		(layers "F.Cu" "B.Cu")
+		(net 5)
+		(uuid "25bf3187-525f-4b86-9bb5-6e4a551ae720")
+	)
+	(segment
+		(start 50.75 51.5)
+		(end 48.5 49.25)
+		(width 0.8)
+		(layer "B.Cu")
+		(net 5)
+		(uuid "92caf427-f818-4d3e-9704-743c160295a3")
+	)
+	(segment
+		(start 48.5 49.25)
+		(end 48.5 45.25)
+		(width 0.8)
+		(layer "B.Cu")
+		(net 5)
+		(uuid "97ee097f-5b92-4c1c-89de-471269bf0da6")
+	)
+	(segment
+		(start 60.25 55.25)
+		(end 56.5 51.5)
+		(width 0.8)
+		(layer "B.Cu")
+		(net 5)
+		(uuid "dd2d7cdf-091e-4de9-8ba8-b15a44987b26")
+	)
+	(segment
+		(start 56.5 51.5)
+		(end 50.75 51.5)
+		(width 0.8)
+		(layer "B.Cu")
+		(net 5)
+		(uuid "f138ead7-77c3-4180-bcaa-1895f24dac79")
 	)
 	(segment
 		(start 34.5 58.75)
