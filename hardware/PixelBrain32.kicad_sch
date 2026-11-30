@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator eeschema)
   (uuid "05e9eff1-27bc-5149-8fc0-85c619942ed0")
   (paper "A3")
-  (title_block (title "PixelBrain32 - provisional 5V LED controller") (rev "DRAFT") (comment 1 "Verify ESP32 pinout and physical header spacing before fabrication"))
+  (title_block (title "PixelBrain32 - ESP32 addressable LED strip controller") (rev "${PB_VERSION}") (company "Colin Brown - Colin Maker of Things") (comment 1 "DRAFT: verify ESP32 pinout and header spacing before fabrication") (comment 2 "github.com/colinmakerofthings/PixelBrain32") (comment 3 "colinmakerofthings@gmail.com"))
   (lib_symbols
     (symbol "Connector_Generic:Conn_01x02"
     		(pin_names
@@ -1477,6 +1477,63 @@
   (label "GPIO33" (at 219.7100 95.2500 0) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "08eb01af-4a41-44f8-8e46-41aa93cba8bd"))
   (wire (pts (xy 224.7900 97.7900) (xy 219.7100 97.7900)) (stroke (width 0) (type default)) (uuid "6c36ae18-fb2f-445e-9c4f-1f63217fbb77"))
   (label "GND" (at 219.7100 97.7900 0) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "aad75335-e814-4d0a-8430-40cdb5e0b4b7"))
+  (image (at 396.87 260.06) (uuid "45736654-3543-4d13-a097-e654370545ee")
+    (data
+      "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"
+      "SUVORK5CYII="
+    )
+  )
   (symbol (lib_id "Connector_Generic:Conn_01x02") (at 229.87 95.25 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
     (uuid "7b1e4f2a-3c55-4d0e-9a61-5e2b8c4d9f01")

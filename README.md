@@ -1,8 +1,8 @@
 # PixelBrain32
 
-PixelBrain32 is an ESP32-based controller for addressable LED strips, designed for use with ESPHome and Home Assistant.
-
-PixelBrain32 exists because I wanted a clean, safe, single-supply, configurable LED controller without a dangling dev board.
+PixelBrain32 is an ESP32-based controller for addressable LED strips, designed for use with ESPHome and Home
+Assistant. PixelBrain32 exists because I wanted a clean, safe, single-supply, configurable LED controller without a
+dangling dev board.
 
 ## Hardware status: draft
 
@@ -14,19 +14,15 @@ checks below are complete.** Keep the project files, library tables, custom symb
 
 ![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
 
-![Bird's-eye view of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-birds-eye.png)
+<!-- markdownlint-disable MD033 -->
+<img src="hardware/PixelBrain32-birds-eye.png" width="53.66%" alt="Bird's-eye view of the populated draft PCB">
+<img src="hardware/PixelBrain32-draft-preview.png" width="44.34%" alt="Bare draft PCB without components">
+<!-- markdownlint-enable MD033 -->
 
 *Illustration only: the ESP32 and fuse models are approximate, not verified for physical fit.*
 Open the PCB in KiCad and select **View > 3D Viewer** to explore it. The other components use KiCad's standard 3D library.
-[View the bare-board preview](hardware/PixelBrain32-draft-preview.png); components are not shown.
+The bare-board rendering shows the silkscreen, pads and mounting holes without components.
 
-The compact draft is **95.2 x 39.2 mm**, about **17% less board area** than the previous 99 x 45.5 mm layout, about
-**43% less** than the 100 x 65 mm layout and about **75% less** than the original 152 x 98 mm layout.
-The board reads left to right as signal-to-power: the ESP32 (antenna at the left edge, USB end facing right), a
-logic column (buffer U1 with its decoupling capacitor C2 and the supply diode D1), the four fuse holders F1–F4 in a
-single column, and the screw terminals on the right edge. The toggle button, C3, the optional external-switch
-header J4, R1 and R2 share a bottom row beneath the ESP32. Maximum fuse ratings are listed in a silkscreen legend
-below the fuse column.
 The brightness button and its GPIO32 circuit have been removed; only the GPIO33 toggle button remains.
 There are four M3 mounting holes and a provisional full-height, two-layer copper keepout at the antenna end.
 H4 sits under the antenna end of the socket-mounted ESP32: fit the board to its standoffs **before** plugging in the
@@ -94,7 +90,7 @@ The two outputs are for **opposite ends of the same strip**, not two independent
 is labelled on the board edge where the wire enters:
 
 | Terminal | Pin | Board label | Connection | Typical strip wire |
-|----------|-----|-------------|------------|--------------------|
+| ---------- | --- | ------------- | ------------ | -------------------- |
 | J1, power input | 1 | 5V IN | Regulated 5 V DC positive | — |
 | J1, power input | 2 | GND | Supply ground | — |
 | J2, LED start | 1 | 5V OUT | Strip input end 5 V | Red |
@@ -106,6 +102,17 @@ is labelled on the board edge where the wire enters:
 Use the strip's data-direction arrows: J2 data goes to the first LED's **DIN**, not the far-end data output. Both
 power feeds must come from this same supply. Wire colors vary between strips; check the labels printed on the
 strip's pads rather than relying on wire colors.
+
+J3 does not have to connect to the physical end of the strip. To inject power partway along it, leave J2 at the
+strip input and connect J3's 5 V and GND to the corresponding pads at the injection point; leave the strip's
+power rails continuous. Keep the data connection at the strip's **DIN** and use the same supply for both feeds.
+For a uniformly loaded strip with short, similar-gauge feed wires, placing J3 roughly two-thirds of the way from
+J2 is a useful starting point. In that simplified estimate, F4 carries about two-thirds of the strip current.
+For 90 LEDs at the estimated 5.4 A full-white load, that is about 3.6 A—below F4's 4 A board maximum, but above
+the 3 A continuous planning target for a 4 A fuse. Reduce the load or enforce a brightness limit, then measure
+the actual current through F3 and F4; strip loading, copper and wire resistance can change the split. A midpoint
+injection would put roughly three-quarters of the load on F4 in the same estimate, so it is not suitable for
+90 LEDs at full estimated load.
 
 J4, labelled **EXT SW**, is wired in parallel with SW1 (pin 1 to GPIO33, pin 2 to GND). To move the toggle button
 to an enclosure, fit a 2-pin 2.54 mm header and connect a **normally open momentary** panel switch to it with a
@@ -160,7 +167,7 @@ The design does not specify fixed fuse values. Choose standard automotive MINI b
 but never above the board maximum for that position:
 
 | Fuse | Protects | Board maximum |
-|------|----------|---------------|
+| ------ | ---------- | --------------- |
 | F1 | Everything after J1 | 7.5 A |
 | F2 | ESP32 and buffer supply | 1 A |
 | F3 | Strip start feed (J2) | 4 A |
@@ -188,7 +195,7 @@ not a certified rating; do not fit a larger fuse without reviewing the PCB, J1�
 Starting points at full white with no brightness cap:
 
 | LEDs | Strip current | F1 | F3 and F4, both ends fed | F3, start feed only |
-|------|---------------|----|--------------------------|---------------------|
+| ------ | --------------- | ---- | -------------------------- | --------------------- |
 | 30 | 1.8 A | 4 A | 2 A | 3 A |
 | 45 | 2.7 A | 5 A | 2 A | 4 A |
 | 60 | 3.6 A | 7.5 A | 3 A | Over 4 A: cap brightness at about 80% |
@@ -203,7 +210,7 @@ end before relying on one feed for a long run.
 All values and selections are provisional and must be checked against the exact parts:
 
 | Reference | Component | Draft selection |
-|-----------|-----------|-----------------|
+| ----------- | ----------- | ----------------- |
 | J1, J3 | Two-position screw terminals | YIXISI PCB-mount blocks, 5 mm pitch, listing specifies 8 A |
 | J2 | Three-position screw terminal | YIXISI PCB-mount block, 5 mm pitch, listing specifies 8 A |
 | F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; MINI blade fuses chosen per installation, at most 7.5 A, 1 A, 4 A and 4 A respectively |
