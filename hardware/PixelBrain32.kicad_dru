@@ -1,0 +1,6 @@
+(version 1)
+
+(rule "H4 sits under the socket-raised ESP32 module"
+  (condition "(A.Reference == 'H4' && B.Reference == 'U2') || (A.Reference == 'U2' && B.Reference == 'H4')")
+  (constraint courtyard_clearance (min 0mm))
+  (severity ignore))

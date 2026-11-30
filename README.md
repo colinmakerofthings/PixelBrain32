@@ -20,12 +20,18 @@ checks below are complete.** Keep the project files, library tables, custom symb
 Open the PCB in KiCad and select **View > 3D Viewer** to explore it. The other components use KiCad's standard 3D library.
 [View the bare-board preview](hardware/PixelBrain32-draft-preview.png); components are not shown.
 
-The compact draft is **99 x 45.5 mm**, about **31% less board area** than the previous 100 x 65 mm layout and about
-**70% less board area** than the original 152 x 98 mm layout. The ESP32 USB connector faces the fuse column; the
-screw terminals face the right edge.
-All four fuse holders sit in a single column beside the screw terminals.
+The compact draft is **95.2 x 39.2 mm**, about **17% less board area** than the previous 99 x 45.5 mm layout, about
+**43% less** than the 100 x 65 mm layout and about **75% less** than the original 152 x 98 mm layout.
+The board reads left to right as signal-to-power: the ESP32 (antenna at the left edge, USB end facing right), a
+logic column (buffer U1 with its decoupling capacitor C2 and the supply diode D1), the four fuse holders F1–F4 in a
+single column, and the screw terminals on the right edge. The toggle button, C3, R1 and R2 share a bottom row
+beneath the ESP32. Fuse ratings are listed in a silkscreen legend below the fuse column.
 The brightness button and its GPIO32 circuit have been removed; only the GPIO33 toggle button remains.
-There are three M3 mounting holes and a provisional two-layer copper keepout around and beyond the ESP32 antenna.
+There are four M3 mounting holes and a provisional full-height, two-layer copper keepout at the antenna end.
+H4 sits under the antenna end of the socket-mounted ESP32: fit the board to its standoffs **before** plugging in the
+ESP32, and use nylon screws and standoffs at H3 and H4 near the antenna. A project DRC rule
+([PixelBrain32.kicad_dru](hardware/PixelBrain32.kicad_dru)) permits only this H4/ESP32 courtyard overlap.
+The back copper layer is a ground pour.
 The stackup specifies **black solder mask and white silkscreen on both sides**. The bold project URL is exposed
 front-layer copper with an ENIG finish for a metallic-gold appearance; its matching solder-mask opening is included.
 A white silkscreen version of the supplied logo artwork is placed in the open central area.
@@ -46,7 +52,8 @@ operation.**
 
 1. Measure the actual ESP32 board and confirm every connected pin against its labels/datasheet. The provisional
    footprint assumes 15 pins per row, 2.54 mm pin pitch, and **25.4 mm between row centers**. Verify the USB end,
-   VIN, GND, GPIO16, and GPIO33 positions; similar-looking 30-pin boards can differ.
+   VIN, GND, GPIO16, and GPIO33 positions; similar-looking 30-pin boards can differ. The layout assumes a module no
+   wider than about 28.5 mm, and that an M3 screw head at H4 clears the header socket (about 0.1 mm margin).
 2. Verify the ESP32 antenna clearance, board overhang, USB access, socket height, button access, mounting holes,
    enclosure, and all component footprints against the actual parts.
 3. The selected YIXISI terminal-block listing specifies 5 mm pitch and 8 A. The PCB footprint is 5.08 mm pitch,
@@ -55,7 +62,8 @@ operation.**
    guarantee a maximum current under all conditions. Verify the block's rating, wire size, temperature rise, and
    fuse time-current behavior under the intended load; use a suitably higher-rated input connector if needed.
 4. Have the power routing, fuse selection, connectors, wiring, strip copper and fault paths reviewed for the intended
-   installation. The draft uses two layers, with 5 mm input/bus traces and 3 mm LED branch traces; evaluate these
+   installation. The draft uses two layers, with a 4 mm input trace, 5 mm fuse bus, 3 mm LED branch traces and a
+   back-layer ground pour plus a 3.5 mm ground bus at the terminals; evaluate these
    assuming at least 1 oz (35 um) copper, **including pad necks and through-hole connections**. Trace width and a clean
    DRC are not an ampacity or thermal certification.
 5. Verify the ESP32 VIN and 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage. D1 drops voltage
@@ -136,7 +144,7 @@ All values and selections are provisional and must be checked against the exact 
 | R1 | Data series resistor | 330 ohm |
 | R2 | GPIO16 pulldown | 10 kohm |
 | SW1 | Normally open momentary switch | 6 mm through-hole tactile switch |
-| H1–H3 | Mounting holes | Three M3 clearance holes, 3.2 mm |
+| H1–H4 | Mounting holes | Four M3 clearance holes, 3.2 mm; nylon hardware at H3/H4 near the antenna |
 
 ## ESPHome configuration
 
