@@ -1,92 +1,58 @@
-# PixelBrain32
+# ![Pixel brain logo](hardware/pixelbrain32-logo.svg) PixelBrain32
 
-PixelBrain32 is an ESP32-based controller for addressable LED strips, designed for use with ESPHome and Home
-Assistant. PixelBrain32 exists because I wanted a clean, safe, single-supply, configurable LED controller without a
-dangling dev board.
+PixelBrain32 controls a single 5 V addressable LED strip using ESPHome and Home Assistant.
 
-## Hardware status: draft
+- Control on/off, brightness and colour from Home Assistant.
+- Toggle the lights with the onboard button or an optional case-mounted momentary button.
+- An onboard status LED indicates that ESPHome has booted; it can be disabled in the YAML configuration.
+- Power the controller and strip from one 5 V supply, with two separately fused strip power feeds.
+- Intended for WS2812E strips up to 3 m at 30 LEDs/m; the usable brightness depends on the load, wiring and fuses.
 
-The [KiCad 9 project](hardware/PixelBrain32.kicad_pro) contains an editable
-[schematic](hardware/PixelBrain32.kicad_sch) and [PCB layout](hardware/PixelBrain32.kicad_pcb).
-**This is a draft, not a fabrication-ready or safety-certified design. Do not order or energize the board until the
-checks below are complete.** Keep the project files, library tables, custom symbol library, footprint folder, and
-3D model folder together.
+**Hardware status: draft.** This is not a fabrication-ready or safety-certified design. Do not order or energize
+the board until the [hardware checks](#hardware-files-and-assembly) are complete.
 
 ![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
 
-<!-- markdownlint-disable MD033 -->
-<img src="hardware/PixelBrain32-birds-eye.png" width="53.66%" alt="Bird's-eye view of the populated draft PCB">
-<img src="hardware/PixelBrain32-draft-preview.png" width="44.34%" alt="Bare draft PCB without components">
-<!-- markdownlint-enable MD033 -->
+![Bird's-eye view of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-birds-eye.png)
 
-*Illustration only: the ESP32 and fuse models are approximate, not verified for physical fit.*
-Open the PCB in KiCad and select **View > 3D Viewer** to explore it. The other components use KiCad's standard 3D library.
-The bare-board rendering shows the silkscreen, pads and mounting holes without components.
+![3D rendering of the bare PixelBrain32 draft PCB without components](hardware/PixelBrain32-draft-preview.png)
 
-The brightness button and its GPIO32 circuit have been removed; only the GPIO33 toggle button remains.
-There are four M3 mounting holes and a provisional full-height, two-layer copper keepout at the antenna end.
-H4 sits under the antenna end of the socket-mounted ESP32: fit the board to its standoffs **before** plugging in the
-ESP32, and use nylon screws and standoffs at H3 and H4 near the antenna. A project DRC rule
-([PixelBrain32.kicad_dru](hardware/PixelBrain32.kicad_dru)) permits only this H4/ESP32 courtyard overlap.
-The back copper layer is a ground pour.
-The stackup specifies **black solder mask and white silkscreen on both sides**. The project URL and a
-white silkscreen version of the supplied logo artwork are printed on the front; the logo is centred under the
-ESP32, beside a small pixel-brain PixelBrain32 mark. Each terminal screw is labelled (5V IN, 5V OUT, GND, DIN) at the
-wire-entry edge, and the J1/J2/J3 references are printed under the terminal block bodies. A standard HASL finish is
-sufficient. Select the black/white colors explicitly when ordering; Gerber files alone do not communicate those
-choices.
+## Getting started
 
-The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered at both ends:
+After completing the hardware checks:
 
-- One 5 V DC input and two separately fused LED power feeds.
-- An SN74AHCT125N buffer translates ESP32 GPIO16 data to 5 V, with a 330 ohm series resistor.
-- One push button: GPIO33 toggles the lights. An optional 2-pin header (J4) in parallel with it lets a
-  case-mounted switch do the same job.
-- A 1000 uF bulk capacitor and a separately fused ESP32/buffer supply.
+1. Mount the board on standoffs **before** plugging in the ESP32; one mounting screw sits beneath it.
+   Use nylon screws and standoffs at H3 and H4 near the antenna. See the [fit-check models](hardware/enclosure/README.md)
+   and [1:1 paper template](hardware/enclosure/PixelBrain32-1to1-print.pdf) to check placement.
+2. Use ESPHome 2026.11.0 or later. Copy [pixelbrain32.yaml](pixelbrain32.yaml) into ESPHome and supply the Wi-Fi,
+   fallback access-point and API encryption secrets it references. OTA updates use the same API encryption key.
+   Set `num_leds` to the actual count; the example defaults to 60. Set `led_brightness_limit` to the maximum
+   brightness allowed by the firmware; it defaults to `100%` (no reduction). Keep GPIO16 for LED data, GPIO33 for
+   the button and GPIO32 for the status LED. Set `status_led_enabled: "false"` to disable the onboard LED.
+3. Flash the ESP32 over USB with the **external supply and all strip connections disconnected**.
+   Disconnect USB before connecting the strip and external power.
+4. Follow the [connections](#connections), [fuse guidance](#choosing-fuse-ratings) and
+   [initial power checks](#power-and-safety) below before powering the assembled controller.
+5. Add the device through Home Assistant's ESPHome integration. Use the **LED Strip** light to control it;
+   the physical button toggles it on and off. The lights stay off after a restart until switched on. The status LED
+   lights after ESPHome boots; it is not a power-present indicator and remains off while firmware is not running.
 
-KiCad 9.0.7 DRC and schematic-parity checks for the current PCB reported zero rule violations, zero unconnected items,
-and zero parity issues. **Those checks do not establish current capacity, safe wiring, physical fit, or correct
-operation.**
+The RMT data timings in the example are for WS2812E pixels. Check the exact strip's datasheet and test it, especially
+when using a different pixel type.
 
-### Critical checks before fabrication
+The fallback hotspot remains available if Wi-Fi fails, but its browser recovery portal is disabled to prevent
+unencrypted firmware uploads. To recover over the hotspot, first compile the updated configuration, connect the
+computer to the hotspot and run `esphome upload pixelbrain32.yaml --device 192.168.4.1` with the existing API key.
+Alternatively, reflash by USB.
 
-1. Measure the actual ESP32 board and confirm every connected pin against its labels/datasheet. The provisional
-   footprint assumes 15 pins per row, 2.54 mm pin pitch, and **25.4 mm between row centers**. Verify the USB end,
-   VIN, GND, GPIO16, and GPIO33 positions; similar-looking 30-pin boards can differ. The layout assumes a module no
-   wider than about 28.5 mm, and that an M3 screw head at H4 clears the header socket (about 0.1 mm margin).
-2. Verify the ESP32 antenna clearance, board overhang, USB access, socket height, button access, mounting holes,
-   enclosure, and all component footprints against the actual parts.
-3. The selected YIXISI terminal-block listing specifies 5 mm pitch and 8 A. The PCB footprint is 5.08 mm pitch,
-   with 1.3 mm drill holes; verify that the actual pins fit before soldering. J1 carries the combined load, so its
-   listed 8 A rating has limited margin relative to the 7.5 A maximum input fuse. Fuse ratings alone do not
-   guarantee a maximum current under all conditions. Verify the block's rating, wire size, temperature rise, and
-   fuse time-current behavior under the intended load; use a suitably higher-rated input connector if needed.
-4. Have the power routing, fuse selection, connectors, wiring, strip copper and fault paths reviewed for the intended
-   installation. The draft uses two layers, with a 4 mm input trace, 5 mm fuse bus, 3 mm LED branch traces and a
-   back-layer ground pour plus a 3.5 mm ground bus at the terminals; evaluate these
-   assuming at least 1 oz (35 um) copper, **including pad necks and through-hole connections**. Trace width and a clean
-   DRC are not an ampacity or thermal certification.
-5. Verify the ESP32 VIN and 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage. D1 drops voltage
-   before VIN; the actual dev board's regulator may need more headroom.
-
-### Fabrication files and version label
-
-The front silkscreen has a version label, left of the project URL, that is filled in automatically when the
-fabrication files are generated. It uses the KiCad project variable `PB_VERSION`, which defaults to `dev`.
-
-The [Fabrication workflow](.github/workflows/fabrication.yml) runs ERC, DRC and schematic parity, then exports
-the Gerber and drill files with the label set from git:
-
-- **Pushing a `v*` tag** (for example `v1.0`) prints that tag on the board and attaches a Gerber zip to the
-  matching GitHub Release.
-- **Running the workflow manually** prints the 7-character commit hash and uploads the Gerbers as a workflow
-  artifact.
-
-Order boards from these generated files rather than from a manual KiCad export, which prints `dev`.
+**Updating an existing device:** OTA encryption is now required. If the installed firmware does not already offer
+encrypted OTA, follow [ESPHome's migration steps](https://esphome.io/components/ota/esphome/#enabling-encryption-on-an-existing-device),
+keeping the existing API key and OTA password during the intermediate update. That update may be sent in plaintext;
+use a trusted network. Alternatively, flash over USB with external power and the strip disconnected.
 
 ## Connections
 
-The two outputs are for **opposite ends of the same strip**, not two independently controlled strips. Each screw
+The usual arrangement powers **both ends of one strip**, not two independently controlled strips. Each screw
 is labelled on the board edge where the wire enters:
 
 | Terminal | Pin | Board label | Connection | Typical strip wire |
@@ -119,15 +85,6 @@ to an enclosure, fit a 2-pin 2.54 mm header and connect a **normally open moment
 2-pin Dupont lead; polarity does not matter. Do not use a latching switch, which would hold GPIO33 low. SW1 can
 stay fitted or be left off, and the existing ESPHome configuration works unchanged. Keep the lead short and away
 from the LED power wiring.
-
-```text
-5 V supply --> J1.1 --> F1 --> + --> F3 --> J2.1 --> strip start 5 V
-                               + --> F4 --> J3.1 --> strip end 5 V
-                               + --> F2 --> buffer VCC
-                                          + --> D1 --> ESP32 VIN
-Supply ground --> J1.2 --> J2.2, J3.2, buffer ground and ESP32 ground
-ESP32 GPIO16 --> SN74AHCT125N --> R1 330 ohm --> J2.3 --> strip DIN
-```
 
 ### Power and safety
 
@@ -177,7 +134,10 @@ These maximums are the currents the draft's traces, terminals and ESP32 supply p
 not a certified rating; do not fit a larger fuse without reviewing the PCB, J1–J3 and the wiring.
 
 1. **Estimate the strip current.** Allow 0.06 A per LED at full white (the strip's advertised 0.3 W per LED at 5 V).
-   Only count on a lower brightness if it is enforced in the ESPHome configuration.
+   For a rough estimate, scale that current by `led_brightness_limit` (for example, 80% means about 80% of the
+   full-white estimate). This setting uses ESPHome's firmware-side `color_correct` limit, so Home Assistant cannot
+   raise the output above it. The example defaults to `100%`, which does not reduce the load. Treat estimates as
+   approximate and verify actual current.
 2. **Find the smallest suitable fuse.** A fuse should normally carry no more than about 75% of its rating
    continuously; check the fuse maker's derating for the ambient temperature. Divide the continuous current by 0.75
    and round up to the next standard MINI rating (1, 2, 3, 4, 5 or 7.5 A):
@@ -192,7 +152,7 @@ not a certified rating; do not fit a larger fuse without reviewing the PCB, J1�
 4. **Confirm by measurement.** Measure the current through each fuse at the highest brightness the firmware allows,
    and check that nothing runs hot.
 
-Starting points at full white with no brightness cap:
+Starting points at full white with `led_brightness_limit: 100%` (no reduction):
 
 | LEDs | Strip current | F1 | F3 and F4, both ends fed | F3, start feed only |
 | ------ | --------------- | ---- | -------------------------- | --------------------- |
@@ -205,7 +165,34 @@ Starting points at full white with no brightness cap:
 These are estimates, not approved values. A single feed also has more voltage drop along the strip; check the far
 end before relying on one feed for a long run.
 
-## Components
+## Hardware files and assembly
+
+The [KiCad 9 project](hardware/PixelBrain32.kicad_pro), [schematic](hardware/PixelBrain32.kicad_sch),
+[schematic PDF](hardware/PixelBrain32-schematic.pdf) and [PCB layout](hardware/PixelBrain32.kicad_pcb) are in the
+[hardware directory](hardware/).
+
+<!-- markdownlint-disable MD033 -->
+<details>
+<summary>Parts, checks before fabrication, and ordering files</summary>
+
+### Critical checks before fabrication
+
+1. Measure the actual ESP32 board and confirm its pinout. The footprint assumes 15 pins per row, 2.54 mm pitch and
+   **25.4 mm between row centers**. Verify VIN, GND, GPIO16, GPIO33 and the USB end. The module must fit within the
+   assumed 28.5 mm width; the estimated H4 screw-head clearance to the header socket is only about 0.1 mm.
+2. Check antenna clearance, USB and button access, socket height, mounting holes, enclosure and all component
+   footprints against the actual parts.
+3. The selected terminal-block listing specifies 5 mm pitch and 8 A; the PCB uses 5.08 mm pitch and 1.3 mm drills.
+   Check physical fit and current rating. J1's listed 8 A leaves little margin above the 7.5 A maximum input fuse;
+   verify temperature rise, wiring and fuse time-current behavior, or select a suitable higher-rated connector.
+4. Have the power routing, fuses, connectors, wiring, strip copper and fault paths reviewed for the installation.
+   The two-layer draft assumes at least 1 oz copper, with a 4 mm input trace, 5 mm fuse bus, 3 mm LED branches,
+   back-layer ground pour and 3.5 mm ground bus. Include pad necks and through-hole connections in the review.
+   Trace widths and passing KiCad checks are **not** an ampacity or thermal certification.
+5. Verify ESP32 VIN and the 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage; D1's voltage
+   drop reduces regulator headroom.
+
+### Components
 
 All values and selections are provisional and must be checked against the exact parts:
 
@@ -222,15 +209,28 @@ All values and selections are provisional and must be checked against the exact 
 | C3 | Button debounce capacitor | 100 nF, 5 mm lead spacing |
 | R1 | Data series resistor | 330 ohm |
 | R2 | GPIO16 pulldown | 10 kohm |
+| R3 | Status LED current limit | 1 kohm, 1/4 W axial through-hole, 7.62 mm lead spacing |
+| D2 | Status LED | Green, 3 mm through-hole LED |
 | SW1 | Normally open momentary switch | 6 mm through-hole tactile switch |
 | J4 | Optional external switch header | 1 x 2 male pin header, 2.54 mm pitch; fit only when using a case switch |
 | H1–H4 | Mounting holes | Four M3 clearance holes, 3.2 mm; nylon hardware at H3/H4 near the antenna |
 
-## ESPHome configuration
+### Fabrication files and version label
 
-See [pixelbrain32.yaml](pixelbrain32.yaml). It currently defaults to 60 LEDs. Set `num_leds` to the actual count;
-for example, 1.5 m, 2 m and 3 m at 30 LEDs/m correspond to 45, 60 and 90 LEDs. Changing the count does not make
-the hardware safe for a higher load.
+After the hardware checks, use the [fabrication workflow](.github/workflows/fabrication.yml) to run ERC, DRC and
+schematic parity and export Gerber files with separate plated and non-plated drill files. The board version is
+filled in automatically:
+
+- Push a `v*` tag (for example `v1.0`) to print that version and attach a Gerber zip to the matching GitHub Release.
+- Run manually to print the 7-character commit hash and upload the files as a workflow artifact.
+
+A manual KiCad export uses the project variable `PB_VERSION`, which defaults to `dev`.
+Select black solder mask and white silkscreen explicitly when ordering; Gerbers do not specify those colours.
+Select leaded HASL as the surface finish to match the board file. The renders show gold-coloured pads for
+illustration; leaded HASL pads will appear silver.
+
+</details>
+<!-- markdownlint-enable MD033 -->
 
 ## License
 

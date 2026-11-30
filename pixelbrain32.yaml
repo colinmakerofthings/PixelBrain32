@@ -1,6 +1,19 @@
 esphome:
   name: pixelbrain32
   friendly_name: PixelBrain32
+  min_version: "2026.11.0"
+  on_boot:
+    - priority: -100
+      then:
+        - if:
+            condition:
+              lambda: 'return ${status_led_enabled};'
+            then:
+              - switch.turn_on: status_led_output
+
+substitutions:
+  led_brightness_limit: "100%"
+  status_led_enabled: "true"
 
 esp32:
   board: esp32dev
@@ -15,7 +28,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption:
 
 wifi:
   ssid: !secret wifi_ssid
@@ -24,14 +37,21 @@ wifi:
     ssid: "PixelBrain32 Fallback"
     password: !secret ap_password
 
-captive_portal:
-
 light:
-  - platform: neopixelbus
-    type: GRB
-    variant: WS2812X
+  - platform: esp32_rmt_led_strip
+    channel_colors: GRB
+    # WS2812E timings, including its reset interval of more than 280 us.
+    bit0_high: 325ns
+    bit0_low: 950ns
+    bit1_high: 675ns
+    bit1_low: 650ns
+    reset_low: 300us
     pin: GPIO16          # adjust to your data output GPIO
     num_leds: 60         # adjust to your strip length
+    color_correct:
+      - ${led_brightness_limit}
+      - ${led_brightness_limit}
+      - ${led_brightness_limit}
     name: "LED Strip"
     id: strip_light
     default_transition_length: 500ms
@@ -44,6 +64,15 @@ binary_sensor:
       mode: INPUT_PULLUP
       inverted: true
     name: "LED Toggle Button"
+    filters:
+      - delayed_on: 10ms
     on_press:
       then:
         - light.toggle: strip_light
+
+switch:
+  - platform: gpio
+    pin: GPIO32
+    id: status_led_output
+    internal: true
+    restore_mode: ALWAYS_OFF

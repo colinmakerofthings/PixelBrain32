@@ -902,6 +902,69 @@
     		)
     		(embedded_fonts no)
     	)
+    (symbol "Device:LED"
+      (pin_numbers (hide yes))
+      (pin_names (offset 1.016) (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "LED"
+        (at 0 -2.54 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Description" "Light emitting diode"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "Sim.Pins" "1=K 2=A"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "ki_keywords" "LED diode"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) (hide yes)))
+      (property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) (hide yes)))
+      (symbol "LED_0_1"
+        (polyline
+          (pts (xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -1.27 0) (xy 1.27 0))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -1.27 -1.27) (xy -1.27 1.27))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27))
+          (stroke (width 0.254) (type default))
+          (fill (type none))))
+      (symbol "LED_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27))))))
+      (embedded_fonts no))
     (symbol "Device:R"
     		(pin_numbers
     			(hide yes)
@@ -1439,7 +1502,8 @@
   (no_connect (at 30.4800 107.9500) (uuid "7476abab-eb26-5602-adab-cb89d7ec5639"))
   (wire (pts (xy 30.4800 110.4900) (xy 25.4000 110.4900)) (stroke (width 0) (type default)) (uuid "3d1be612-96f1-577f-a3b1-fd47d5d97248"))
   (label "GPIO33" (at 25.4000 110.4900 0) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "0f271073-2bac-580d-87ae-27eb5b540efe"))
-  (no_connect (at 30.4800 113.0300) (uuid "2d377736-acbd-4e05-b45d-e60b5ac6df0d"))
+  (wire (pts (xy 30.4800 113.0300) (xy 25.4000 113.0300)) (stroke (width 0) (type default)) (uuid "c77c5fe2-c7d7-4ac8-93a6-f3a9884d63fa"))
+  (label "GPIO32" (at 25.4000 113.0300 0) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "96c0ce40-3ed0-4ea8-a6b7-0475117196ea"))
   (no_connect (at 30.4800 115.5700) (uuid "fa58d5a7-01d8-5f57-a23f-6b4603609f71"))
   (no_connect (at 30.4800 118.1100) (uuid "776f6986-3e39-58ed-8b9a-6a0bd777ac44"))
   (no_connect (at 30.4800 120.6500) (uuid "766cfb4b-c8fe-51e9-8ae5-96b5d03b4dcd"))
@@ -1477,6 +1541,11 @@
   (label "GPIO33" (at 219.7100 95.2500 0) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "08eb01af-4a41-44f8-8e46-41aa93cba8bd"))
   (wire (pts (xy 224.7900 97.7900) (xy 219.7100 97.7900)) (stroke (width 0) (type default)) (uuid "6c36ae18-fb2f-445e-9c4f-1f63217fbb77"))
   (label "GND" (at 219.7100 97.7900 0) (effects (font (size 0.9 0.9)) (justify right bottom)) (uuid "aad75335-e814-4d0a-8430-40cdb5e0b4b7"))
+  (wire (pts (xy 250.1900 106.6800) (xy 250.1900 101.6000)) (stroke (width 0) (type default)) (uuid "95889545-6e18-4ffa-af5d-003941291258"))
+  (label "GPIO32" (at 250.1900 101.6000 90) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "546f988b-cb0b-4952-9153-78d3642ec318"))
+  (wire (pts (xy 250.1900 114.3000) (xy 250.1900 118.1100)) (stroke (width 0) (type default)) (uuid "ce9c99d3-4e0a-4afe-8c3a-9acc94bd659e"))
+  (wire (pts (xy 250.1900 125.7300) (xy 250.1900 130.8100)) (stroke (width 0) (type default)) (uuid "550db57a-c5dc-4d25-a854-90c0fff1a355"))
+  (label "GND" (at 250.1900 130.8100 90) (effects (font (size 0.9 0.9)) (justify left bottom)) (uuid "e60f92b3-231c-40ba-ae12-165c3f5d1dc4"))
   (image (at 396.87 260.06) (uuid "45736654-3543-4d13-a097-e654370545ee")
     (data
       "iVBORw0KGgoAAAANSUhEUgAAAccAAAEQCAYAAADFx78lAAAACXBIWXMAAFxGAABcRgEUlENBAAAL"
@@ -1685,6 +1754,26 @@
     (pin "1" (uuid "dfeb6fbf-a41d-53b5-abcd-adf5ee207f9c"))
     (pin "2" (uuid "fd8eb1da-ec4e-5686-842c-eb1d64353653"))
     (instances (project "PixelBrain32" (path "/05e9eff1-27bc-5149-8fc0-85c619942ed0" (reference "SW1") (unit 1))))
+  )
+  (symbol (lib_id "Device:R") (at 250.19 110.49 0) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "e1252778-cd47-4534-a8fe-9a1116a9fcd9")
+    (property "Reference" "R3" (at 255.19 106.99 0) (effects (font (size 1.0 1.0))))
+    (property "Value" "1k" (at 255.19 108.99 0) (effects (font (size 1.0 1.0))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal" (at 250.19 110.49 0) (effects (font (size 1.0 1.0)) (hide yes)))
+    (pin "1" (uuid "3019013b-4ec2-43ab-843e-45c36da29d14"))
+    (pin "2" (uuid "7ac7d6bf-dab7-4a32-b8e5-b9ef14cdb70f"))
+    (instances (project "PixelBrain32" (path "/05e9eff1-27bc-5149-8fc0-85c619942ed0" (reference "R3") (unit 1))))
+  )
+  (symbol (lib_id "Device:LED") (at 250.19 121.92 90) (unit 1)
+    (in_bom yes) (on_board yes) (dnp no)
+    (uuid "3c85bae9-12e8-4e53-ba2f-3ffef6e318b8")
+    (property "Reference" "D2" (at 255.19 118.42 0) (effects (font (size 1.0 1.0))))
+    (property "Value" "Green LED" (at 255.19 120.42 0) (effects (font (size 1.0 1.0))))
+    (property "Footprint" "LED_THT:LED_D3.0mm" (at 250.19 121.92 0) (effects (font (size 1.0 1.0)) (hide yes)))
+    (pin "1" (uuid "70833bfe-e6be-4242-aedc-ec4b5298691b"))
+    (pin "2" (uuid "5bb3db84-23cc-4dd2-8656-ceb33b01266b"))
+    (instances (project "PixelBrain32" (path "/05e9eff1-27bc-5149-8fc0-85c619942ed0" (reference "D2") (unit 1))))
   )
   (symbol (lib_id "PixelBrain32:SN74AHCT125N") (at 115.57000000000001 102.87 0) (unit 1)
     (in_bom yes) (on_board yes) (dnp no)
