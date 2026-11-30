@@ -75,10 +75,11 @@ power rails continuous. Keep the data connection at the strip's **DIN** and use 
 For a uniformly loaded strip with short, similar-gauge feed wires, placing J3 roughly two-thirds of the way from
 J2 is a useful starting point. In that simplified estimate, F4 carries about two-thirds of the strip current.
 For 90 LEDs at the estimated 5.4 A full-white load, that is about 3.6 A—below F4's 4 A board maximum, but above
-the 3 A continuous planning target for a 4 A fuse. Reduce the load or enforce a brightness limit, then measure
-the actual current through F3 and F4; strip loading, copper and wire resistance can change the split. A midpoint
-injection would put roughly three-quarters of the load on F4 in the same estimate, so it is not suitable for
-90 LEDs at full estimated load.
+the 3 A continuous planning target for a 4 A fuse. A 90% brightness cap still estimates about 3.2 A through F4;
+about 83% would bring that estimate to 3 A. These are rough estimates, not current limits or fuse requirements;
+check the fuse maker's time-current curve and derating. Measure the actual current through F3 and F4, because
+strip loading, copper and wire resistance can change the split. A midpoint injection would put roughly
+three-quarters of the load on F4 in the same estimate, so it is not suitable for 90 LEDs at full estimated load.
 
 J4, labelled **EXT SW**, is wired in parallel with SW1 (pin 1 to GPIO33, pin 2 to GND). To move the toggle button
 to an enclosure, fit a 2-pin 2.54 mm header and connect a **normally open momentary** panel switch to it with a
@@ -177,24 +178,29 @@ The [KiCad 9 project](hardware/PixelBrain32.kicad_pro), [schematic](hardware/Pix
 
 ### Critical checks before fabrication
 
-1. Measure the actual ESP32 board and confirm its pinout. The footprint assumes 15 pins per row, 2.54 mm pitch and
-   **25.4 mm between row centers**. Verify VIN, GND, GPIO16, GPIO33 and the USB end. The module must fit within the
-   assumed 28.5 mm width; the estimated H4 screw-head clearance to the header socket is only about 0.1 mm.
-2. Check antenna clearance, USB and button access, socket height, mounting holes, enclosure and all component
-   footprints against the actual parts.
-3. The selected terminal-block listing specifies 5 mm pitch and 8 A; the PCB uses 5.08 mm pitch and 1.3 mm drills.
-   Check physical fit and current rating. J1's listed 8 A leaves little margin above the 7.5 A maximum input fuse;
-   verify temperature rise, wiring and fuse time-current behavior, or select a suitable higher-rated connector.
-4. Have the power routing, fuses, connectors, wiring, strip copper and fault paths reviewed for the installation.
-   The two-layer draft assumes at least 1 oz copper, with a 4 mm input trace, 5 mm fuse bus, 3 mm LED branches,
-   back-layer ground pour and 3.5 mm ground bus. Include pad necks and through-hole connections in the review.
-   Trace widths and passing KiCad checks are **not** an ampacity or thermal certification.
-5. Verify ESP32 VIN and the 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage; D1's voltage
-   drop reduces regulator headroom.
+The ESP32 fit and pinout, mounting/antenna clearances, and physical fit of the selected components have been checked.
+Repeat those checks if you change the ESP32 model or substitute components.
+
+1. The selected terminal blocks were checked for physical fit. Their listing specifies 5 mm pitch and 8 A; the PCB
+   uses 5.08 mm pitch and 1.3 mm drills. Verify current suitability for the installation. J1's listed 8 A leaves
+   little margin above the 7.5 A maximum input fuse; verify temperature rise, wiring and fuse time-current behavior,
+   or select a suitable higher-rated connector.
+2. **Power-path desk review complete; physical validation remains open.** KiCad ERC, DRC and schematic parity pass.
+   The reviewed layout has short 2.8 mm necks at the input and fuse bus, 4 mm input traces, a 5 mm main fuse bus,
+   3 mm LED branches, and a back-layer ground pour. These dimensions assume at least 1 oz copper; trace widths and
+   passing KiCad checks do not establish ampacity or temperature rise. J1's listed 8 A rating is close to F1's
+   7.5 A board maximum. At 90 LEDs, the estimated full-white strip load is 5.4 A, plus about 0.5 A for the
+   controller; use an appropriate brightness limit and verify the actual load. The two strip feeds can share
+   unevenly, and either feed can keep the strip energized if the other fuse opens. F1 does not protect the supply
+   lead before the board. See [Power and safety](#power-and-safety) and [Choosing fuse ratings](#choosing-fuse-ratings).
+3. Before treating the power design as validated, measure ESP32 VIN and the 3.3 V rail under Wi-Fi load and at the
+   lowest expected supply voltage, and check actual current sharing and temperatures with the intended installation.
+   D1's voltage drop reduces regulator headroom.
 
 ### Components
 
-All values and selections are provisional and must be checked against the exact parts:
+Physical fit and ESP32 pinout have been checked for the selected hardware. Electrical ratings and suitability for
+the intended load still need to be verified; recheck fit if you substitute parts.
 
 | Reference | Component | Draft selection |
 | ----------- | ----------- | ----------------- |
@@ -202,9 +208,9 @@ All values and selections are provisional and must be checked against the exact 
 | J2 | Three-position screw terminal | YIXISI PCB-mount block, 5 mm pitch, listing specifies 8 A |
 | F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; MINI blade fuses chosen per installation, at most 7.5 A, 1 A, 4 A and 4 A respectively |
 | U1 | Quad buffer | TI SN74AHCT125N, DIP-14 |
-| U2 | Controller | 30-pin ESP32 dev board in two 15-pin sockets; footprint unverified |
+| U2 | Controller | 30-pin ESP32 dev board in two 15-pin sockets; fit and pinout checked for the selected board |
 | D1 | Schottky diode | 1N5817, DO-41; cathode toward ESP32 VIN |
-| C1 | Polarized capacitor | 1000 uF, 16 V; 10 mm diameter, 5 mm lead spacing—verify the exact 16 V part fits |
+| C1 | Polarized capacitor | 1000 uF, 16 V; 10 mm diameter, 5 mm lead spacing |
 | C2 | Buffer decoupling capacitor | 100 nF, 5 mm lead spacing |
 | C3 | Button debounce capacitor | 100 nF, 5 mm lead spacing |
 | R1 | Data series resistor | 330 ohm |
@@ -225,6 +231,10 @@ filled in automatically:
 - Run manually to print the 7-character commit hash and upload the files as a workflow artifact.
 
 A manual KiCad export uses the project variable `PB_VERSION`, which defaults to `dev`.
+**Local fabrication-file check complete:** the development Gerber ZIP was compared with a fresh export from the
+current PCB; all 10 filenames and all non-timestamp content match. The ZIP contains separate PTH and NPTH drill
+files; its job file specifies a 95.25 x 39.25 mm, 1.6 mm, two-layer board with leaded HASL. The KiCad top and
+bottom renders were inspected. The JLCPCB upload preview has not been checked; verify that preview before ordering.
 Select black solder mask and white silkscreen explicitly when ordering; Gerbers do not specify those colours.
 Select leaded HASL as the surface finish to match the board file. The renders show gold-coloured pads for
 illustration; leaded HASL pads will appear silver.
