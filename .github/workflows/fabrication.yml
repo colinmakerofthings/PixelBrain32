@@ -50,7 +50,7 @@ jobs:
           mkdir -p fab
           kicad-cli pcb export gerbers -D "PB_VERSION=$PB_VERSION" --subtract-soldermask \
             -l F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,Edge.Cuts -o fab/ "$PCB"
-          kicad-cli pcb export drill -o fab/ "$PCB"
+          kicad-cli pcb export drill --excellon-separate-th -o fab/ "$PCB"
           ls -l fab
 
       - uses: actions/upload-artifact@v4
