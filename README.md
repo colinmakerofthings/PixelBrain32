@@ -25,17 +25,17 @@ The compact draft is **95.2 x 39.2 mm**, about **17% less board area** than the 
 The board reads left to right as signal-to-power: the ESP32 (antenna at the left edge, USB end facing right), a
 logic column (buffer U1 with its decoupling capacitor C2 and the supply diode D1), the four fuse holders F1–F4 in a
 single column, and the screw terminals on the right edge. The toggle button, C3, R1 and R2 share a bottom row
-beneath the ESP32. Fuse ratings are listed in a silkscreen legend below the fuse column.
+beneath the ESP32. Maximum fuse ratings are listed in a silkscreen legend below the fuse column.
 The brightness button and its GPIO32 circuit have been removed; only the GPIO33 toggle button remains.
 There are four M3 mounting holes and a provisional full-height, two-layer copper keepout at the antenna end.
 H4 sits under the antenna end of the socket-mounted ESP32: fit the board to its standoffs **before** plugging in the
 ESP32, and use nylon screws and standoffs at H3 and H4 near the antenna. A project DRC rule
 ([PixelBrain32.kicad_dru](hardware/PixelBrain32.kicad_dru)) permits only this H4/ESP32 courtyard overlap.
 The back copper layer is a ground pour.
-The stackup specifies **black solder mask and white silkscreen on both sides**. The bold project URL is exposed
-front-layer copper with an ENIG finish for a metallic-gold appearance; its matching solder-mask opening is included.
-A white silkscreen version of the supplied logo artwork is placed in the open central area.
-Select ENIG and the black/white colors explicitly when ordering; Gerber files alone do not communicate those choices.
+The stackup specifies **black solder mask and white silkscreen on both sides**. The project URL and a
+white silkscreen version of the supplied logo artwork are printed on the front; the logo is centred under the ESP32.
+J1 is labelled "J1 5V IN". A standard HASL finish is sufficient. Select the black/white colors explicitly when
+ordering; Gerber files alone do not communicate those choices.
 
 The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered at both ends:
 
@@ -58,7 +58,7 @@ operation.**
    enclosure, and all component footprints against the actual parts.
 3. The selected YIXISI terminal-block listing specifies 5 mm pitch and 8 A. The PCB footprint is 5.08 mm pitch,
    with 1.3 mm drill holes; verify that the actual pins fit before soldering. J1 carries the combined load, so its
-   listed 8 A rating has limited margin relative to the provisional 7.5 A input fuse. Fuse ratings alone do not
+   listed 8 A rating has limited margin relative to the 7.5 A maximum input fuse. Fuse ratings alone do not
    guarantee a maximum current under all conditions. Verify the block's rating, wire size, temperature rise, and
    fuse time-current behavior under the intended load; use a suitably higher-rated input connector if needed.
 4. Have the power routing, fuse selection, connectors, wiring, strip copper and fault paths reviewed for the intended
@@ -85,10 +85,10 @@ power feeds must come from this same supply. Check the actual pin numbers and po
 colors.
 
 ```text
-5 V supply --> J1.1 --> F1 7.5 A --> + --> F3 4 A --> J2.1 --> strip start 5 V
-                                     + --> F4 4 A --> J3.1 --> strip end 5 V
-                                     + --> F2 1 A --> buffer VCC
-                                                     + --> D1 --> ESP32 VIN
+5 V supply --> J1.1 --> F1 --> + --> F3 --> J2.1 --> strip start 5 V
+                               + --> F4 --> J3.1 --> strip end 5 V
+                               + --> F2 --> buffer VCC
+                                          + --> D1 --> ESP32 VIN
 Supply ground --> J1.2 --> J2.2, J3.2, buffer ground and ESP32 ground
 ESP32 GPIO16 --> SN74AHCT125N --> R1 330 ohm --> J2.3 --> strip DIN
 ```
@@ -102,9 +102,8 @@ ESP32 GPIO16 --> SN74AHCT125N --> R1 330 ohm --> J2.3 --> strip DIN
   5 V / 10 A. It has a **4-pin DIN output**, not a barrel plug: obtain a compatible lead and connector rated for
   the current and verify the manufacturer's pinout and polarity. Its specified overcurrent protection can be as high
   as 180% of its rating; do not rely on it alone to protect downstream wiring.
-- The proposed F1 7.5 A, F2 1 A, and F3/F4 4 A MINI blade fuses are **preliminary**, not approved values. Size the
-  fuses using the actual load, ambient temperature, fuse time-current curves, and the weakest conductor, connector,
-  strip copper and component in each fault path. The current may not split evenly between strip ends.
+- Fuse ratings are chosen per installation; see [Choosing fuse ratings](#choosing-fuse-ratings). The current may not
+  split evenly between strip ends.
 - F1 cannot protect the supply cable upstream of the PCB. Fit appropriately rated overcurrent protection as close as
   practicable to the supply's output connector, and size the whole cable and connector path for that protection.
   Protection after the supply's molded lead cannot protect that lead; confirm its rating and built-in protection too.
@@ -112,7 +111,7 @@ ESP32 GPIO16 --> SN74AHCT125N --> R1 330 ohm --> J2.3 --> strip DIN
   insulation, temperature, voltage drop, connector ratings and fuse behavior. Verify or upgrade the strip's factory
   leads and connectors; do not assume they can carry the full load.
 - Both ends can feed the same strip. If one LED fuse opens, the other end can still energize it; parallel fault paths
-  and thin strip traces are not automatically protected by a 4 A fuse. Disconnect power before servicing.
+  and thin strip traces are not automatically protected by the LED feed fuses. Disconnect power before servicing.
 - There is **no reverse-polarity protection**. Check J1 polarity and the electrolytic capacitor's polarity before
   connecting power. Do not connect mains voltage to the PCB.
 - **Never connect USB and the external 5 V supply at the same time.** For USB programming, disconnect the external
@@ -126,6 +125,50 @@ shorts and verify connector and diode polarity. Then check the ESP32 supply, buf
 before attaching a strip. Validate voltage drop, fuse current sharing and temperatures with the actual installation;
 stop if anything overheats or behaves unexpectedly.
 
+### Choosing fuse ratings
+
+The design does not specify fixed fuse values. Choose standard automotive MINI blade fuses for each installation,
+but never above the board maximum for that position:
+
+| Fuse | Protects | Board maximum |
+|------|----------|---------------|
+| F1 | Everything after J1 | 7.5 A |
+| F2 | ESP32 and buffer supply | 1 A |
+| F3 | Strip start feed (J2) | 4 A |
+| F4 | Strip end feed (J3) | 4 A |
+
+These maximums are the currents the draft's traces, terminals and ESP32 supply path were laid out around. They are
+not a certified rating; do not fit a larger fuse without reviewing the PCB, J1–J3 and the wiring.
+
+1. **Estimate the strip current.** Allow 0.06 A per LED at full white (the strip's advertised 0.3 W per LED at 5 V).
+   Only count on a lower brightness if it is enforced in the ESPHome configuration.
+2. **Find the smallest suitable fuse.** A fuse should normally carry no more than about 75% of its rating
+   continuously; check the fuse maker's derating for the ambient temperature. Divide the continuous current by 0.75
+   and round up to the next standard MINI rating (1, 2, 3, 4, 5 or 7.5 A):
+   - **F1:** the strip current plus about 0.5 A for the ESP32 and buffer.
+   - **F3 and F4, both ends fed:** start from half the strip current each. The split is rarely even, so measure
+     each feed at full brightness and move up a rating if either exceeds 75% of its fuse.
+   - **F3, start feed only:** the whole strip current. Leave J3 unconnected; F4 can be left empty.
+   - **F2:** 1 A.
+3. **Check the upper limit.** Each fuse must not exceed its board maximum or the rating of the weakest wire,
+   connector or strip copper it protects. If the smallest suitable fuse is above that limit, use heavier wiring,
+   fewer LEDs or an enforced brightness cap.
+4. **Confirm by measurement.** Measure the current through each fuse at the highest brightness the firmware allows,
+   and check that nothing runs hot.
+
+Starting points at full white with no brightness cap:
+
+| LEDs | Strip current | F1 | F3 and F4, both ends fed | F3, start feed only |
+|------|---------------|----|--------------------------|---------------------|
+| 30 | 1.8 A | 4 A | 2 A | 3 A |
+| 45 | 2.7 A | 5 A | 2 A | 4 A |
+| 60 | 3.6 A | 7.5 A | 3 A | Over 4 A: cap brightness at about 80% |
+| 85 | 5.1 A | 7.5 A | 4 A | Over 4 A: cap brightness at about 55% |
+| 90 | 5.4 A | Over 7.5 A: cap brightness at about 90% | 4 A | Over 4 A: cap brightness at about 55% |
+
+These are estimates, not approved values. A single feed also has more voltage drop along the strip; check the far
+end before relying on one feed for a long run.
+
 ## Components
 
 All values and selections are provisional and must be checked against the exact parts:
@@ -134,11 +177,11 @@ All values and selections are provisional and must be checked against the exact 
 |-----------|-----------|-----------------|
 | J1, J3 | Two-position screw terminals | YIXISI PCB-mount blocks, 5 mm pitch, listing specifies 8 A |
 | J2 | Three-position screw terminal | YIXISI PCB-mount block, 5 mm pitch, listing specifies 8 A |
-| F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; 7.5 A, 1 A, 4 A and 4 A respectively |
+| F1–F4 | Fuse holders and fuses | Keystone 3568 MINI holders; MINI blade fuses chosen per installation, at most 7.5 A, 1 A, 4 A and 4 A respectively |
 | U1 | Quad buffer | TI SN74AHCT125N, DIP-14 |
 | U2 | Controller | 30-pin ESP32 dev board in two 15-pin sockets; footprint unverified |
 | D1 | Schottky diode | 1N5817, DO-41; cathode toward ESP32 VIN |
-| C1 | Polarized capacitor | 1000 uF, at least 10 V; 10 mm diameter, 5 mm lead spacing |
+| C1 | Polarized capacitor | 1000 uF, 16 V; 10 mm diameter, 5 mm lead spacing—verify the exact 16 V part fits |
 | C2 | Buffer decoupling capacitor | 100 nF, 5 mm lead spacing |
 | C3 | Button debounce capacitor | 100 nF, 5 mm lead spacing |
 | R1 | Data series resistor | 330 ohm |
