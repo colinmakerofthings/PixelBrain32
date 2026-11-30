@@ -1,8 +1,8 @@
 # PixelBrain32
 
-> A small brain for addressable LEDs.
-
 PixelBrain32 is an ESP32-based controller for addressable LED strips, designed for use with ESPHome and Home Assistant.
+
+PixelBrain32 exists because I wanted a clean, safe, single-supply, configurable LED controller without a dangling dev board.
 
 ## Hardware status: draft
 
@@ -24,8 +24,9 @@ The compact draft is **95.2 x 39.2 mm**, about **17% less board area** than the 
 **43% less** than the 100 x 65 mm layout and about **75% less** than the original 152 x 98 mm layout.
 The board reads left to right as signal-to-power: the ESP32 (antenna at the left edge, USB end facing right), a
 logic column (buffer U1 with its decoupling capacitor C2 and the supply diode D1), the four fuse holders F1–F4 in a
-single column, and the screw terminals on the right edge. The toggle button, C3, R1 and R2 share a bottom row
-beneath the ESP32. Maximum fuse ratings are listed in a silkscreen legend below the fuse column.
+single column, and the screw terminals on the right edge. The toggle button, C3, the optional external-switch
+header J4, R1 and R2 share a bottom row beneath the ESP32. Maximum fuse ratings are listed in a silkscreen legend
+below the fuse column.
 The brightness button and its GPIO32 circuit have been removed; only the GPIO33 toggle button remains.
 There are four M3 mounting holes and a provisional full-height, two-layer copper keepout at the antenna end.
 H4 sits under the antenna end of the socket-mounted ESP32: fit the board to its standoffs **before** plugging in the
@@ -33,15 +34,18 @@ ESP32, and use nylon screws and standoffs at H3 and H4 near the antenna. A proje
 ([PixelBrain32.kicad_dru](hardware/PixelBrain32.kicad_dru)) permits only this H4/ESP32 courtyard overlap.
 The back copper layer is a ground pour.
 The stackup specifies **black solder mask and white silkscreen on both sides**. The project URL and a
-white silkscreen version of the supplied logo artwork are printed on the front; the logo is centred under the ESP32.
-J1 is labelled "J1 5V IN". A standard HASL finish is sufficient. Select the black/white colors explicitly when
-ordering; Gerber files alone do not communicate those choices.
+white silkscreen version of the supplied logo artwork are printed on the front; the logo is centred under the
+ESP32, beside a small pixel-brain PixelBrain32 mark. Each terminal screw is labelled (5V IN, 5V OUT, GND, DIN) at the
+wire-entry edge, and the J1/J2/J3 references are printed under the terminal block bodies. A standard HASL finish is
+sufficient. Select the black/white colors explicitly when ordering; Gerber files alone do not communicate those
+choices.
 
 The design targets a single 5 V WS2812E strip of up to 3 m at 30 LEDs/m, powered at both ends:
 
 - One 5 V DC input and two separately fused LED power feeds.
 - An SN74AHCT125N buffer translates ESP32 GPIO16 data to 5 V, with a 330 ohm series resistor.
-- One push button: GPIO33 toggles the lights.
+- One push button: GPIO33 toggles the lights. An optional 2-pin header (J4) in parallel with it lets a
+  case-mounted switch do the same job.
 - A 1000 uF bulk capacitor and a separately fused ESP32/buffer supply.
 
 KiCad 9.0.7 DRC and schematic-parity checks for the current PCB reported zero rule violations, zero unconnected items,
@@ -69,20 +73,45 @@ operation.**
 5. Verify the ESP32 VIN and 3.3 V rail under Wi-Fi load and at the lowest expected supply voltage. D1 drops voltage
    before VIN; the actual dev board's regulator may need more headroom.
 
+### Fabrication files and version label
+
+The front silkscreen has a version label, left of the project URL, that is filled in automatically when the
+fabrication files are generated. It uses the KiCad project variable `PB_VERSION`, which defaults to `dev`.
+
+The [Fabrication workflow](.github/workflows/fabrication.yml) runs ERC, DRC and schematic parity, then exports
+the Gerber and drill files with the label set from git:
+
+- **Pushing a `v*` tag** (for example `v1.0`) prints that tag on the board and attaches a Gerber zip to the
+  matching GitHub Release.
+- **Running the workflow manually** prints the 7-character commit hash and uploads the Gerbers as a workflow
+  artifact.
+
+Order boards from these generated files rather than from a manual KiCad export, which prints `dev`.
+
 ## Connections
 
-The two outputs are for **opposite ends of the same strip**, not two independently controlled strips:
+The two outputs are for **opposite ends of the same strip**, not two independently controlled strips. Each screw
+is labelled on the board edge where the wire enters:
 
-| Terminal | Pin | Connection |
-|----------|-----|------------|
-| J1, power input | 1 | Regulated 5 V DC positive |
-| J1, power input | 2 | Supply ground |
-| J2, LED start | 1 / 2 / 3 | Strip input end: 5 V / ground / data in |
-| J3, LED end | 1 / 2 | Strip far end: 5 V / ground |
+| Terminal | Pin | Board label | Connection | Typical strip wire |
+|----------|-----|-------------|------------|--------------------|
+| J1, power input | 1 | 5V IN | Regulated 5 V DC positive | — |
+| J1, power input | 2 | GND | Supply ground | — |
+| J2, LED start | 1 | 5V OUT | Strip input end 5 V | Red |
+| J2, LED start | 2 | GND | Strip input end ground | White or black |
+| J2, LED start | 3 | DIN | Strip data in | Green |
+| J3, LED end | 1 | 5V OUT | Strip far end 5 V | Red |
+| J3, LED end | 2 | GND | Strip far end ground | White or black |
 
 Use the strip's data-direction arrows: J2 data goes to the first LED's **DIN**, not the far-end data output. Both
-power feeds must come from this same supply. Check the actual pin numbers and polarity rather than relying on wire
-colors.
+power feeds must come from this same supply. Wire colors vary between strips; check the labels printed on the
+strip's pads rather than relying on wire colors.
+
+J4, labelled **EXT SW**, is wired in parallel with SW1 (pin 1 to GPIO33, pin 2 to GND). To move the toggle button
+to an enclosure, fit a 2-pin 2.54 mm header and connect a **normally open momentary** panel switch to it with a
+2-pin Dupont lead; polarity does not matter. Do not use a latching switch, which would hold GPIO33 low. SW1 can
+stay fitted or be left off, and the existing ESPHome configuration works unchanged. Keep the lead short and away
+from the LED power wiring.
 
 ```text
 5 V supply --> J1.1 --> F1 --> + --> F3 --> J2.1 --> strip start 5 V
@@ -187,6 +216,7 @@ All values and selections are provisional and must be checked against the exact 
 | R1 | Data series resistor | 330 ohm |
 | R2 | GPIO16 pulldown | 10 kohm |
 | SW1 | Normally open momentary switch | 6 mm through-hole tactile switch |
+| J4 | Optional external switch header | 1 x 2 male pin header, 2.54 mm pitch; fit only when using a case switch |
 | H1–H4 | Mounting holes | Four M3 clearance holes, 3.2 mm; nylon hardware at H3/H4 near the antenna |
 
 ## ESPHome configuration
@@ -194,11 +224,6 @@ All values and selections are provisional and must be checked against the exact 
 See [pixelbrain32.yaml](pixelbrain32.yaml). It currently defaults to 60 LEDs. Set `num_leds` to the actual count;
 for example, 1.5 m, 2 m and 3 m at 30 LEDs/m correspond to 45, 60 and 90 LEDs. Changing the count does not make
 the hardware safe for a higher load.
-
-## Why This Exists
-
-PixelBrain32 exists because I wanted a clean, single-supply, repairable LED controller without a dangling dev board
-or breadboard, and I enjoy making things.
 
 ## License
 

@@ -604,13 +604,12 @@
 		(descr "Terminal Block Phoenix MKDS-3-2-5.08, 2 pins, pitch 5.08mm, size 10.2x11.2mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/2138224.pdf, script-generated using https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/tree/master/scripts/TerminalBlock_Phoenix")
 		(tags "THT Terminal Block Phoenix MKDS-3-2-5.08 pitch 5.08mm size 10.2x11.2mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J3"
-			(at 2.54 -7.02 90)
+			(at 2.54 -2.35 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "4a31f7fb-8d83-48b6-8a4e-72edf7ca5795")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -2857,13 +2856,12 @@
 		(descr "Terminal Block Phoenix MKDS-3-3-5.08, 3 pins, pitch 5.08mm, size 15.2x11.2mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/2138224.pdf, script-generated using https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/tree/master/scripts/TerminalBlock_Phoenix")
 		(tags "THT Terminal Block Phoenix MKDS-3-3-5.08 pitch 5.08mm size 15.2x11.2mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J2"
-			(at 5.08 -7.02 90)
+			(at 5.08 -2.35 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "beac7d03-ae38-4a13-b30e-05f82a1b0ce7")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -5313,13 +5311,12 @@
 		(descr "Terminal Block Phoenix MKDS-3-2-5.08, 2 pins, pitch 5.08mm, size 10.2x11.2mm, drill diameter 1.3mm, pad diameter 2.6mm, http://www.farnell.com/datasheets/2138224.pdf, script-generated using https://gitlab.com/kicad/libraries/kicad-footprint-generator/-/tree/master/scripts/TerminalBlock_Phoenix")
 		(tags "THT Terminal Block Phoenix MKDS-3-2-5.08 pitch 5.08mm size 10.2x11.2mm drill 1.3mm pad 2.6mm")
 		(property "Reference" "J1"
-			(at 2.54 -7.02 90)
+			(at 2.54 -2.35 90)
 			(layer "F.SilkS")
-			(hide yes)
 			(uuid "8c4fc112-4b44-432d-a6c4-00259268f765")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.8 0.8)
 					(thickness 0.15)
 				)
 			)
@@ -6906,9 +6903,703 @@
 			)
 		)
 	)
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+		(layer "F.Cu")
+		(uuid "c4cedcc3-a97b-4578-92ff-6a33618a2760")
+		(at 30 34.7 90)
+		(descr "Through hole straight pin header, 1x02, 2.54mm pitch, single row")
+		(tags "Through hole pin header THT 1x02 2.54mm single row")
+		(property "Reference" "J4"
+			(at 0 -2.38 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bcfe2473-e6d0-4ca3-ac0e-a855e2a9d7a3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "EXT SW"
+			(at 0 4.92 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5f49ff4-0f68-48f2-9d1e-2fb1e26f88af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6aa191ba-4a25-4601-96da-d07ad98053ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a6ccf997-4e67-4a3a-8639-6f12bde5b8dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/7b1e4f2a-3c55-4d0e-9a61-5e2b8c4d9f01")
+		(sheetname "/")
+		(sheetfile "PixelBrain32.kicad_sch")
+		(attr through_hole)
+		(fp_line
+			(start -1.38 -1.38)
+			(end 0 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "963cb722-d008-469c-a955-733bf2018d0a")
+		)
+		(fp_line
+			(start -1.38 0)
+			(end -1.38 -1.38)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2c287f84-d888-4d8c-8d40-726b50237f53")
+		)
+		(fp_line
+			(start 1.38 1.27)
+			(end 1.38 3.92)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "7f084350-8d79-4028-8e96-b535c013d60e")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end 1.38 1.27)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "716d2dfd-3789-4f29-9f2e-9b065cc6a16b")
+		)
+		(fp_line
+			(start -1.38 1.27)
+			(end -1.38 3.92)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "4935902b-60b7-42e1-9c83-fc81b61c2e8e")
+		)
+		(fp_line
+			(start -1.38 3.92)
+			(end 1.38 3.92)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "053fbbf1-c85a-427c-9235-d11edba234fe")
+		)
+		(fp_rect
+			(start -1.77 -1.77)
+			(end 1.77 4.32)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "f40de1fe-a193-43d0-b655-2393d678d9e8")
+		)
+		(fp_line
+			(start 1.27 -1.27)
+			(end 1.27 3.81)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "0b87d7d4-802b-4d00-bb1b-51e9bdf3a5ca")
+		)
+		(fp_line
+			(start -0.635 -1.27)
+			(end 1.27 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "11730e92-9208-4e0e-85e6-5d83617828bc")
+		)
+		(fp_line
+			(start -1.27 -0.635)
+			(end -0.635 -1.27)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "518f9aeb-b021-434d-be46-d7a3584a1865")
+		)
+		(fp_line
+			(start 1.27 3.81)
+			(end -1.27 3.81)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "98e7df4e-5ac9-4fc9-8718-b354dc099749")
+		)
+		(fp_line
+			(start -1.27 3.81)
+			(end -1.27 -0.635)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "695cabc9-39ba-4122-8180-d0c44eca6cbc")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.27 180)
+			(layer "F.Fab")
+			(uuid "f8cf823c-b8e4-435d-a274-af590eff6de9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "1" thru_hole rect
+			(at 0 0 90)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 8 "/GPIO33")
+			(uuid "138d21cb-8357-498d-b355-5a651ec10d99")
+		)
+		(pad "2" thru_hole circle
+			(at 0 2.54 90)
+			(size 1.7 1.7)
+			(drill 1)
+			(layers "*.Cu" "*.Mask")
+			(remove_unused_layers no)
+			(net 6 "/GND")
+			(uuid "dc28bc97-0990-4774-9f12-3986a09bf303")
+		)
+		(embedded_fonts no)
+		(model "${KICAD9_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(gr_rect
-		(start 31.867440 14.906976)
-		(end 32.611626 15.000001)
+		(start 35.970046 8.508000)
+		(end 37.986046 9.012000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "6aa82697-16aa-4e43-8483-50292788c67a")
+	)
+	(gr_rect
+		(start 38.490046 8.508000)
+		(end 40.506046 9.012000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "b426d78f-b401-47b7-8bac-1edccbdd46d8")
+	)
+	(gr_rect
+		(start 34.962046 9.012000)
+		(end 36.474046 9.516000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "bcbbb5ea-134b-46a3-a2ad-d4ccacf45a8d")
+	)
+	(gr_rect
+		(start 37.482046 9.012000)
+		(end 38.994046 9.516000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "679c9a88-4c64-4b93-b6e2-79d3404cb325")
+	)
+	(gr_rect
+		(start 40.002046 9.012000)
+		(end 41.514046 9.516000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "54e7c0bd-571f-4442-a7dd-83de36df779a")
+	)
+	(gr_rect
+		(start 34.458046 9.516000)
+		(end 35.466046 10.020000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "d3ed78fc-abfc-4568-9456-ffc0b3261316")
+	)
+	(gr_rect
+		(start 37.986046 9.516000)
+		(end 38.490046 10.020000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "1262071d-34c5-449f-9d1b-4c9470e089bf")
+	)
+	(gr_rect
+		(start 41.010046 9.516000)
+		(end 42.018046 10.020000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "d72a9572-c13e-4e45-bff5-e76f7b38992c")
+	)
+	(gr_rect
+		(start 33.954046 10.020000)
+		(end 34.962046 10.524000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "3d5ac9bb-ea53-4c63-8ed0-13b4e303e3ab")
+	)
+	(gr_rect
+		(start 35.970046 10.020000)
+		(end 37.482046 10.524000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "6ba16f75-7c21-4579-af9f-f537cc147f9a")
+	)
+	(gr_rect
+		(start 37.986046 10.020000)
+		(end 38.490046 10.524000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "3b6ca8ae-1261-4883-8040-9b1cb89bd168")
+	)
+	(gr_rect
+		(start 38.994046 10.020000)
+		(end 39.498046 10.524000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "7e946841-b308-4b6a-8844-8ef9da37f958")
+	)
+	(gr_rect
+		(start 40.002046 10.020000)
+		(end 40.506046 10.524000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "dc5a1308-1dd9-4b17-a749-6213ee0436a5")
+	)
+	(gr_rect
+		(start 41.514046 10.020000)
+		(end 42.018046 10.524000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "e09dbd3b-4dfc-44a3-9a5a-9fc53809d54f")
+	)
+	(gr_rect
+		(start 33.450046 10.524000)
+		(end 34.458046 11.028000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "9d79c1b2-e435-4274-9c21-f032f5a6c7d9")
+	)
+	(gr_rect
+		(start 35.466046 10.524000)
+		(end 35.970046 11.028000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "c7ca543a-dc7d-4a85-8942-e624d9426c04")
+	)
+	(gr_rect
+		(start 37.986046 10.524000)
+		(end 38.490046 11.028000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "5781fc72-c2b8-446d-8a49-55465a353a75")
+	)
+	(gr_rect
+		(start 42.018046 10.524000)
+		(end 42.522046 11.028000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "430d6eb0-d991-49ef-b69e-1eb1d394496b")
+	)
+	(gr_rect
+		(start 33.450046 11.028000)
+		(end 33.954046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "ec6fd9fa-71cb-42e8-bc0f-60675a9a4589")
+	)
+	(gr_rect
+		(start 34.962046 11.028000)
+		(end 35.466046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "cbbd8202-2ac7-4170-83c7-425f6a692de1")
+	)
+	(gr_rect
+		(start 36.474046 11.028000)
+		(end 37.482046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "102e08dc-771a-4188-b4b9-51ffebe4e7fb")
+	)
+	(gr_rect
+		(start 37.986046 11.028000)
+		(end 38.490046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "99757a9d-8d4d-4f80-8d76-ba1c4b3f5f87")
+	)
+	(gr_rect
+		(start 38.994046 11.028000)
+		(end 39.498046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "2bad4a6a-70ef-4337-979c-d8f3528dcb81")
+	)
+	(gr_rect
+		(start 40.002046 11.028000)
+		(end 40.506046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "fd3ff1b5-cc30-478b-8628-494c7e720368")
+	)
+	(gr_rect
+		(start 41.010046 11.028000)
+		(end 41.514046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "6fd0276e-9496-4eef-8eed-6d3ccb37b119")
+	)
+	(gr_rect
+		(start 42.018046 11.028000)
+		(end 42.522046 11.532000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "1e17ad03-2ac7-4492-8979-dc3bc15d8a4b")
+	)
+	(gr_rect
+		(start 33.450046 11.532000)
+		(end 33.954046 12.036000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "0689b46d-be5e-4024-bfdf-56607c48d714")
+	)
+	(gr_rect
+		(start 34.962046 11.532000)
+		(end 35.466046 12.036000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "a2acb348-bf71-4057-a731-bcbaceeccc9e")
+	)
+	(gr_rect
+		(start 37.986046 11.532000)
+		(end 38.490046 12.036000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "a4e05172-fdb2-467b-98ef-5f0fe4144992")
+	)
+	(gr_rect
+		(start 42.018046 11.532000)
+		(end 42.522046 12.036000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "de97c216-862e-451e-bd80-57f713c3fbe5")
+	)
+	(gr_rect
+		(start 33.450046 12.036000)
+		(end 34.458046 12.540000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "cec1d1c9-ba35-4cc0-afe3-aae63d7ffb24")
+	)
+	(gr_rect
+		(start 35.466046 12.036000)
+		(end 36.978046 12.540000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "fdf4943a-964c-422d-9066-3c4483ef579a")
+	)
+	(gr_rect
+		(start 37.986046 12.036000)
+		(end 38.490046 12.540000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "845104bb-b456-4ff2-876c-87e361fcb68c")
+	)
+	(gr_rect
+		(start 38.994046 12.036000)
+		(end 39.498046 12.540000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "57c7d740-51a6-4676-80e7-573f5b1d4866")
+	)
+	(gr_rect
+		(start 40.002046 12.036000)
+		(end 40.506046 12.540000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "3cb43fc5-7b64-4863-afab-804a67ed731e")
+	)
+	(gr_rect
+		(start 41.514046 12.036000)
+		(end 42.522046 12.540000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "d0500fb7-e194-4184-afcc-74a2a66142e3")
+	)
+	(gr_rect
+		(start 33.954046 12.540000)
+		(end 34.962046 13.044000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "f11ce847-2ae4-44dc-a2fb-9fa5f6bbbbf4")
+	)
+	(gr_rect
+		(start 37.986046 12.540000)
+		(end 38.490046 13.044000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "4f83cfd6-4a2d-463e-8403-8c758e806dee")
+	)
+	(gr_rect
+		(start 41.010046 12.540000)
+		(end 42.018046 13.044000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "3de420b8-523a-4d0d-8e4a-cd233c5680a0")
+	)
+	(gr_rect
+		(start 34.458046 13.044000)
+		(end 41.514046 13.548000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "120504c4-eb03-4d2f-b712-2c7ffe8966ed")
+	)
+	(gr_rect
+		(start 38.490046 13.548000)
+		(end 40.002046 14.052000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "a3c598d2-03a8-4454-92f1-dbf689ac4d10")
+	)
+	(gr_rect
+		(start 38.994046 14.052000)
+		(end 39.498046 14.556000)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "db643c0b-e2c1-41c6-ba5a-4f18056c2fde")
+	)
+	(gr_text "PIXEL\nBRAIN\n32"
+		(at 37.99 18.52 0)
+		(layer "F.SilkS")
+		(uuid "c4bdcb67-2f4c-4193-a94d-d708e04ac719")
+		(effects
+			(font
+				(size 1.4 1.4)
+				(thickness 0.2)
+			)
+		)
+	)
+	(gr_rect
+		(start 25.966324 14.920930)
+		(end 26.598882 15.000001)
 		(stroke
 			(width 0)
 			(type default)
@@ -6918,8 +7609,8 @@
 		(uuid "0195198d-0f4f-4a43-afae-737033b44f5e")
 	)
 	(gr_rect
-		(start 34.751161 18.906977)
-		(end 36.704650 19.000000)
+		(start 28.417487 18.320930)
+		(end 30.077952 18.400000)
 		(stroke
 			(width 0)
 			(type default)
@@ -6929,8 +7620,8 @@
 		(uuid "01b4d253-3c4d-4f88-af72-9af993c504ef")
 	)
 	(gr_rect
-		(start 30.099999 19.372093)
-		(end 31.123255 19.465116)
+		(start 24.463999 18.716279)
+		(end 25.333767 18.795349)
 		(stroke
 			(width 0)
 			(type default)
@@ -6940,8 +7631,8 @@
 		(uuid "02357a90-f6e9-4bd1-9074-40e072f0e978")
 	)
 	(gr_rect
-		(start 17.355815 16.488372)
-		(end 17.913953 16.581395)
+		(start 13.631443 16.265116)
+		(end 14.105860 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -6951,8 +7642,8 @@
 		(uuid "0282d98a-1886-4390-8fcb-3021f43412bc")
 	)
 	(gr_rect
-		(start 19.495349 14.534883)
-		(end 20.425581 14.813953)
+		(start 15.450047 14.604651)
+		(end 16.240744 14.841860)
 		(stroke
 			(width 0)
 			(type default)
@@ -6962,8 +7653,8 @@
 		(uuid "02b94552-9f38-4947-b9c8-f398486beceb")
 	)
 	(gr_rect
-		(start 33.169765 13.511628)
-		(end 34.193022 13.604651)
+		(start 27.073300 13.734884)
+		(end 27.943069 13.813953)
 		(stroke
 			(width 0)
 			(type default)
@@ -6973,8 +7664,8 @@
 		(uuid "04912d41-0477-405e-801b-9059ef9f4a77")
 	)
 	(gr_rect
-		(start 32.053487 14.627908)
-		(end 33.913952 14.720931)
+		(start 26.124464 14.683722)
+		(end 27.705859 14.762791)
 		(stroke
 			(width 0)
 			(type default)
@@ -6984,8 +7675,8 @@
 		(uuid "05788152-9c22-4f9b-9abd-f1becb59d92f")
 	)
 	(gr_rect
-		(start 20.890697 10.255814)
-		(end 23.681395 10.348837)
+		(start 16.636092 10.967442)
+		(end 19.008186 11.046511)
 		(stroke
 			(width 0)
 			(type default)
@@ -6995,8 +7686,8 @@
 		(uuid "06e5172c-3bab-441c-9479-4030fb67dbe9")
 	)
 	(gr_rect
-		(start 22.006977 16.488372)
-		(end 22.565116 16.581395)
+		(start 17.584930 16.265116)
+		(end 18.059349 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -7006,8 +7697,8 @@
 		(uuid "07dd840b-9eb4-4383-a654-ef6815566b58")
 	)
 	(gr_rect
-		(start 32.425581 16.395349)
-		(end 33.541858 16.488372)
+		(start 26.440744 16.186047)
+		(end 27.389579 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -7017,8 +7708,8 @@
 		(uuid "086ac911-f665-40d5-8fc5-1ee48eb91222")
 	)
 	(gr_rect
-		(start 20.425581 10.906978)
-		(end 21.634884 11.000000)
+		(start 16.240744 11.520931)
+		(end 17.268651 11.600000)
 		(stroke
 			(width 0)
 			(type default)
@@ -7028,8 +7719,8 @@
 		(uuid "087cf8d5-17c6-4292-9af8-b956dde155d9")
 	)
 	(gr_rect
-		(start 38.937207 7.465118)
-		(end 39.495348 22.441859)
+		(start 31.975626 8.595350)
+		(end 32.450046 21.325580)
 		(stroke
 			(width 0)
 			(type default)
@@ -7039,8 +7730,8 @@
 		(uuid "0937f002-6969-46df-a57f-419702b4eba7")
 	)
 	(gr_rect
-		(start 34.751161 12.302326)
-		(end 36.611627 12.488373)
+		(start 28.417487 12.706977)
+		(end 29.998883 12.865117)
 		(stroke
 			(width 0)
 			(type default)
@@ -7050,8 +7741,8 @@
 		(uuid "099f56fe-c6f4-42fe-8e87-de8111bab25f")
 	)
 	(gr_rect
-		(start 17.169767 14.255815)
-		(end 17.913953 14.441860)
+		(start 13.473302 14.367443)
+		(end 14.105860 14.525581)
 		(stroke
 			(width 0)
 			(type default)
@@ -7061,8 +7752,8 @@
 		(uuid "0a3fd4c6-b6f3-400e-9607-8c3c34624825")
 	)
 	(gr_rect
-		(start 34.751161 17.325581)
-		(end 36.332556 17.418604)
+		(start 28.417487 16.976744)
+		(end 29.761673 17.055813)
 		(stroke
 			(width 0)
 			(type default)
@@ -7072,8 +7763,8 @@
 		(uuid "0b0d1d1c-7c2e-468e-bd99-4b10302bb1ae")
 	)
 	(gr_rect
-		(start 33.076742 9.883721)
-		(end 34.193022 10.069768)
+		(start 26.994231 10.651163)
+		(end 27.943069 10.809303)
 		(stroke
 			(width 0)
 			(type default)
@@ -7083,8 +7774,8 @@
 		(uuid "0bf98f01-9365-4602-a7fb-cf291efb61e0")
 	)
 	(gr_rect
-		(start 23.030232 14.441860)
-		(end 23.867441 14.534883)
+		(start 18.454697 14.525581)
+		(end 19.166325 14.604651)
 		(stroke
 			(width 0)
 			(type default)
@@ -7094,8 +7785,8 @@
 		(uuid "0c0b36f9-138d-4f1e-9eb4-b1acdcfc5b75")
 	)
 	(gr_rect
-		(start 33.262790 15.837210)
-		(end 34.099999 15.930233)
+		(start 27.152372 15.711628)
+		(end 27.863999 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -7105,8 +7796,8 @@
 		(uuid "0c30d787-6199-4318-8973-db228bdac81f")
 	)
 	(gr_rect
-		(start 34.751161 20.209302)
-		(end 36.239534 20.302325)
+		(start 28.417487 19.427907)
+		(end 29.682604 19.506976)
 		(stroke
 			(width 0)
 			(type default)
@@ -7116,8 +7807,8 @@
 		(uuid "0c720968-d9a9-4994-88d4-62e48759163a")
 	)
 	(gr_rect
-		(start 20.704651 12.767442)
-		(end 23.867441 12.860465)
+		(start 16.477953 13.102326)
+		(end 19.166325 13.181395)
 		(stroke
 			(width 0)
 			(type default)
@@ -7127,8 +7818,8 @@
 		(uuid "0d8385ab-e54f-43f5-acad-2521b1642887")
 	)
 	(gr_rect
-		(start 33.076742 11.465116)
-		(end 35.402324 11.558139)
+		(start 26.994231 11.995349)
+		(end 28.970975 12.074418)
 		(stroke
 			(width 0)
 			(type default)
@@ -7138,8 +7829,8 @@
 		(uuid "0df96f85-e90f-4136-8d7d-ca9fd0bfcfcd")
 	)
 	(gr_rect
-		(start 15.681396 12.581396)
-		(end 17.169767 12.674419)
+		(start 12.208187 12.944187)
+		(end 13.473302 13.023256)
 		(stroke
 			(width 0)
 			(type default)
@@ -7149,8 +7840,8 @@
 		(uuid "0ecf1818-2281-43c9-b844-c7e94f13fd07")
 	)
 	(gr_rect
-		(start 16.239535 9.976746)
-		(end 18.565117 10.069768)
+		(start 12.682605 10.730234)
+		(end 14.659349 10.809303)
 		(stroke
 			(width 0)
 			(type default)
@@ -7160,8 +7851,8 @@
 		(uuid "1002fd2f-3f50-478b-8f24-f19a1353ec5a")
 	)
 	(gr_rect
-		(start 32.146510 14.534883)
-		(end 33.820929 14.627908)
+		(start 26.203533 14.604651)
+		(end 27.626790 14.683722)
 		(stroke
 			(width 0)
 			(type default)
@@ -7171,8 +7862,8 @@
 		(uuid "10280709-5fbf-48f9-9d8f-21f3918d87f1")
 	)
 	(gr_rect
-		(start 18.006976 12.302326)
-		(end 18.472092 12.395349)
+		(start 14.184930 12.706977)
+		(end 14.580278 12.786047)
 		(stroke
 			(width 0)
 			(type default)
@@ -7182,8 +7873,8 @@
 		(uuid "122948ba-782f-404e-8412-7f4ede27fdc7")
 	)
 	(gr_rect
-		(start 24.890698 14.813953)
-		(end 25.541859 15.093024)
+		(start 20.036093 14.841860)
+		(end 20.589580 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -7193,8 +7884,8 @@
 		(uuid "126e0f06-05ed-420d-8daa-b262979ee667")
 	)
 	(gr_rect
-		(start 31.960465 14.813953)
-		(end 32.704649 14.906976)
+		(start 26.045395 14.841860)
+		(end 26.677952 14.920930)
 		(stroke
 			(width 0)
 			(type default)
@@ -7204,8 +7895,8 @@
 		(uuid "13297a74-8bf9-4150-9261-d4bfd3f23705")
 	)
 	(gr_rect
-		(start 33.076742 11.000000)
-		(end 35.030231 11.093023)
+		(start 26.994231 11.600000)
+		(end 28.654696 11.679070)
 		(stroke
 			(width 0)
 			(type default)
@@ -7215,8 +7906,8 @@
 		(uuid "1409a1e7-ee95-49e9-968f-7c01db11f598")
 	)
 	(gr_rect
-		(start 26.844185 18.906977)
-		(end 28.704651 19.000000)
+		(start 21.696557 18.320930)
+		(end 23.277953 18.400000)
 		(stroke
 			(width 0)
 			(type default)
@@ -7226,8 +7917,8 @@
 		(uuid "1439ebf4-09f4-4b8c-ac4e-cfbcd2fb6fd1")
 	)
 	(gr_rect
-		(start 35.681393 13.511628)
-		(end 36.518602 13.604651)
+		(start 29.208184 13.734884)
+		(end 29.919812 13.813953)
 		(stroke
 			(width 0)
 			(type default)
@@ -7237,8 +7928,8 @@
 		(uuid "150a1b22-0f56-4d85-9888-3cca3da13ff7")
 	)
 	(gr_rect
-		(start 21.913954 9.697675)
-		(end 22.751163 9.790698)
+		(start 17.505861 10.493024)
+		(end 18.217489 10.572093)
 		(stroke
 			(width 0)
 			(type default)
@@ -7248,8 +7939,8 @@
 		(uuid "15854e28-85b8-4439-aeaf-f3dff4e743f5")
 	)
 	(gr_rect
-		(start 15.774419 12.674419)
-		(end 19.030233 12.767442)
+		(start 12.287256 13.023256)
+		(end 15.054698 13.102326)
 		(stroke
 			(width 0)
 			(type default)
@@ -7259,8 +7950,8 @@
 		(uuid "1598a6a4-dd68-4dce-b910-ed2f9ed49701")
 	)
 	(gr_rect
-		(start 32.146510 16.209301)
-		(end 33.820929 16.302326)
+		(start 26.203533 16.027906)
+		(end 27.626790 16.106977)
 		(stroke
 			(width 0)
 			(type default)
@@ -7270,8 +7961,8 @@
 		(uuid "1613cf98-1fee-4bc4-a916-fed7435198de")
 	)
 	(gr_rect
-		(start 34.193022 19.930232)
-		(end 36.611627 20.023256)
+		(start 27.943069 19.190697)
+		(end 29.998883 19.269768)
 		(stroke
 			(width 0)
 			(type default)
@@ -7281,8 +7972,8 @@
 		(uuid "168c8406-af52-411f-bc1d-6e8dcc7f66c5")
 	)
 	(gr_rect
-		(start 34.472092 18.720929)
-		(end 36.518602 18.813954)
+		(start 28.180278 18.162790)
+		(end 29.919812 18.241861)
 		(stroke
 			(width 0)
 			(type default)
@@ -7292,8 +7983,8 @@
 		(uuid "170e73be-5f28-4081-8f9c-05fe8cb98531")
 	)
 	(gr_rect
-		(start 19.309301 20.209302)
-		(end 20.239535 20.302325)
+		(start 15.291906 19.427907)
+		(end 16.082605 19.506976)
 		(stroke
 			(width 0)
 			(type default)
@@ -7303,8 +7994,8 @@
 		(uuid "1773993b-963d-4624-a84a-e52699fa12ba")
 	)
 	(gr_rect
-		(start 30.099999 18.255813)
-		(end 31.030231 18.441861)
+		(start 24.463999 17.767441)
+		(end 25.254696 17.925582)
 		(stroke
 			(width 0)
 			(type default)
@@ -7314,8 +8005,8 @@
 		(uuid "17cd2246-bec8-49a0-bfde-270352405ddb")
 	)
 	(gr_rect
-		(start 19.588372 14.255815)
-		(end 20.332558 14.534883)
+		(start 15.529116 14.367443)
+		(end 16.161674 14.604651)
 		(stroke
 			(width 0)
 			(type default)
@@ -7325,8 +8016,8 @@
 		(uuid "19495c4c-726c-4021-8a45-6ecdb225733b")
 	)
 	(gr_rect
-		(start 30.286046 17.790697)
-		(end 32.890697 17.976745)
+		(start 24.622139 17.372092)
+		(end 26.836092 17.530233)
 		(stroke
 			(width 0)
 			(type default)
@@ -7336,8 +8027,8 @@
 		(uuid "196d88c3-75e1-4df1-81cb-f281ef76d99f")
 	)
 	(gr_rect
-		(start 34.286045 18.348838)
-		(end 35.774418 18.441861)
+		(start 28.022138 17.846512)
+		(end 29.287255 17.925582)
 		(stroke
 			(width 0)
 			(type default)
@@ -7347,8 +8038,8 @@
 		(uuid "1b0fcb4d-2892-4f15-9e19-c80023d170e1")
 	)
 	(gr_rect
-		(start 35.960463 18.069767)
-		(end 36.425579 18.162790)
+		(start 29.445394 17.609302)
+		(end 29.840742 17.688372)
 		(stroke
 			(width 0)
 			(type default)
@@ -7358,8 +8049,8 @@
 		(uuid "1c310d23-4f10-45f2-aaa6-e231a7b6c7a2")
 	)
 	(gr_rect
-		(start 15.681396 12.488373)
-		(end 16.983721 12.581396)
+		(start 12.208187 12.865117)
+		(end 13.315163 12.944187)
 		(stroke
 			(width 0)
 			(type default)
@@ -7369,8 +8060,8 @@
 		(uuid "1d34023e-43cf-46de-be71-c0f7773d8ef2")
 	)
 	(gr_rect
-		(start 36.425579 15.093024)
-		(end 36.518602 15.186047)
+		(start 29.840742 15.079070)
+		(end 29.919812 15.158140)
 		(stroke
 			(width 0)
 			(type default)
@@ -7380,8 +8071,8 @@
 		(uuid "1d4ce60f-8767-494c-8f9a-e90b38896735")
 	)
 	(gr_rect
-		(start 19.402326 14.813953)
-		(end 20.425581 14.906976)
+		(start 15.370977 14.841860)
+		(end 16.240744 14.920930)
 		(stroke
 			(width 0)
 			(type default)
@@ -7391,8 +8082,8 @@
 		(uuid "1e5894ff-2ff5-4106-979a-ee1d7bd608d0")
 	)
 	(gr_rect
-		(start 19.030233 15.930233)
-		(end 20.890697 16.116279)
+		(start 15.054698 15.790698)
+		(end 16.636092 15.948837)
 		(stroke
 			(width 0)
 			(type default)
@@ -7402,8 +8093,8 @@
 		(uuid "1ee238da-4531-4cfb-a30d-741b7232c819")
 	)
 	(gr_rect
-		(start 23.216279 11.558139)
-		(end 24.239534 11.744187)
+		(start 18.612837 12.074418)
+		(end 19.482604 12.232559)
 		(stroke
 			(width 0)
 			(type default)
@@ -7413,8 +8104,8 @@
 		(uuid "1f3ece5a-9030-40b0-9cf6-2f02031acb39")
 	)
 	(gr_rect
-		(start 34.658138 12.209303)
-		(end 36.611627 12.302326)
+		(start 28.338417 12.627908)
+		(end 29.998883 12.706977)
 		(stroke
 			(width 0)
 			(type default)
@@ -7424,8 +8115,8 @@
 		(uuid "1f94c6e3-09fa-4752-be42-e144c55b10d6")
 	)
 	(gr_rect
-		(start 17.262790 15.558140)
-		(end 17.913953 16.488372)
+		(start 13.552372 15.474419)
+		(end 14.105860 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -7435,8 +8126,8 @@
 		(uuid "1ffbc0b3-089e-45e6-a249-5c2338aae2c8")
 	)
 	(gr_rect
-		(start 28.518603 15.930233)
-		(end 29.262789 16.023256)
+		(start 23.119813 15.790698)
+		(end 23.752371 15.869768)
 		(stroke
 			(width 0)
 			(type default)
@@ -7446,8 +8137,8 @@
 		(uuid "206d86e8-5245-4433-9954-010c5b8ce22d")
 	)
 	(gr_rect
-		(start 20.425581 11.930233)
-		(end 21.541861 12.209303)
+		(start 16.240744 12.390698)
+		(end 17.189582 12.627908)
 		(stroke
 			(width 0)
 			(type default)
@@ -7457,8 +8148,8 @@
 		(uuid "20a0fba9-df38-4531-8670-3f5abcdbd9bf")
 	)
 	(gr_rect
-		(start 22.937209 10.906978)
-		(end 24.146511 11.000000)
+		(start 18.375628 11.520931)
+		(end 19.403534 11.600000)
 		(stroke
 			(width 0)
 			(type default)
@@ -7468,8 +8159,8 @@
 		(uuid "20dd65f2-4b47-486f-b4f9-4b59fd130366")
 	)
 	(gr_rect
-		(start 27.588371 14.627908)
-		(end 29.355812 14.813953)
+		(start 22.329115 14.683722)
+		(end 23.831440 14.841860)
 		(stroke
 			(width 0)
 			(type default)
@@ -7479,8 +8170,8 @@
 		(uuid "20e04086-ed37-404e-8bcb-2a9dc059ca89")
 	)
 	(gr_rect
-		(start 25.913952 17.511629)
-		(end 26.844185 17.604651)
+		(start 20.905859 17.134885)
+		(end 21.696557 17.213953)
 		(stroke
 			(width 0)
 			(type default)
@@ -7490,8 +8181,8 @@
 		(uuid "2513c7fb-7bfa-48f4-95e5-b79cb2160b31")
 	)
 	(gr_rect
-		(start 33.355813 14.906976)
-		(end 34.099999 15.000001)
+		(start 27.231441 14.920930)
+		(end 27.863999 15.000001)
 		(stroke
 			(width 0)
 			(type default)
@@ -7501,8 +8192,8 @@
 		(uuid "26901d9b-96ce-4253-b857-4207e25e4ac3")
 	)
 	(gr_rect
-		(start 35.402324 19.186047)
-		(end 36.704650 19.279070)
+		(start 28.970975 18.558140)
+		(end 30.077952 18.637209)
 		(stroke
 			(width 0)
 			(type default)
@@ -7512,8 +8203,8 @@
 		(uuid "269ec936-dd51-4ac9-b435-27d1c524e4f9")
 	)
 	(gr_rect
-		(start 34.937208 12.581396)
-		(end 36.611627 12.674419)
+		(start 28.575627 12.944187)
+		(end 29.998883 13.023256)
 		(stroke
 			(width 0)
 			(type default)
@@ -7523,8 +8214,8 @@
 		(uuid "27254f38-116d-4bfc-a9d7-72a8cfdeb6a6")
 	)
 	(gr_rect
-		(start 24.890698 15.093024)
-		(end 26.379069 15.651163)
+		(start 20.036093 15.079070)
+		(end 21.301209 15.553489)
 		(stroke
 			(width 0)
 			(type default)
@@ -7534,8 +8225,8 @@
 		(uuid "276bd148-2088-4b54-af2a-3f659819f4e0")
 	)
 	(gr_rect
-		(start 18.937208 16.209301)
-		(end 19.588372 16.395349)
+		(start 14.975627 16.027906)
+		(end 15.529116 16.186047)
 		(stroke
 			(width 0)
 			(type default)
@@ -7545,8 +8236,8 @@
 		(uuid "284ee836-43cb-4f86-a324-bc431e32db42")
 	)
 	(gr_rect
-		(start 23.588372 20.302325)
-		(end 24.425582 20.395348)
+		(start 18.929116 19.506976)
+		(end 19.640745 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -7556,8 +8247,8 @@
 		(uuid "28f43650-85ec-41f6-a00b-86282e5eda65")
 	)
 	(gr_rect
-		(start 15.495349 14.534883)
-		(end 16.425581 14.720931)
+		(start 12.050047 14.604651)
+		(end 12.840744 14.762791)
 		(stroke
 			(width 0)
 			(type default)
@@ -7567,8 +8258,8 @@
 		(uuid "29264967-e28b-46f7-9821-6763aa665965")
 	)
 	(gr_rect
-		(start 33.448836 15.000001)
-		(end 34.099999 15.093024)
+		(start 27.310511 15.000001)
+		(end 27.863999 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -7578,8 +8269,8 @@
 		(uuid "29ab59b8-31b4-42ca-8888-94596bff0465")
 	)
 	(gr_rect
-		(start 21.169767 19.186047)
-		(end 22.100000 20.302325)
+		(start 16.873302 18.558140)
+		(end 17.664000 19.506976)
 		(stroke
 			(width 0)
 			(type default)
@@ -7589,8 +8280,8 @@
 		(uuid "2a5f74e3-225b-4adf-b83c-672ec78b113a")
 	)
 	(gr_rect
-		(start 25.913952 17.883720)
-		(end 27.123255 17.976745)
+		(start 20.905859 17.451162)
+		(end 21.933767 17.530233)
 		(stroke
 			(width 0)
 			(type default)
@@ -7600,8 +8291,8 @@
 		(uuid "2b1dc1a1-b2a3-4ad6-9be8-89ba6e4c9414")
 	)
 	(gr_rect
-		(start 32.704649 16.488372)
-		(end 33.262790 16.581395)
+		(start 26.677952 16.265116)
+		(end 27.152372 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -7611,8 +8302,8 @@
 		(uuid "2b47afe0-82af-4857-9ab0-821fa879eab8")
 	)
 	(gr_rect
-		(start 23.030232 11.000000)
-		(end 24.146511 11.093023)
+		(start 18.454697 11.600000)
+		(end 19.403534 11.679070)
 		(stroke
 			(width 0)
 			(type default)
@@ -7622,8 +8313,8 @@
 		(uuid "2b965e86-4ddf-4cd4-ab5e-6f82c22fea33")
 	)
 	(gr_rect
-		(start 27.588371 14.813953)
-		(end 28.239534 15.279069)
+		(start 22.329115 14.841860)
+		(end 22.882604 15.237209)
 		(stroke
 			(width 0)
 			(type default)
@@ -7633,8 +8324,8 @@
 		(uuid "2cb807cf-0ff7-444d-ab16-2b5389cb999e")
 	)
 	(gr_rect
-		(start 22.937209 15.930233)
-		(end 23.681395 16.023256)
+		(start 18.375628 15.790698)
+		(end 19.008186 15.869768)
 		(stroke
 			(width 0)
 			(type default)
@@ -7644,8 +8335,8 @@
 		(uuid "2dad349d-aaab-4751-b229-0d8ee3074057")
 	)
 	(gr_rect
-		(start 28.425580 15.837210)
-		(end 29.262789 15.930233)
+		(start 23.040743 15.711628)
+		(end 23.752371 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -7655,8 +8346,8 @@
 		(uuid "2eb2ab1e-c537-4d0c-b747-1485e7b94f5d")
 	)
 	(gr_rect
-		(start 27.402325 19.558138)
-		(end 28.704651 19.651163)
+		(start 22.170976 18.874417)
+		(end 23.277953 18.953489)
 		(stroke
 			(width 0)
 			(type default)
@@ -7666,8 +8357,8 @@
 		(uuid "2ec79dde-91cc-4e0e-8c3a-9566a558dac6")
 	)
 	(gr_rect
-		(start 21.355813 13.325582)
-		(end 23.216279 13.418605)
+		(start 17.031441 13.576745)
+		(end 18.612837 13.655814)
 		(stroke
 			(width 0)
 			(type default)
@@ -7677,8 +8368,8 @@
 		(uuid "2f1b926a-3697-40b0-ac1f-807bc0aed254")
 	)
 	(gr_rect
-		(start 12.704652 22.441859)
-		(end 39.495348 22.906975)
+		(start 9.677954 21.325580)
+		(end 32.450046 21.720929)
 		(stroke
 			(width 0)
 			(type default)
@@ -7688,8 +8379,8 @@
 		(uuid "2f51419b-cce7-428a-9387-fddc88631857")
 	)
 	(gr_rect
-		(start 31.867440 15.465117)
-		(end 32.425581 15.558140)
+		(start 25.966324 15.395349)
+		(end 26.440744 15.474419)
 		(stroke
 			(width 0)
 			(type default)
@@ -7699,8 +8390,8 @@
 		(uuid "2fb3ec5e-8f15-4bb1-a8b1-01a46936b68e")
 	)
 	(gr_rect
-		(start 20.332558 16.395349)
-		(end 21.076745 16.488372)
+		(start 16.161674 16.186047)
+		(end 16.794233 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -7710,8 +8401,8 @@
 		(uuid "303db987-8c6b-4771-9176-6646ba892152")
 	)
 	(gr_rect
-		(start 30.193021 9.790698)
-		(end 31.309301 13.511628)
+		(start 24.543068 10.572093)
+		(end 25.491906 13.734884)
 		(stroke
 			(width 0)
 			(type default)
@@ -7721,8 +8412,8 @@
 		(uuid "308234c0-862c-4ad3-8860-b06d45233f47")
 	)
 	(gr_rect
-		(start 33.076742 10.069768)
-		(end 34.286045 10.162791)
+		(start 26.994231 10.809303)
+		(end 28.022138 10.888372)
 		(stroke
 			(width 0)
 			(type default)
@@ -7732,8 +8423,8 @@
 		(uuid "3135326c-5062-44d1-a471-40606cc3454c")
 	)
 	(gr_rect
-		(start 30.472092 17.604651)
-		(end 32.797674 17.697674)
+		(start 24.780278 17.213953)
+		(end 26.757023 17.293023)
 		(stroke
 			(width 0)
 			(type default)
@@ -7743,8 +8434,8 @@
 		(uuid "316976bd-ac9d-4592-a49f-d6930a97299f")
 	)
 	(gr_rect
-		(start 33.076742 11.558139)
-		(end 36.611627 11.837210)
+		(start 26.994231 12.074418)
+		(end 29.998883 12.311628)
 		(stroke
 			(width 0)
 			(type default)
@@ -7754,8 +8445,8 @@
 		(uuid "31754069-7bec-40b7-9ced-8af9bf4abe65")
 	)
 	(gr_rect
-		(start 19.309301 15.000001)
-		(end 20.518604 15.093024)
+		(start 15.291906 15.000001)
+		(end 16.319813 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -7765,8 +8456,8 @@
 		(uuid "33f55062-6e4d-415d-9160-8cd0e062164c")
 	)
 	(gr_rect
-		(start 25.913952 12.674419)
-		(end 28.704651 13.511628)
+		(start 20.905859 13.023256)
+		(end 23.277953 13.734884)
 		(stroke
 			(width 0)
 			(type default)
@@ -7776,8 +8467,8 @@
 		(uuid "34372f23-5246-401d-9421-e95f2c6a8545")
 	)
 	(gr_rect
-		(start 24.890698 15.930233)
-		(end 26.472091 16.023256)
+		(start 20.036093 15.790698)
+		(end 21.380277 15.869768)
 		(stroke
 			(width 0)
 			(type default)
@@ -7787,8 +8478,8 @@
 		(uuid "3482f67b-98bc-4bcd-9318-0abf11a7bcb2")
 	)
 	(gr_rect
-		(start 27.588371 15.465117)
-		(end 29.262789 15.651163)
+		(start 22.329115 15.395349)
+		(end 23.752371 15.553489)
 		(stroke
 			(width 0)
 			(type default)
@@ -7798,8 +8489,8 @@
 		(uuid "35089bf1-f7d7-4c49-82b5-25ac0552fc64")
 	)
 	(gr_rect
-		(start 20.797674 12.860465)
-		(end 23.774418 12.953489)
+		(start 16.557023 13.181395)
+		(end 19.087255 13.260466)
 		(stroke
 			(width 0)
 			(type default)
@@ -7809,8 +8500,8 @@
 		(uuid "358183ca-0f4e-462e-83dd-f55883948066")
 	)
 	(gr_rect
-		(start 23.030232 16.023256)
-		(end 23.774418 16.209301)
+		(start 18.454697 15.869768)
+		(end 19.087255 16.027906)
 		(stroke
 			(width 0)
 			(type default)
@@ -7820,8 +8511,8 @@
 		(uuid "36108b61-9103-4f42-9f77-0baaaefbe596")
 	)
 	(gr_rect
-		(start 35.123254 14.255815)
-		(end 36.704650 14.813953)
+		(start 28.733766 14.367443)
+		(end 30.077952 14.841860)
 		(stroke
 			(width 0)
 			(type default)
@@ -7831,8 +8522,8 @@
 		(uuid "36db16b9-a95b-4652-883e-aea97f22e79f")
 	)
 	(gr_rect
-		(start 15.588371 10.720930)
-		(end 16.983721 10.813955)
+		(start 12.129115 11.362790)
+		(end 13.315163 11.441862)
 		(stroke
 			(width 0)
 			(type default)
@@ -7842,8 +8533,8 @@
 		(uuid "37165d28-426a-42c6-861c-9ff4ea7d8199")
 	)
 	(gr_rect
-		(start 27.588371 15.651163)
-		(end 29.169767 15.837210)
+		(start 22.329115 15.553489)
+		(end 23.673302 15.711628)
 		(stroke
 			(width 0)
 			(type default)
@@ -7853,8 +8544,8 @@
 		(uuid "379d354b-9b29-4622-a0e3-a088bec4ab99")
 	)
 	(gr_rect
-		(start 30.193021 19.465116)
-		(end 31.309301 19.558138)
+		(start 24.543068 18.795349)
+		(end 25.491906 18.874417)
 		(stroke
 			(width 0)
 			(type default)
@@ -7864,8 +8555,8 @@
 		(uuid "38d694b0-70cd-43ff-baa9-4b2947f767fe")
 	)
 	(gr_rect
-		(start 35.216277 12.860465)
-		(end 36.611627 13.046512)
+		(start 28.812835 13.181395)
+		(end 29.998883 13.339535)
 		(stroke
 			(width 0)
 			(type default)
@@ -7875,8 +8566,8 @@
 		(uuid "3a8ab1c8-7499-4330-9ac6-f8ff8a91874f")
 	)
 	(gr_rect
-		(start 25.913952 17.697674)
-		(end 27.030232 17.883720)
+		(start 20.905859 17.293023)
+		(end 21.854697 17.451162)
 		(stroke
 			(width 0)
 			(type default)
@@ -7886,8 +8577,8 @@
 		(uuid "3ccdf417-89ea-4181-b95b-7a672bb34d60")
 	)
 	(gr_rect
-		(start 22.844186 15.744185)
-		(end 23.588372 15.930233)
+		(start 18.296558 15.632557)
+		(end 18.929116 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -7897,8 +8588,8 @@
 		(uuid "3de989c1-bd9a-45ff-86fd-b8d1b489f173")
 	)
 	(gr_rect
-		(start 31.960465 14.720931)
-		(end 34.006974 14.813953)
+		(start 26.045395 14.762791)
+		(end 27.784928 14.841860)
 		(stroke
 			(width 0)
 			(type default)
@@ -7908,8 +8599,8 @@
 		(uuid "3f20ffd7-5a13-4136-9879-7f2b286866eb")
 	)
 	(gr_rect
-		(start 23.030232 14.534883)
-		(end 23.774418 14.627908)
+		(start 18.454697 14.604651)
+		(end 19.087255 14.683722)
 		(stroke
 			(width 0)
 			(type default)
@@ -7919,8 +8610,8 @@
 		(uuid "3f3a6b8f-a418-4fb2-bb5b-76b1792f7db5")
 	)
 	(gr_rect
-		(start 34.379068 18.627906)
-		(end 36.332556 18.720929)
+		(start 28.101208 18.083720)
+		(end 29.761673 18.162790)
 		(stroke
 			(width 0)
 			(type default)
@@ -7930,8 +8621,8 @@
 		(uuid "3ff2f5ce-1562-472c-9ad9-885c5645427b")
 	)
 	(gr_rect
-		(start 22.565116 12.581396)
-		(end 23.960464 12.674419)
+		(start 18.059349 12.944187)
+		(end 19.245394 13.023256)
 		(stroke
 			(width 0)
 			(type default)
@@ -7941,8 +8632,8 @@
 		(uuid "405d8cef-8db1-457d-a32c-bfa73af52d9c")
 	)
 	(gr_rect
-		(start 25.913952 13.511628)
-		(end 28.611628 13.604651)
+		(start 20.905859 13.734884)
+		(end 23.198884 13.813953)
 		(stroke
 			(width 0)
 			(type default)
@@ -7952,8 +8643,8 @@
 		(uuid "40d2b0dd-3b85-4d6a-b026-a88afcc3a495")
 	)
 	(gr_rect
-		(start 30.286046 9.697675)
-		(end 31.309301 9.790698)
+		(start 24.622139 10.493024)
+		(end 25.491906 10.572093)
 		(stroke
 			(width 0)
 			(type default)
@@ -7963,8 +8654,8 @@
 		(uuid "4108080c-7d14-4d39-a9d8-19ccbf7e9d5f")
 	)
 	(gr_rect
-		(start 15.495349 11.093023)
-		(end 16.611628 11.465116)
+		(start 12.050047 11.679070)
+		(end 12.998884 11.995349)
 		(stroke
 			(width 0)
 			(type default)
@@ -7974,8 +8665,8 @@
 		(uuid "41634dca-ad7b-48a9-921f-26fa23e472ed")
 	)
 	(gr_rect
-		(start 34.565115 12.116280)
-		(end 36.611627 12.209303)
+		(start 28.259348 12.548838)
+		(end 29.998883 12.627908)
 		(stroke
 			(width 0)
 			(type default)
@@ -7985,8 +8676,8 @@
 		(uuid "43f67de4-5616-49d3-b233-7f5ba9a21dc3")
 	)
 	(gr_rect
-		(start 32.518603 14.255815)
-		(end 33.448836 14.348837)
+		(start 26.519813 14.367443)
+		(end 27.310511 14.446511)
 		(stroke
 			(width 0)
 			(type default)
@@ -7996,8 +8687,8 @@
 		(uuid "444393f4-d8da-4d7b-aa37-486ae6c01cc2")
 	)
 	(gr_rect
-		(start 17.634883 12.581396)
-		(end 18.937208 12.674419)
+		(start 13.868651 12.944187)
+		(end 14.975627 13.023256)
 		(stroke
 			(width 0)
 			(type default)
@@ -8007,8 +8698,8 @@
 		(uuid "4544458c-9aeb-422a-b006-8b132d2da313")
 	)
 	(gr_rect
-		(start 15.495349 11.000000)
-		(end 16.704651 11.093023)
+		(start 12.050047 11.600000)
+		(end 13.077953 11.679070)
 		(stroke
 			(width 0)
 			(type default)
@@ -8018,8 +8709,8 @@
 		(uuid "460b555a-cf50-4c5d-92c7-9b8dc97f12c1")
 	)
 	(gr_rect
-		(start 18.099999 11.000000)
-		(end 18.286047 11.093023)
+		(start 14.263999 11.600000)
+		(end 14.422140 11.679070)
 		(stroke
 			(width 0)
 			(type default)
@@ -8029,8 +8720,8 @@
 		(uuid "4683271a-cb8d-4297-aabf-cd92fa551656")
 	)
 	(gr_rect
-		(start 35.123254 15.651163)
-		(end 36.518602 15.744185)
+		(start 28.733766 15.553489)
+		(end 29.919812 15.632557)
 		(stroke
 			(width 0)
 			(type default)
@@ -8040,8 +8731,8 @@
 		(uuid "48238daf-e2f9-45ca-bb3f-c3a842b8e383")
 	)
 	(gr_rect
-		(start 30.193021 19.558138)
-		(end 32.983719 19.651163)
+		(start 24.543068 18.874417)
+		(end 26.915161 18.953489)
 		(stroke
 			(width 0)
 			(type default)
@@ -8051,8 +8742,8 @@
 		(uuid "48b25052-2b6e-4e0f-85c1-885c5e90e18c")
 	)
 	(gr_rect
-		(start 33.076742 15.930233)
-		(end 34.006974 16.023256)
+		(start 26.994231 15.790698)
+		(end 27.784928 15.869768)
 		(stroke
 			(width 0)
 			(type default)
@@ -8062,8 +8753,8 @@
 		(uuid "4a13d614-e44f-4d97-8021-9623023cbd22")
 	)
 	(gr_rect
-		(start 33.076742 11.837210)
-		(end 34.193022 13.511628)
+		(start 26.994231 12.311628)
+		(end 27.943069 13.734884)
 		(stroke
 			(width 0)
 			(type default)
@@ -8073,8 +8764,8 @@
 		(uuid "4bbe6485-a074-4b87-ad43-8d675304e4ff")
 	)
 	(gr_rect
-		(start 34.844184 12.488373)
-		(end 36.611627 12.581396)
+		(start 28.496556 12.865117)
+		(end 29.998883 12.944187)
 		(stroke
 			(width 0)
 			(type default)
@@ -8084,8 +8775,8 @@
 		(uuid "4d2548fb-ec95-4213-aa19-0924b880c540")
 	)
 	(gr_rect
-		(start 17.913953 12.488373)
-		(end 18.751163 12.581396)
+		(start 14.105860 12.865117)
+		(end 14.817489 12.944187)
 		(stroke
 			(width 0)
 			(type default)
@@ -8095,8 +8786,8 @@
 		(uuid "4e3387f9-9d2c-4cb5-b63c-a302651ef99d")
 	)
 	(gr_rect
-		(start 33.076742 10.813955)
-		(end 34.844184 10.906978)
+		(start 26.994231 11.441862)
+		(end 28.496556 11.520931)
 		(stroke
 			(width 0)
 			(type default)
@@ -8106,8 +8797,8 @@
 		(uuid "4e3ece8d-d254-40b1-a750-b59157972045")
 	)
 	(gr_rect
-		(start 21.076745 10.069768)
-		(end 23.495348 10.162791)
+		(start 16.794233 10.809303)
+		(end 18.850046 10.888372)
 		(stroke
 			(width 0)
 			(type default)
@@ -8117,8 +8808,8 @@
 		(uuid "4e5991cf-565b-437e-a2f3-df1ac585a6c0")
 	)
 	(gr_rect
-		(start 27.588371 19.744186)
-		(end 28.704651 19.930232)
+		(start 22.329115 19.032558)
+		(end 23.277953 19.190697)
 		(stroke
 			(width 0)
 			(type default)
@@ -8128,8 +8819,8 @@
 		(uuid "4e8034ac-7a4b-4e38-b01a-0fd6fea0d902")
 	)
 	(gr_rect
-		(start 27.588371 14.441860)
-		(end 29.169767 14.534883)
+		(start 22.329115 14.525581)
+		(end 23.673302 14.604651)
 		(stroke
 			(width 0)
 			(type default)
@@ -8139,8 +8830,8 @@
 		(uuid "511845aa-3de1-499f-89f4-8e094398efc3")
 	)
 	(gr_rect
-		(start 15.495349 14.906976)
-		(end 16.611628 15.093024)
+		(start 12.050047 14.920930)
+		(end 12.998884 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -8150,8 +8841,8 @@
 		(uuid "514099bd-517d-47f0-a57b-197df9017671")
 	)
 	(gr_rect
-		(start 18.099999 10.906978)
-		(end 18.379069 11.000000)
+		(start 14.263999 11.520931)
+		(end 14.501209 11.600000)
 		(stroke
 			(width 0)
 			(type default)
@@ -8161,8 +8852,8 @@
 		(uuid "51a8116a-2f6e-480d-9f43-b73510c4ccc4")
 	)
 	(gr_rect
-		(start 32.146510 18.162790)
-		(end 32.425581 18.255813)
+		(start 26.203533 17.688372)
+		(end 26.440744 17.767441)
 		(stroke
 			(width 0)
 			(type default)
@@ -8172,8 +8863,8 @@
 		(uuid "527dd89e-6cc7-438e-be34-713d0a6f27f3")
 	)
 	(gr_rect
-		(start 34.286045 19.651163)
-		(end 36.704650 19.930232)
+		(start 28.022138 18.953489)
+		(end 30.077952 19.190697)
 		(stroke
 			(width 0)
 			(type default)
@@ -8183,8 +8874,8 @@
 		(uuid "52d22efd-6c41-4c42-8616-e9eef4ed7188")
 	)
 	(gr_rect
-		(start 15.588371 10.906978)
-		(end 16.797674 11.000000)
+		(start 12.129115 11.520931)
+		(end 13.157023 11.600000)
 		(stroke
 			(width 0)
 			(type default)
@@ -8194,8 +8885,8 @@
 		(uuid "52ecb04b-0478-41e6-b87e-e7343a1b1a16")
 	)
 	(gr_rect
-		(start 28.797673 14.906976)
-		(end 29.448837 15.093024)
+		(start 23.357022 14.920930)
+		(end 23.910511 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -8205,8 +8896,8 @@
 		(uuid "54481f8c-4afa-4c33-abc8-d22e56cf7364")
 	)
 	(gr_rect
-		(start 34.844184 19.000000)
-		(end 36.704650 19.093022)
+		(start 28.496556 18.400000)
+		(end 30.077952 18.479069)
 		(stroke
 			(width 0)
 			(type default)
@@ -8216,8 +8907,8 @@
 		(uuid "554005c7-c172-4023-8ba1-5e64dc6acceb")
 	)
 	(gr_rect
-		(start 31.774417 18.720929)
-		(end 32.983719 19.372093)
+		(start 25.887254 18.162790)
+		(end 26.915161 18.716279)
 		(stroke
 			(width 0)
 			(type default)
@@ -8227,8 +8918,8 @@
 		(uuid "5557c7da-5756-4e63-ac97-3cb75fd0c7a0")
 	)
 	(gr_rect
-		(start 16.332558 15.651163)
-		(end 17.169767 15.744185)
+		(start 12.761674 15.553489)
+		(end 13.473302 15.632557)
 		(stroke
 			(width 0)
 			(type default)
@@ -8238,8 +8929,8 @@
 		(uuid "55daf3e8-0291-4dd8-9e9b-4767fb6b74b5")
 	)
 	(gr_rect
-		(start 21.913954 15.465117)
-		(end 23.402325 15.651163)
+		(start 17.505861 15.395349)
+		(end 18.770976 15.553489)
 		(stroke
 			(width 0)
 			(type default)
@@ -8249,8 +8940,8 @@
 		(uuid "55e3b23a-4fa7-4f2a-9a0e-7178df357113")
 	)
 	(gr_rect
-		(start 32.053487 16.023256)
-		(end 34.006974 16.116279)
+		(start 26.124464 15.869768)
+		(end 27.784928 15.948837)
 		(stroke
 			(width 0)
 			(type default)
@@ -8260,8 +8951,8 @@
 		(uuid "56c5555f-3fcc-48ff-b5f2-ff32c1c0b044")
 	)
 	(gr_rect
-		(start 23.495348 17.325581)
-		(end 24.425582 20.302325)
+		(start 18.850046 16.976744)
+		(end 19.640745 19.506976)
 		(stroke
 			(width 0)
 			(type default)
@@ -8271,8 +8962,8 @@
 		(uuid "56e923d2-58f8-4c62-b154-d26aac26a303")
 	)
 	(gr_rect
-		(start 15.960465 12.860465)
-		(end 18.937208 12.953489)
+		(start 12.445395 13.181395)
+		(end 14.975627 13.260466)
 		(stroke
 			(width 0)
 			(type default)
@@ -8282,8 +8973,8 @@
 		(uuid "57b7de2a-4cd4-4357-ab26-d9f14c12cd3d")
 	)
 	(gr_rect
-		(start 22.844186 12.395349)
-		(end 24.053488 12.488373)
+		(start 18.296558 12.786047)
+		(end 19.324465 12.865117)
 		(stroke
 			(width 0)
 			(type default)
@@ -8293,8 +8984,8 @@
 		(uuid "588b0207-f589-4c8b-9155-523ca46f1c1e")
 	)
 	(gr_rect
-		(start 35.123254 19.093022)
-		(end 36.704650 19.186047)
+		(start 28.733766 18.479069)
+		(end 30.077952 18.558140)
 		(stroke
 			(width 0)
 			(type default)
@@ -8304,8 +8995,8 @@
 		(uuid "58eb8eb5-a35b-4d92-9841-830c0f606737")
 	)
 	(gr_rect
-		(start 22.844186 10.813955)
-		(end 24.053488 10.906978)
+		(start 18.296558 11.441862)
+		(end 19.324465 11.520931)
 		(stroke
 			(width 0)
 			(type default)
@@ -8315,8 +9006,8 @@
 		(uuid "59427834-afe0-4f58-99c7-cb450e7cc3c7")
 	)
 	(gr_rect
-		(start 15.402326 17.232558)
-		(end 18.006976 17.976745)
+		(start 11.970977 16.897674)
+		(end 14.184930 17.530233)
 		(stroke
 			(width 0)
 			(type default)
@@ -8326,8 +9017,8 @@
 		(uuid "5957fc3c-6c83-46e4-9aac-c9736a0f636d")
 	)
 	(gr_rect
-		(start 24.890698 16.023256)
-		(end 26.565116 16.581395)
+		(start 20.036093 15.869768)
+		(end 21.459349 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -8337,8 +9028,8 @@
 		(uuid "5a018557-0644-4d47-93c3-a98066e2f8e9")
 	)
 	(gr_rect
-		(start 20.239535 16.116279)
-		(end 20.890697 16.209301)
+		(start 16.082605 15.948837)
+		(end 16.636092 16.027906)
 		(stroke
 			(width 0)
 			(type default)
@@ -8348,8 +9039,8 @@
 		(uuid "5a61d089-7ad1-472d-9bab-a84809986f02")
 	)
 	(gr_rect
-		(start 25.913952 17.232558)
-		(end 26.658139 17.325581)
+		(start 20.905859 16.897674)
+		(end 21.538418 16.976744)
 		(stroke
 			(width 0)
 			(type default)
@@ -8359,8 +9050,8 @@
 		(uuid "5ae63ef5-72a6-456f-8b5b-efd2a7f83c0e")
 	)
 	(gr_rect
-		(start 16.704651 13.418605)
-		(end 18.099999 13.511628)
+		(start 13.077953 13.655814)
+		(end 14.263999 13.734884)
 		(stroke
 			(width 0)
 			(type default)
@@ -8370,8 +9061,8 @@
 		(uuid "5bb92d42-91a2-45a3-b250-c9f3a1487a20")
 	)
 	(gr_rect
-		(start 32.146510 19.372093)
-		(end 32.983719 19.465116)
+		(start 26.203533 18.716279)
+		(end 26.915161 18.795349)
 		(stroke
 			(width 0)
 			(type default)
@@ -8381,8 +9072,8 @@
 		(uuid "5c7ca143-cebe-4e48-b9ce-e691b99c39ae")
 	)
 	(gr_rect
-		(start 30.379069 17.697674)
-		(end 32.797674 17.790697)
+		(start 24.701209 17.293023)
+		(end 26.757023 17.372092)
 		(stroke
 			(width 0)
 			(type default)
@@ -8392,8 +9083,8 @@
 		(uuid "5de038a1-74c7-4339-a114-ee8ca62d3f01")
 	)
 	(gr_rect
-		(start 22.472093 10.627907)
-		(end 23.960464 10.720930)
+		(start 17.980279 11.283721)
+		(end 19.245394 11.362790)
 		(stroke
 			(width 0)
 			(type default)
@@ -8403,8 +9094,8 @@
 		(uuid "6062b79b-8f90-4c99-83f8-f6d823b67155")
 	)
 	(gr_rect
-		(start 33.541858 15.186047)
-		(end 34.193022 15.558140)
+		(start 27.389579 15.158140)
+		(end 27.943069 15.474419)
 		(stroke
 			(width 0)
 			(type default)
@@ -8414,8 +9105,8 @@
 		(uuid "61c973e8-7647-4a2b-9cce-061afbf2acc0")
 	)
 	(gr_rect
-		(start 16.425581 15.837210)
-		(end 17.076744 15.930233)
+		(start 12.840744 15.711628)
+		(end 13.394232 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -8425,8 +9116,8 @@
 		(uuid "635aca88-c3ee-49a1-ac45-5f188add1e60")
 	)
 	(gr_rect
-		(start 21.169767 17.232558)
-		(end 22.100000 18.348838)
+		(start 16.873302 16.897674)
+		(end 17.664000 17.846512)
 		(stroke
 			(width 0)
 			(type default)
@@ -8436,8 +9127,8 @@
 		(uuid "635b82bf-5c9d-4433-9120-94933f6dcc3b")
 	)
 	(gr_rect
-		(start 34.286045 18.441861)
-		(end 36.053486 18.534884)
+		(start 28.022138 17.925582)
+		(end 29.524463 18.004651)
 		(stroke
 			(width 0)
 			(type default)
@@ -8447,8 +9138,8 @@
 		(uuid "636db9fe-5dfb-447c-a797-51addaf8a512")
 	)
 	(gr_rect
-		(start 27.681394 19.930232)
-		(end 28.704651 20.023256)
+		(start 22.408185 19.190697)
+		(end 23.277953 19.269768)
 		(stroke
 			(width 0)
 			(type default)
@@ -8458,8 +9149,8 @@
 		(uuid "63d7cfc8-5850-483b-9129-b2640677f8be")
 	)
 	(gr_rect
-		(start 20.332558 11.372094)
-		(end 21.448836 11.930233)
+		(start 16.161674 11.916280)
+		(end 17.110511 12.390698)
 		(stroke
 			(width 0)
 			(type default)
@@ -8469,8 +9160,8 @@
 		(uuid "642cefed-a424-457a-9f52-d299d78b346c")
 	)
 	(gr_rect
-		(start 20.983720 13.046512)
-		(end 23.588372 13.139535)
+		(start 16.715162 13.339535)
+		(end 18.929116 13.418605)
 		(stroke
 			(width 0)
 			(type default)
@@ -8480,8 +9171,8 @@
 		(uuid "6458cd65-4f69-4e03-a87a-57cb54e22097")
 	)
 	(gr_rect
-		(start 16.146512 13.046512)
-		(end 18.751163 13.139535)
+		(start 12.603535 13.339535)
+		(end 14.817489 13.418605)
 		(stroke
 			(width 0)
 			(type default)
@@ -8491,8 +9182,8 @@
 		(uuid "64f36460-9486-414c-ba81-1e118af0b51e")
 	)
 	(gr_rect
-		(start 33.076742 10.627907)
-		(end 34.751161 10.813955)
+		(start 26.994231 11.283721)
+		(end 28.417487 11.441862)
 		(stroke
 			(width 0)
 			(type default)
@@ -8502,8 +9193,8 @@
 		(uuid "65813dc7-e5e1-4cc2-8186-edc8408c1f15")
 	)
 	(gr_rect
-		(start 15.867442 10.348837)
-		(end 18.937208 10.441862)
+		(start 12.366326 11.046511)
+		(end 14.975627 11.125583)
 		(stroke
 			(width 0)
 			(type default)
@@ -8513,8 +9204,8 @@
 		(uuid "65af70bb-0faa-46d2-8118-b51e9fd6a3a5")
 	)
 	(gr_rect
-		(start 30.286046 19.651163)
-		(end 32.983719 19.837209)
+		(start 24.622139 18.953489)
+		(end 26.915161 19.111628)
 		(stroke
 			(width 0)
 			(type default)
@@ -8524,8 +9215,8 @@
 		(uuid "66811ac3-71ca-43ed-ba22-28388978d526")
 	)
 	(gr_rect
-		(start 35.216277 16.488372)
-		(end 35.774418 16.581395)
+		(start 28.812835 16.265116)
+		(end 29.287255 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -8535,8 +9226,8 @@
 		(uuid "687f5725-80c8-4cde-89a4-8dc586afa7c9")
 	)
 	(gr_rect
-		(start 15.495349 14.255815)
-		(end 16.239535 14.348837)
+		(start 12.050047 14.367443)
+		(end 12.682605 14.446511)
 		(stroke
 			(width 0)
 			(type default)
@@ -8546,8 +9237,8 @@
 		(uuid "68c89d2d-1f6c-4327-b8f1-baac1bf7f29d")
 	)
 	(gr_rect
-		(start 33.076742 10.348837)
-		(end 34.472092 10.441862)
+		(start 26.994231 11.046511)
+		(end 28.180278 11.125583)
 		(stroke
 			(width 0)
 			(type default)
@@ -8557,8 +9248,8 @@
 		(uuid "69cb6be9-16f8-4625-baa3-16417494ce3c")
 	)
 	(gr_rect
-		(start 27.588371 15.837210)
-		(end 28.239534 16.488372)
+		(start 22.329115 15.711628)
+		(end 22.882604 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -8568,8 +9259,8 @@
 		(uuid "6aa200f7-e8f3-46fe-99e2-6912ba6a8b09")
 	)
 	(gr_rect
-		(start 31.216278 20.302325)
-		(end 31.867440 20.395348)
+		(start 25.412836 19.506976)
+		(end 25.966324 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -8579,8 +9270,8 @@
 		(uuid "6aca15ee-4c23-4c85-b5e2-d74ff01f62af")
 	)
 	(gr_rect
-		(start 15.495349 14.348837)
-		(end 16.332558 14.534883)
+		(start 12.050047 14.446511)
+		(end 12.761674 14.604651)
 		(stroke
 			(width 0)
 			(type default)
@@ -8590,8 +9281,8 @@
 		(uuid "6ad29c22-e25f-420d-b47c-adce1fc00a16")
 	)
 	(gr_rect
-		(start 27.588371 14.534883)
-		(end 29.262789 14.627908)
+		(start 22.329115 14.604651)
+		(end 23.752371 14.683722)
 		(stroke
 			(width 0)
 			(type default)
@@ -8601,8 +9292,8 @@
 		(uuid "6c45cb37-7095-420a-9e0e-2201e7edcd93")
 	)
 	(gr_rect
-		(start 20.611627 12.581396)
-		(end 22.100000 12.674419)
+		(start 16.398883 12.944187)
+		(end 17.664000 13.023256)
 		(stroke
 			(width 0)
 			(type default)
@@ -8612,8 +9303,8 @@
 		(uuid "6c599583-90c5-4a3c-88c5-c8abd68dd1e1")
 	)
 	(gr_rect
-		(start 18.844185 16.395349)
-		(end 19.588372 16.488372)
+		(start 14.896557 16.186047)
+		(end 15.529116 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -8623,8 +9314,8 @@
 		(uuid "6d368830-9214-45b3-a127-b4d1e47f5383")
 	)
 	(gr_rect
-		(start 22.751163 10.720930)
-		(end 24.053488 10.813955)
+		(start 18.217489 11.362790)
+		(end 19.324465 11.441862)
 		(stroke
 			(width 0)
 			(type default)
@@ -8634,8 +9325,8 @@
 		(uuid "6dbc6a68-c1c3-468c-97ca-c920fb9d2c2f")
 	)
 	(gr_rect
-		(start 16.518605 16.023256)
-		(end 16.983721 16.116279)
+		(start 12.919814 15.869768)
+		(end 13.315163 15.948837)
 		(stroke
 			(width 0)
 			(type default)
@@ -8645,8 +9336,8 @@
 		(uuid "6e141dd6-2c24-43be-b4d7-791a23de00cd")
 	)
 	(gr_rect
-		(start 31.774417 15.279069)
-		(end 32.425581 15.465117)
+		(start 25.887254 15.237209)
+		(end 26.440744 15.395349)
 		(stroke
 			(width 0)
 			(type default)
@@ -8656,8 +9347,8 @@
 		(uuid "6e56ec5d-81df-47a9-8907-b6e8693495fa")
 	)
 	(gr_rect
-		(start 15.495349 12.116280)
-		(end 16.704651 12.209303)
+		(start 12.050047 12.548838)
+		(end 13.077953 12.627908)
 		(stroke
 			(width 0)
 			(type default)
@@ -8667,8 +9358,8 @@
 		(uuid "6e80a030-dfea-425f-94e2-98861e26b875")
 	)
 	(gr_rect
-		(start 32.332556 14.348837)
-		(end 33.634883 14.441860)
+		(start 26.361673 14.446511)
+		(end 27.468651 14.525581)
 		(stroke
 			(width 0)
 			(type default)
@@ -8678,8 +9369,8 @@
 		(uuid "6eb61e2e-705e-47b5-81a5-0f084b343e81")
 	)
 	(gr_rect
-		(start 16.518605 13.325582)
-		(end 18.379069 13.418605)
+		(start 12.919814 13.576745)
+		(end 14.501209 13.655814)
 		(stroke
 			(width 0)
 			(type default)
@@ -8689,8 +9380,8 @@
 		(uuid "6f0840ca-1c34-4dd0-804b-f15f528e063d")
 	)
 	(gr_rect
-		(start 23.030232 11.093023)
-		(end 24.239534 11.186046)
+		(start 18.454697 11.679070)
+		(end 19.482604 11.758139)
 		(stroke
 			(width 0)
 			(type default)
@@ -8700,8 +9391,8 @@
 		(uuid "704d3ffb-e38b-44e9-8e06-e258c12bd86c")
 	)
 	(gr_rect
-		(start 30.099999 18.069767)
-		(end 31.216278 18.162790)
+		(start 24.463999 17.609302)
+		(end 25.412836 17.688372)
 		(stroke
 			(width 0)
 			(type default)
@@ -8711,8 +9402,8 @@
 		(uuid "7082f67f-cb06-4f29-abac-4ca34e16b23f")
 	)
 	(gr_rect
-		(start 20.425581 16.488372)
-		(end 20.983720 16.581395)
+		(start 16.240744 16.265116)
+		(end 16.715162 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -8722,8 +9413,8 @@
 		(uuid "7308d335-b1e0-4fec-be6e-43ef3994ed80")
 	)
 	(gr_rect
-		(start 30.379069 19.837209)
-		(end 32.983719 19.930232)
+		(start 24.701209 19.111628)
+		(end 26.915161 19.190697)
 		(stroke
 			(width 0)
 			(type default)
@@ -8733,8 +9424,8 @@
 		(uuid "7360dbc1-b76b-4c6c-affe-ccdb1e2b9862")
 	)
 	(gr_rect
-		(start 24.890698 15.651163)
-		(end 25.541859 15.930233)
+		(start 20.036093 15.553489)
+		(end 20.589580 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -8744,8 +9435,8 @@
 		(uuid "73c54750-9964-4b3a-9b17-b3537407aec9")
 	)
 	(gr_rect
-		(start 30.006976 18.441861)
-		(end 30.937208 19.093022)
+		(start 24.384930 17.925582)
+		(end 25.175627 18.479069)
 		(stroke
 			(width 0)
 			(type default)
@@ -8755,8 +9446,8 @@
 		(uuid "749da072-ace0-44d0-ac8d-a5394669d741")
 	)
 	(gr_rect
-		(start 28.704651 16.209301)
-		(end 29.448837 16.395349)
+		(start 23.277953 16.027906)
+		(end 23.910511 16.186047)
 		(stroke
 			(width 0)
 			(type default)
@@ -8766,8 +9457,8 @@
 		(uuid "78370500-4ea3-49a5-b903-162ce53f5a7d")
 	)
 	(gr_rect
-		(start 16.332558 20.302325)
-		(end 17.076744 20.395348)
+		(start 12.761674 19.506976)
+		(end 13.394232 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -8777,8 +9468,8 @@
 		(uuid "78bc546d-5052-40b6-a40e-e6449699b1f5")
 	)
 	(gr_rect
-		(start 30.565115 20.023256)
-		(end 32.983719 20.116279)
+		(start 24.859348 19.269768)
+		(end 26.915161 19.348837)
 		(stroke
 			(width 0)
 			(type default)
@@ -8788,8 +9479,8 @@
 		(uuid "7933ea55-82d1-4585-9a57-7f5717d02fde")
 	)
 	(gr_rect
-		(start 35.030231 17.232558)
-		(end 36.053486 17.325581)
+		(start 28.654696 16.897674)
+		(end 29.524463 16.976744)
 		(stroke
 			(width 0)
 			(type default)
@@ -8799,8 +9490,8 @@
 		(uuid "798538a7-5b65-4474-bb13-a18bb84c0784")
 	)
 	(gr_rect
-		(start 35.123254 14.813953)
-		(end 35.774418 15.093024)
+		(start 28.733766 14.841860)
+		(end 29.287255 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -8810,8 +9501,8 @@
 		(uuid "79ea5083-f941-4987-b2d2-8f3e430ad939")
 	)
 	(gr_rect
-		(start 26.937209 19.000000)
-		(end 28.704651 19.093022)
+		(start 21.775628 18.400000)
+		(end 23.277953 18.479069)
 		(stroke
 			(width 0)
 			(type default)
@@ -8821,8 +9512,8 @@
 		(uuid "7ac437e9-e514-4fcc-877a-d6657cfa6152")
 	)
 	(gr_rect
-		(start 19.309301 18.348838)
-		(end 22.100000 19.186047)
+		(start 15.291906 17.846512)
+		(end 17.664000 18.558140)
 		(stroke
 			(width 0)
 			(type default)
@@ -8832,8 +9523,8 @@
 		(uuid "7c1e2c13-fd8d-4339-807d-a53281a8b13d")
 	)
 	(gr_rect
-		(start 35.123254 15.186047)
-		(end 36.611627 15.651163)
+		(start 28.733766 15.158140)
+		(end 29.998883 15.553489)
 		(stroke
 			(width 0)
 			(type default)
@@ -8843,8 +9534,8 @@
 		(uuid "7c803bff-7204-445f-befe-232cab57e632")
 	)
 	(gr_rect
-		(start 18.844185 16.488372)
-		(end 19.495349 16.581395)
+		(start 14.896557 16.265116)
+		(end 15.450047 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -8854,8 +9545,8 @@
 		(uuid "7cc9a533-2e42-4db1-b89f-3e95a3e03e1f")
 	)
 	(gr_rect
-		(start 21.913954 15.744185)
-		(end 22.658138 15.930233)
+		(start 17.505861 15.632557)
+		(end 18.138417 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -8865,8 +9556,8 @@
 		(uuid "7e24e4b2-1c9b-482b-968c-0da6072a7fab")
 	)
 	(gr_rect
-		(start 27.123255 19.279070)
-		(end 28.704651 19.372093)
+		(start 21.933767 18.637209)
+		(end 23.277953 18.716279)
 		(stroke
 			(width 0)
 			(type default)
@@ -8876,8 +9567,8 @@
 		(uuid "7e5e4c4e-ba1c-461e-90c1-e13dc918b64a")
 	)
 	(gr_rect
-		(start 25.913952 18.441861)
-		(end 27.588371 18.534884)
+		(start 20.905859 17.925582)
+		(end 22.329115 18.004651)
 		(stroke
 			(width 0)
 			(type default)
@@ -8887,8 +9578,8 @@
 		(uuid "7e8debd0-55d8-4b9f-9906-0f184921a9e4")
 	)
 	(gr_rect
-		(start 12.704652 7.000000)
-		(end 39.495348 7.465118)
+		(start 9.677954 8.200000)
+		(end 32.450046 8.595350)
 		(stroke
 			(width 0)
 			(type default)
@@ -8898,8 +9589,8 @@
 		(uuid "7eaccc15-c38c-42c0-8681-e011b5080409")
 	)
 	(gr_rect
-		(start 34.565115 18.813954)
-		(end 36.611627 18.906977)
+		(start 28.259348 18.241861)
+		(end 29.998883 18.320930)
 		(stroke
 			(width 0)
 			(type default)
@@ -8909,8 +9600,8 @@
 		(uuid "8080aa25-a43d-46de-a614-66d07cdfb281")
 	)
 	(gr_rect
-		(start 33.448836 15.093024)
-		(end 34.193022 15.186047)
+		(start 27.310511 15.079070)
+		(end 27.943069 15.158140)
 		(stroke
 			(width 0)
 			(type default)
@@ -8920,8 +9611,8 @@
 		(uuid "81469672-98bb-4446-b4c7-f581f953e7ab")
 	)
 	(gr_rect
-		(start 12.704652 22.906975)
-		(end 39.402323 23.000000)
+		(start 9.677954 21.720929)
+		(end 32.370975 21.800000)
 		(stroke
 			(width 0)
 			(type default)
@@ -8931,8 +9622,8 @@
 		(uuid "819ceac1-f92c-494e-9ae1-9dabb44e718b")
 	)
 	(gr_rect
-		(start 20.332558 16.209301)
-		(end 20.983720 16.395349)
+		(start 16.161674 16.027906)
+		(end 16.715162 16.186047)
 		(stroke
 			(width 0)
 			(type default)
@@ -8942,8 +9633,8 @@
 		(uuid "81b06489-aad3-456b-a4cd-18a455f3da4f")
 	)
 	(gr_rect
-		(start 34.379068 17.790697)
-		(end 36.518602 17.976745)
+		(start 28.101208 17.372092)
+		(end 29.919812 17.530233)
 		(stroke
 			(width 0)
 			(type default)
@@ -8953,8 +9644,8 @@
 		(uuid "82b4ae02-aca3-4e42-a533-46fe1005fed8")
 	)
 	(gr_rect
-		(start 36.239534 18.162790)
-		(end 36.332556 18.255813)
+		(start 29.682604 17.688372)
+		(end 29.761673 17.767441)
 		(stroke
 			(width 0)
 			(type default)
@@ -8964,8 +9655,8 @@
 		(uuid "82c78d75-1961-450c-8282-bec33821d22a")
 	)
 	(gr_rect
-		(start 30.751162 17.418604)
-		(end 32.518603 17.511629)
+		(start 25.017488 17.055813)
+		(end 26.519813 17.134885)
 		(stroke
 			(width 0)
 			(type default)
@@ -8975,8 +9666,8 @@
 		(uuid "843d0e12-11da-4da5-bdda-97ac10a928c1")
 	)
 	(gr_rect
-		(start 33.076742 10.441862)
-		(end 34.565115 10.534884)
+		(start 26.994231 11.125583)
+		(end 28.259348 11.204651)
 		(stroke
 			(width 0)
 			(type default)
@@ -8986,8 +9677,8 @@
 		(uuid "850f1f5c-750c-48b4-b218-b33dba5d91db")
 	)
 	(gr_rect
-		(start 18.006976 12.395349)
-		(end 18.658140 12.488373)
+		(start 14.184930 12.786047)
+		(end 14.738419 12.865117)
 		(stroke
 			(width 0)
 			(type default)
@@ -8997,8 +9688,8 @@
 		(uuid "854e6a9a-b00f-48b4-a071-534facf4a9eb")
 	)
 	(gr_rect
-		(start 18.937208 16.116279)
-		(end 19.681395 16.209301)
+		(start 14.975627 15.948837)
+		(end 15.608186 16.027906)
 		(stroke
 			(width 0)
 			(type default)
@@ -9008,8 +9699,8 @@
 		(uuid "869f1b12-1e28-4915-bcb5-2e4afd446d9b")
 	)
 	(gr_rect
-		(start 34.472092 12.023255)
-		(end 36.611627 12.116280)
+		(start 28.180278 12.469767)
+		(end 29.998883 12.548838)
 		(stroke
 			(width 0)
 			(type default)
@@ -9019,8 +9710,8 @@
 		(uuid "87848d7c-f47f-47d4-ab2a-baccd51deb24")
 	)
 	(gr_rect
-		(start 21.541861 13.418605)
-		(end 23.030232 13.511628)
+		(start 17.189582 13.655814)
+		(end 18.454697 13.734884)
 		(stroke
 			(width 0)
 			(type default)
@@ -9030,8 +9721,8 @@
 		(uuid "87c01a55-b590-448f-979b-57f55ae4ee2d")
 	)
 	(gr_rect
-		(start 15.960465 10.255814)
-		(end 18.844185 10.348837)
+		(start 12.445395 10.967442)
+		(end 14.896557 11.046511)
 		(stroke
 			(width 0)
 			(type default)
@@ -9041,8 +9732,8 @@
 		(uuid "8808aed0-78ac-41a8-9dd1-3ddfa7102655")
 	)
 	(gr_rect
-		(start 20.425581 11.000000)
-		(end 21.541861 11.372094)
+		(start 16.240744 11.600000)
+		(end 17.189582 11.916280)
 		(stroke
 			(width 0)
 			(type default)
@@ -9052,8 +9743,8 @@
 		(uuid "885fc22a-bb7d-49da-a1b9-e3c62d51c54a")
 	)
 	(gr_rect
-		(start 32.890697 14.162792)
-		(end 33.169765 14.255815)
+		(start 26.836092 14.288373)
+		(end 27.073300 14.367443)
 		(stroke
 			(width 0)
 			(type default)
@@ -9063,8 +9754,8 @@
 		(uuid "898e2848-3ebe-491a-9274-305434d0cc44")
 	)
 	(gr_rect
-		(start 18.006976 10.813955)
-		(end 18.565117 10.906978)
+		(start 14.184930 11.441862)
+		(end 14.659349 11.520931)
 		(stroke
 			(width 0)
 			(type default)
@@ -9074,8 +9765,8 @@
 		(uuid "8a792a34-4e01-4983-8c86-1d099b7b83b9")
 	)
 	(gr_rect
-		(start 15.495349 14.720931)
-		(end 16.518605 14.906976)
+		(start 12.050047 14.762791)
+		(end 12.919814 14.920930)
 		(stroke
 			(width 0)
 			(type default)
@@ -9085,8 +9776,8 @@
 		(uuid "8ad534f5-170a-44a1-86bb-5017e05ac195")
 	)
 	(gr_rect
-		(start 21.076745 13.139535)
-		(end 23.495348 13.232558)
+		(start 16.794233 13.418605)
+		(end 18.850046 13.497674)
 		(stroke
 			(width 0)
 			(type default)
@@ -9096,8 +9787,8 @@
 		(uuid "8c02e5f3-2861-48e1-a319-3c4f1a2ed214")
 	)
 	(gr_rect
-		(start 27.588371 15.279069)
-		(end 29.355812 15.465117)
+		(start 22.329115 15.237209)
+		(end 23.831440 15.395349)
 		(stroke
 			(width 0)
 			(type default)
@@ -9107,8 +9798,8 @@
 		(uuid "8c6683c2-8ddf-44c8-9a73-3173917b6766")
 	)
 	(gr_rect
-		(start 35.123254 15.093024)
-		(end 35.867440 15.186047)
+		(start 28.733766 15.079070)
+		(end 29.366324 15.158140)
 		(stroke
 			(width 0)
 			(type default)
@@ -9118,8 +9809,8 @@
 		(uuid "8cc5c3cc-5af8-48a1-ba0e-140afe06a679")
 	)
 	(gr_rect
-		(start 21.169767 9.976746)
-		(end 23.402325 10.069768)
+		(start 16.873302 10.730234)
+		(end 18.770976 10.809303)
 		(stroke
 			(width 0)
 			(type default)
@@ -9129,8 +9820,8 @@
 		(uuid "8ebf4f87-a463-4b7c-8f1d-b15a6061f5f1")
 	)
 	(gr_rect
-		(start 27.774418 17.325581)
-		(end 28.704651 18.720929)
+		(start 22.487255 16.976744)
+		(end 23.277953 18.162790)
 		(stroke
 			(width 0)
 			(type default)
@@ -9140,8 +9831,8 @@
 		(uuid "8f1a1201-bbfe-428f-85ce-1ccc19a410a3")
 	)
 	(gr_rect
-		(start 35.123254 12.767442)
-		(end 36.611627 12.860465)
+		(start 28.733766 13.102326)
+		(end 29.998883 13.181395)
 		(stroke
 			(width 0)
 			(type default)
@@ -9151,8 +9842,8 @@
 		(uuid "8f35c5a3-2c85-4d5e-82da-a001339e6ace")
 	)
 	(gr_rect
-		(start 33.355813 15.744185)
-		(end 34.099999 15.837210)
+		(start 27.231441 15.632557)
+		(end 27.863999 15.711628)
 		(stroke
 			(width 0)
 			(type default)
@@ -9162,8 +9853,8 @@
 		(uuid "8f361f34-793a-476f-bf24-2fa35a92cf31")
 	)
 	(gr_rect
-		(start 18.099999 12.209303)
-		(end 18.286047 12.302326)
+		(start 14.263999 12.627908)
+		(end 14.422140 12.706977)
 		(stroke
 			(width 0)
 			(type default)
@@ -9173,8 +9864,8 @@
 		(uuid "8f875796-76e6-4a63-b996-498fa433524d")
 	)
 	(gr_rect
-		(start 22.937209 14.627908)
-		(end 23.681395 14.720931)
+		(start 18.375628 14.683722)
+		(end 19.008186 14.762791)
 		(stroke
 			(width 0)
 			(type default)
@@ -9184,8 +9875,8 @@
 		(uuid "9076bc4b-4bc2-4a3f-aa5d-11e1d8821a6f")
 	)
 	(gr_rect
-		(start 28.704651 14.813953)
-		(end 29.448837 14.906976)
+		(start 23.277953 14.841860)
+		(end 23.910511 14.920930)
 		(stroke
 			(width 0)
 			(type default)
@@ -9195,8 +9886,8 @@
 		(uuid "90b34ab4-3740-4ba4-9ec5-888c842dc41e")
 	)
 	(gr_rect
-		(start 31.960465 19.465116)
-		(end 32.983719 19.558138)
+		(start 26.045395 18.795349)
+		(end 26.915161 18.874417)
 		(stroke
 			(width 0)
 			(type default)
@@ -9206,8 +9897,8 @@
 		(uuid "91e34f78-eda2-406d-a6ef-2d5b283ffec3")
 	)
 	(gr_rect
-		(start 34.472092 20.116279)
-		(end 36.425579 20.209302)
+		(start 28.180278 19.348837)
+		(end 29.840742 19.427907)
 		(stroke
 			(width 0)
 			(type default)
@@ -9217,8 +9908,8 @@
 		(uuid "9247b43c-a930-4276-b204-172ceb2e31a2")
 	)
 	(gr_rect
-		(start 35.030231 12.674419)
-		(end 36.611627 12.767442)
+		(start 28.654696 13.023256)
+		(end 29.998883 13.102326)
 		(stroke
 			(width 0)
 			(type default)
@@ -9228,8 +9919,8 @@
 		(uuid "92825aa0-3ed3-4635-8a4c-e83c93ab38ba")
 	)
 	(gr_rect
-		(start 33.076742 10.906978)
-		(end 34.937208 11.000000)
+		(start 26.994231 11.520931)
+		(end 28.575627 11.600000)
 		(stroke
 			(width 0)
 			(type default)
@@ -9239,8 +9930,8 @@
 		(uuid "929227e1-936d-4ed7-be2b-93ecd732b888")
 	)
 	(gr_rect
-		(start 24.890698 14.720931)
-		(end 26.472091 14.813953)
+		(start 20.036093 14.762791)
+		(end 21.380277 14.841860)
 		(stroke
 			(width 0)
 			(type default)
@@ -9250,8 +9941,8 @@
 		(uuid "92b53c26-7903-4f6d-a725-9f82bfbc414d")
 	)
 	(gr_rect
-		(start 20.983720 10.162791)
-		(end 23.588372 10.255814)
+		(start 16.715162 10.888372)
+		(end 18.929116 10.967442)
 		(stroke
 			(width 0)
 			(type default)
@@ -9261,8 +9952,8 @@
 		(uuid "935d6b9b-4dc9-433f-9aef-cedc5ac1c456")
 	)
 	(gr_rect
-		(start 27.588371 14.255815)
-		(end 28.983719 14.348837)
+		(start 22.329115 14.367443)
+		(end 23.515161 14.446511)
 		(stroke
 			(width 0)
 			(type default)
@@ -9272,8 +9963,8 @@
 		(uuid "93e72bbc-0c7e-4c15-ae01-58f21e89f5d3")
 	)
 	(gr_rect
-		(start 22.937209 12.302326)
-		(end 24.146511 12.395349)
+		(start 18.375628 12.706977)
+		(end 19.403534 12.786047)
 		(stroke
 			(width 0)
 			(type default)
@@ -9283,8 +9974,8 @@
 		(uuid "950ab6fb-c406-43cb-90b3-43fc3910984d")
 	)
 	(gr_rect
-		(start 28.797673 16.395349)
-		(end 29.541860 16.488372)
+		(start 23.357022 16.186047)
+		(end 23.989581 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -9294,8 +9985,8 @@
 		(uuid "956a53d0-b807-4387-bfff-87458419d26c")
 	)
 	(gr_rect
-		(start 34.472092 17.604651)
-		(end 36.611627 17.790697)
+		(start 28.180278 17.213953)
+		(end 29.998883 17.372092)
 		(stroke
 			(width 0)
 			(type default)
@@ -9305,8 +9996,8 @@
 		(uuid "96448b9a-ad1b-411f-88ec-8ad39f2d51a8")
 	)
 	(gr_rect
-		(start 21.820929 13.511628)
-		(end 22.751163 13.604651)
+		(start 17.426790 13.734884)
+		(end 18.217489 13.813953)
 		(stroke
 			(width 0)
 			(type default)
@@ -9316,8 +10007,8 @@
 		(uuid "97b7b41d-b91b-429d-9807-d75ab1745ddc")
 	)
 	(gr_rect
-		(start 34.286045 18.255813)
-		(end 35.402324 18.348838)
+		(start 28.022138 17.767441)
+		(end 28.970975 17.846512)
 		(stroke
 			(width 0)
 			(type default)
@@ -9327,8 +10018,8 @@
 		(uuid "990944bd-4be4-4f81-84d1-5a60e17e1e30")
 	)
 	(gr_rect
-		(start 27.216278 19.372093)
-		(end 28.704651 19.465116)
+		(start 22.012836 18.716279)
+		(end 23.277953 18.795349)
 		(stroke
 			(width 0)
 			(type default)
@@ -9338,8 +10029,8 @@
 		(uuid "99178851-e251-4903-93d5-0d4307a0af87")
 	)
 	(gr_rect
-		(start 16.053489 10.162791)
-		(end 18.751163 10.255814)
+		(start 12.524466 10.888372)
+		(end 14.817489 10.967442)
 		(stroke
 			(width 0)
 			(type default)
@@ -9349,8 +10040,8 @@
 		(uuid "9a2a4767-87ea-40ac-a286-dc9466a20934")
 	)
 	(gr_rect
-		(start 27.867441 20.116279)
-		(end 28.704651 20.209302)
+		(start 22.566325 19.348837)
+		(end 23.277953 19.427907)
 		(stroke
 			(width 0)
 			(type default)
@@ -9360,8 +10051,8 @@
 		(uuid "9a75216b-7a4e-4c4c-b6d0-251c4041be7e")
 	)
 	(gr_rect
-		(start 34.286045 18.162790)
-		(end 35.309301 18.255813)
+		(start 28.022138 17.688372)
+		(end 28.891906 17.767441)
 		(stroke
 			(width 0)
 			(type default)
@@ -9371,8 +10062,8 @@
 		(uuid "9b96ce71-e5b0-4fa3-8486-022662b34d2a")
 	)
 	(gr_rect
-		(start 20.425581 12.209303)
-		(end 21.634884 12.395349)
+		(start 16.240744 12.627908)
+		(end 17.268651 12.786047)
 		(stroke
 			(width 0)
 			(type default)
@@ -9382,8 +10073,8 @@
 		(uuid "9bf084c5-668e-4fb9-adaa-ab8fd61593e2")
 	)
 	(gr_rect
-		(start 20.053488 15.279069)
-		(end 20.611627 15.372092)
+		(start 15.924465 15.237209)
+		(end 16.398883 15.316278)
 		(stroke
 			(width 0)
 			(type default)
@@ -9393,8 +10084,8 @@
 		(uuid "9c35d574-7bc0-48de-ada5-48cbddf4b732")
 	)
 	(gr_rect
-		(start 15.588371 10.813955)
-		(end 16.890699 10.906978)
+		(start 12.129115 11.441862)
+		(end 13.236094 11.520931)
 		(stroke
 			(width 0)
 			(type default)
@@ -9404,8 +10095,8 @@
 		(uuid "9c9484c9-8fa2-46c7-a1e4-3201a85bda6c")
 	)
 	(gr_rect
-		(start 17.541860 10.627907)
-		(end 18.844185 10.720930)
+		(start 13.789581 11.283721)
+		(end 14.896557 11.362790)
 		(stroke
 			(width 0)
 			(type default)
@@ -9415,8 +10106,8 @@
 		(uuid "9c9a621d-d9de-44d3-ae1c-489f6ca8e6ef")
 	)
 	(gr_rect
-		(start 12.704652 7.465118)
-		(end 13.169768 22.441859)
+		(start 9.677954 8.595350)
+		(end 10.073303 21.325580)
 		(stroke
 			(width 0)
 			(type default)
@@ -9426,8 +10117,8 @@
 		(uuid "9d1237e7-c816-46a7-8306-5b12084fd44f")
 	)
 	(gr_rect
-		(start 28.704651 15.093024)
-		(end 29.448837 15.279069)
+		(start 23.277953 15.079070)
+		(end 23.910511 15.237209)
 		(stroke
 			(width 0)
 			(type default)
@@ -9437,8 +10128,8 @@
 		(uuid "9dda83cd-d8ef-49e2-b553-bf1c5a204f08")
 	)
 	(gr_rect
-		(start 21.913954 15.000001)
-		(end 23.402325 15.093024)
+		(start 17.505861 15.000001)
+		(end 18.770976 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -9448,8 +10139,8 @@
 		(uuid "9e0ef466-f956-45fd-8496-c229e8abe460")
 	)
 	(gr_rect
-		(start 23.030232 12.116280)
-		(end 24.239534 12.209303)
+		(start 18.454697 12.548838)
+		(end 19.482604 12.627908)
 		(stroke
 			(width 0)
 			(type default)
@@ -9459,8 +10150,8 @@
 		(uuid "9f53ad84-d9aa-45b5-a778-7f2dd8472f1d")
 	)
 	(gr_rect
-		(start 25.913952 18.534884)
-		(end 27.681394 18.720929)
+		(start 20.905859 18.004651)
+		(end 22.408185 18.162790)
 		(stroke
 			(width 0)
 			(type default)
@@ -9470,8 +10161,8 @@
 		(uuid "9fa918f4-9753-4b79-916b-3f594381ad97")
 	)
 	(gr_rect
-		(start 20.518604 10.720930)
-		(end 21.913954 10.813955)
+		(start 16.319813 11.362790)
+		(end 17.505861 11.441862)
 		(stroke
 			(width 0)
 			(type default)
@@ -9481,8 +10172,8 @@
 		(uuid "9ff3c065-ad28-4d43-bc12-96faf05d2261")
 	)
 	(gr_rect
-		(start 33.076742 9.790698)
-		(end 34.099999 9.883721)
+		(start 26.994231 10.572093)
+		(end 27.863999 10.651163)
 		(stroke
 			(width 0)
 			(type default)
@@ -9492,8 +10183,8 @@
 		(uuid "a144e6f8-2dbd-450c-80f8-bf3dfe0249b1")
 	)
 	(gr_rect
-		(start 16.239535 17.976745)
-		(end 17.169767 20.302325)
+		(start 12.682605 17.530233)
+		(end 13.473302 19.506976)
 		(stroke
 			(width 0)
 			(type default)
@@ -9503,8 +10194,8 @@
 		(uuid "a174b578-9e1a-43e8-b87e-b826c32cf6f1")
 	)
 	(gr_rect
-		(start 31.867440 15.837210)
-		(end 32.704649 15.930233)
+		(start 25.966324 15.711628)
+		(end 26.677952 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -9514,8 +10205,8 @@
 		(uuid "a1a0e541-71bf-4fb4-93fb-ec462748812e")
 	)
 	(gr_rect
-		(start 30.099999 19.093022)
-		(end 30.937208 19.186047)
+		(start 24.463999 18.479069)
+		(end 25.175627 18.558140)
 		(stroke
 			(width 0)
 			(type default)
@@ -9525,8 +10216,8 @@
 		(uuid "a1dd0778-aacf-458f-84ca-e5b3eaf65449")
 	)
 	(gr_rect
-		(start 31.867440 17.976745)
-		(end 32.797674 18.069767)
+		(start 25.966324 17.530233)
+		(end 26.757023 17.609302)
 		(stroke
 			(width 0)
 			(type default)
@@ -9536,8 +10227,8 @@
 		(uuid "a269d229-fbbe-48d8-9e7f-55b8b452bb3f")
 	)
 	(gr_rect
-		(start 35.495347 9.697675)
-		(end 36.518602 9.790698)
+		(start 29.050045 10.493024)
+		(end 29.919812 10.572093)
 		(stroke
 			(width 0)
 			(type default)
@@ -9547,8 +10238,8 @@
 		(uuid "a3301711-91ae-42eb-8f66-b2331dedaac1")
 	)
 	(gr_rect
-		(start 27.309301 19.465116)
-		(end 28.704651 19.558138)
+		(start 22.091906 18.795349)
+		(end 23.277953 18.874417)
 		(stroke
 			(width 0)
 			(type default)
@@ -9558,8 +10249,8 @@
 		(uuid "a371988b-83ad-4f5b-9f59-06844365d9dc")
 	)
 	(gr_rect
-		(start 16.239535 13.139535)
-		(end 18.658140 13.232558)
+		(start 12.682605 13.418605)
+		(end 14.738419 13.497674)
 		(stroke
 			(width 0)
 			(type default)
@@ -9569,8 +10260,8 @@
 		(uuid "a56435cf-a50c-4f82-9e52-da25f13cc14a")
 	)
 	(gr_rect
-		(start 33.076742 10.534884)
-		(end 34.658138 10.627907)
+		(start 26.994231 11.204651)
+		(end 28.338417 11.283721)
 		(stroke
 			(width 0)
 			(type default)
@@ -9580,8 +10271,8 @@
 		(uuid "a6a380ca-e639-43c5-a8a5-3163a45390e4")
 	)
 	(gr_rect
-		(start 25.913952 18.069767)
-		(end 27.309301 18.162790)
+		(start 20.905859 17.609302)
+		(end 22.091906 17.688372)
 		(stroke
 			(width 0)
 			(type default)
@@ -9591,8 +10282,8 @@
 		(uuid "a937c149-26e3-468b-ba7e-7b5e6d068676")
 	)
 	(gr_rect
-		(start 23.216279 14.255815)
-		(end 23.960464 14.348837)
+		(start 18.612837 14.367443)
+		(end 19.245394 14.446511)
 		(stroke
 			(width 0)
 			(type default)
@@ -9602,8 +10293,8 @@
 		(uuid "a9b0f54d-adfb-4b08-b9cc-3c11b4449353")
 	)
 	(gr_rect
-		(start 30.193021 17.976745)
-		(end 31.402324 18.069767)
+		(start 24.543068 17.530233)
+		(end 25.570975 17.609302)
 		(stroke
 			(width 0)
 			(type default)
@@ -9613,8 +10304,8 @@
 		(uuid "a9c60d56-54de-4fb2-ba69-2c7e4652dd6f")
 	)
 	(gr_rect
-		(start 15.588371 12.302326)
-		(end 16.797674 12.395349)
+		(start 12.129115 12.706977)
+		(end 13.157023 12.786047)
 		(stroke
 			(width 0)
 			(type default)
@@ -9624,8 +10315,8 @@
 		(uuid "a9dc1501-6fc6-4602-bc38-669c32173832")
 	)
 	(gr_rect
-		(start 15.681396 10.627907)
-		(end 17.262790 10.720930)
+		(start 12.208187 11.283721)
+		(end 13.552372 11.362790)
 		(stroke
 			(width 0)
 			(type default)
@@ -9635,8 +10326,8 @@
 		(uuid "aa81fb3a-7d47-4e8a-96b3-57d6eea4d951")
 	)
 	(gr_rect
-		(start 22.751163 14.813953)
-		(end 23.495348 15.000001)
+		(start 18.217489 14.841860)
+		(end 18.850046 15.000001)
 		(stroke
 			(width 0)
 			(type default)
@@ -9646,8 +10337,8 @@
 		(uuid "aac77eb0-c804-4c32-b58e-63307897a8a1")
 	)
 	(gr_rect
-		(start 28.890696 16.488372)
-		(end 29.541860 16.581395)
+		(start 23.436092 16.265116)
+		(end 23.989581 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -9657,8 +10348,8 @@
 		(uuid "ab11ac3c-81a2-40a7-b2ea-42e65df9dc69")
 	)
 	(gr_rect
-		(start 21.913954 15.186047)
-		(end 23.216279 15.372092)
+		(start 17.505861 15.158140)
+		(end 18.612837 15.316278)
 		(stroke
 			(width 0)
 			(type default)
@@ -9668,8 +10359,8 @@
 		(uuid "ac3f37b9-cece-4117-a8fb-ef3b238f5d8b")
 	)
 	(gr_rect
-		(start 16.332558 13.232558)
-		(end 18.565117 13.325582)
+		(start 12.761674 13.497674)
+		(end 14.659349 13.576745)
 		(stroke
 			(width 0)
 			(type default)
@@ -9679,8 +10370,8 @@
 		(uuid "ac679d26-28d1-4c45-af6d-24edff0d20c5")
 	)
 	(gr_rect
-		(start 32.239533 18.255813)
-		(end 32.332556 18.348838)
+		(start 26.282603 17.767441)
+		(end 26.361673 17.846512)
 		(stroke
 			(width 0)
 			(type default)
@@ -9690,8 +10381,8 @@
 		(uuid "ac80c04d-68fa-43c4-bccd-29a322936a1f")
 	)
 	(gr_rect
-		(start 30.099999 18.162790)
-		(end 31.123255 18.255813)
+		(start 24.463999 17.688372)
+		(end 25.333767 17.767441)
 		(stroke
 			(width 0)
 			(type default)
@@ -9701,8 +10392,8 @@
 		(uuid "acb84f9a-997d-449d-afe3-2920a202435b")
 	)
 	(gr_rect
-		(start 16.518605 16.116279)
-		(end 16.890699 16.209301)
+		(start 12.919814 15.948837)
+		(end 13.236094 16.027906)
 		(stroke
 			(width 0)
 			(type default)
@@ -9712,8 +10403,8 @@
 		(uuid "accd0cfa-bbe7-41e5-ace2-4c18a01f28c3")
 	)
 	(gr_rect
-		(start 20.797674 10.348837)
-		(end 23.774418 10.441862)
+		(start 16.557023 11.046511)
+		(end 19.087255 11.125583)
 		(stroke
 			(width 0)
 			(type default)
@@ -9723,8 +10414,8 @@
 		(uuid "ae09a64e-0c39-422d-a7fb-6e49db595747")
 	)
 	(gr_rect
-		(start 20.518604 10.813955)
-		(end 21.727906 10.906978)
+		(start 16.319813 11.441862)
+		(end 17.347720 11.520931)
 		(stroke
 			(width 0)
 			(type default)
@@ -9734,8 +10425,8 @@
 		(uuid "ae263b09-3a1a-4228-8fea-42683b873b39")
 	)
 	(gr_rect
-		(start 20.704651 12.674419)
-		(end 23.960464 12.767442)
+		(start 16.477953 13.023256)
+		(end 19.245394 13.102326)
 		(stroke
 			(width 0)
 			(type default)
@@ -9745,8 +10436,8 @@
 		(uuid "ae7731d4-bc44-4036-b666-b9462c44380b")
 	)
 	(gr_rect
-		(start 25.913952 12.581396)
-		(end 27.030232 12.674419)
+		(start 20.905859 12.944187)
+		(end 21.854697 13.023256)
 		(stroke
 			(width 0)
 			(type default)
@@ -9756,8 +10447,8 @@
 		(uuid "ae8a37fa-7aa9-45d0-a22e-cd34cf8a3b02")
 	)
 	(gr_rect
-		(start 34.379068 11.837210)
-		(end 36.611627 12.023255)
+		(start 28.101208 12.311628)
+		(end 29.998883 12.469767)
 		(stroke
 			(width 0)
 			(type default)
@@ -9767,8 +10458,8 @@
 		(uuid "aec63060-34a6-4ad9-a58d-b5c21d2e2a34")
 	)
 	(gr_rect
-		(start 16.425581 15.930233)
-		(end 16.983721 16.023256)
+		(start 12.840744 15.790698)
+		(end 13.315163 15.869768)
 		(stroke
 			(width 0)
 			(type default)
@@ -9778,8 +10469,8 @@
 		(uuid "afb5400e-abf4-43ea-9c00-49a063fba913")
 	)
 	(gr_rect
-		(start 20.518604 12.488373)
-		(end 21.913954 12.581396)
+		(start 16.319813 12.865117)
+		(end 17.505861 12.944187)
 		(stroke
 			(width 0)
 			(type default)
@@ -9789,8 +10480,8 @@
 		(uuid "b038a22a-da16-4215-8e90-8ed37d1a6a52")
 	)
 	(gr_rect
-		(start 23.123254 16.209301)
-		(end 23.867441 16.302326)
+		(start 18.533766 16.027906)
+		(end 19.166325 16.106977)
 		(stroke
 			(width 0)
 			(type default)
@@ -9800,8 +10491,8 @@
 		(uuid "b065c3f2-b818-436f-8619-cce6a023e097")
 	)
 	(gr_rect
-		(start 15.495349 15.279069)
-		(end 17.913953 15.558140)
+		(start 12.050047 15.237209)
+		(end 14.105860 15.474419)
 		(stroke
 			(width 0)
 			(type default)
@@ -9811,8 +10502,8 @@
 		(uuid "b18d818d-9f28-4c9f-bb91-14f2f13659d7")
 	)
 	(gr_rect
-		(start 35.588370 13.325582)
-		(end 36.611627 13.511628)
+		(start 29.129115 13.576745)
+		(end 29.998883 13.734884)
 		(stroke
 			(width 0)
 			(type default)
@@ -9822,8 +10513,8 @@
 		(uuid "b1a4ffa1-4182-4652-8974-4f52a744e2d7")
 	)
 	(gr_rect
-		(start 16.053489 12.953489)
-		(end 18.844185 13.046512)
+		(start 12.524466 13.260466)
+		(end 14.896557 13.339535)
 		(stroke
 			(width 0)
 			(type default)
@@ -9833,8 +10524,8 @@
 		(uuid "b1c31a02-5d01-4f24-8895-fba462efb29e")
 	)
 	(gr_rect
-		(start 16.146512 10.069768)
-		(end 18.658140 10.162791)
+		(start 12.603535 10.809303)
+		(end 14.738419 10.888372)
 		(stroke
 			(width 0)
 			(type default)
@@ -9844,8 +10535,8 @@
 		(uuid "b2cec0b1-c287-4a47-8561-d845c3e0d420")
 	)
 	(gr_rect
-		(start 34.379068 19.465116)
-		(end 35.123254 19.558138)
+		(start 28.101208 18.795349)
+		(end 28.733766 18.874417)
 		(stroke
 			(width 0)
 			(type default)
@@ -9855,8 +10546,8 @@
 		(uuid "b2dddc27-aa98-4daa-9990-490a78c5c1dc")
 	)
 	(gr_rect
-		(start 19.309301 15.093024)
-		(end 19.867442 15.372092)
+		(start 15.291906 15.079070)
+		(end 15.766326 15.316278)
 		(stroke
 			(width 0)
 			(type default)
@@ -9866,8 +10557,8 @@
 		(uuid "b330d395-463a-4b6f-8d12-2528e185a40e")
 	)
 	(gr_rect
-		(start 30.751162 20.116279)
-		(end 32.983719 20.209302)
+		(start 25.017488 19.348837)
+		(end 26.915161 19.427907)
 		(stroke
 			(width 0)
 			(type default)
@@ -9877,8 +10568,8 @@
 		(uuid "b35cbb58-fb4f-4aff-b5cf-657f8ee3248d")
 	)
 	(gr_rect
-		(start 31.867440 15.000001)
-		(end 32.518603 15.279069)
+		(start 25.966324 15.000001)
+		(end 26.519813 15.237209)
 		(stroke
 			(width 0)
 			(type default)
@@ -9888,8 +10579,8 @@
 		(uuid "b414669f-80a3-4342-a6c9-ceead360321a")
 	)
 	(gr_rect
-		(start 34.379068 19.558138)
-		(end 36.704650 19.651163)
+		(start 28.101208 18.874417)
+		(end 30.077952 18.953489)
 		(stroke
 			(width 0)
 			(type default)
@@ -9899,8 +10590,8 @@
 		(uuid "b5ae50ac-543a-4f91-8ceb-4e472a396cf7")
 	)
 	(gr_rect
-		(start 33.076742 11.186046)
-		(end 35.216277 11.372094)
+		(start 26.994231 11.758139)
+		(end 28.812835 11.916280)
 		(stroke
 			(width 0)
 			(type default)
@@ -9910,8 +10601,8 @@
 		(uuid "b629ad5c-6a35-4dac-bf4f-6164e2832d80")
 	)
 	(gr_rect
-		(start 23.123254 14.348837)
-		(end 23.867441 14.441860)
+		(start 18.533766 14.446511)
+		(end 19.166325 14.525581)
 		(stroke
 			(width 0)
 			(type default)
@@ -9921,8 +10612,8 @@
 		(uuid "b655cc6c-1523-4918-828f-6f460ce99fbf")
 	)
 	(gr_rect
-		(start 25.913952 9.697675)
-		(end 26.937209 12.581396)
+		(start 20.905859 10.493024)
+		(end 21.775628 12.944187)
 		(stroke
 			(width 0)
 			(type default)
@@ -9932,8 +10623,8 @@
 		(uuid "b67b71f0-8e74-479b-9f97-71b05e9b25f6")
 	)
 	(gr_rect
-		(start 17.076744 14.441860)
-		(end 17.913953 14.627908)
+		(start 13.394232 14.525581)
+		(end 14.105860 14.683722)
 		(stroke
 			(width 0)
 			(type default)
@@ -9943,8 +10634,8 @@
 		(uuid "b6e17c72-cd99-4ee8-8394-1ebd52852325")
 	)
 	(gr_rect
-		(start 15.495349 11.837210)
-		(end 16.611628 12.116280)
+		(start 12.050047 12.311628)
+		(end 12.998884 12.548838)
 		(stroke
 			(width 0)
 			(type default)
@@ -9954,8 +10645,8 @@
 		(uuid "b80e3a3d-afba-4335-b6e7-6eb8b978fdc3")
 	)
 	(gr_rect
-		(start 21.913954 15.930233)
-		(end 22.565116 16.488372)
+		(start 17.505861 15.790698)
+		(end 18.059349 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -9965,8 +10656,8 @@
 		(uuid "b8886df6-f222-4c93-94a1-25668952f78c")
 	)
 	(gr_rect
-		(start 19.309301 19.186047)
-		(end 20.239535 19.279070)
+		(start 15.291906 18.558140)
+		(end 16.082605 18.637209)
 		(stroke
 			(width 0)
 			(type default)
@@ -9976,8 +10667,8 @@
 		(uuid "b9963635-db0e-459f-afd8-345d1a374f49")
 	)
 	(gr_rect
-		(start 27.774418 20.023256)
-		(end 28.704651 20.116279)
+		(start 22.487255 19.269768)
+		(end 23.277953 19.348837)
 		(stroke
 			(width 0)
 			(type default)
@@ -9987,8 +10678,8 @@
 		(uuid "b9be7b0e-ba3a-4a64-8c5c-b0b24945c6b3")
 	)
 	(gr_rect
-		(start 21.913954 15.651163)
-		(end 23.495348 15.744185)
+		(start 17.505861 15.553489)
+		(end 18.850046 15.632557)
 		(stroke
 			(width 0)
 			(type default)
@@ -9998,8 +10689,8 @@
 		(uuid "b9ef6db5-ac90-47c1-88ad-0868e94b13fd")
 	)
 	(gr_rect
-		(start 20.704651 10.534884)
-		(end 23.960464 10.627907)
+		(start 16.477953 11.204651)
+		(end 19.245394 11.283721)
 		(stroke
 			(width 0)
 			(type default)
@@ -10009,8 +10700,8 @@
 		(uuid "ba8f4b91-6454-4a60-952f-4c929d89520b")
 	)
 	(gr_rect
-		(start 15.495349 15.093024)
-		(end 16.704651 15.279069)
+		(start 12.050047 15.079070)
+		(end 13.077953 15.237209)
 		(stroke
 			(width 0)
 			(type default)
@@ -10020,8 +10711,8 @@
 		(uuid "bae43f02-0189-4f88-ba7a-a37145138c13")
 	)
 	(gr_rect
-		(start 35.402324 13.139535)
-		(end 36.611627 13.325582)
+		(start 28.970975 13.418605)
+		(end 29.998883 13.576745)
 		(stroke
 			(width 0)
 			(type default)
@@ -10031,8 +10722,8 @@
 		(uuid "bc0e5fc3-559c-4f83-b27c-c27ab054bdce")
 	)
 	(gr_rect
-		(start 21.541861 9.790698)
-		(end 23.123254 9.883721)
+		(start 17.189582 10.572093)
+		(end 18.533766 10.651163)
 		(stroke
 			(width 0)
 			(type default)
@@ -10042,8 +10733,8 @@
 		(uuid "bd0b165a-52c5-47ff-8e80-cb5141ba899f")
 	)
 	(gr_rect
-		(start 16.890699 14.813953)
-		(end 17.913953 15.093024)
+		(start 13.236094 14.841860)
+		(end 14.105860 15.079070)
 		(stroke
 			(width 0)
 			(type default)
@@ -10053,8 +10744,8 @@
 		(uuid "bdfd7c77-31b9-40f8-aa66-9804a87a1099")
 	)
 	(gr_rect
-		(start 19.216279 15.372092)
-		(end 19.774418 15.651163)
+		(start 15.212837 15.316278)
+		(end 15.687255 15.553489)
 		(stroke
 			(width 0)
 			(type default)
@@ -10064,8 +10755,8 @@
 		(uuid "c02cc7ba-f1f7-4456-a2a6-dae66a7ffc91")
 	)
 	(gr_rect
-		(start 35.774418 19.372093)
-		(end 36.704650 19.558138)
+		(start 29.287255 18.716279)
+		(end 30.077952 18.874417)
 		(stroke
 			(width 0)
 			(type default)
@@ -10075,8 +10766,8 @@
 		(uuid "c04aabe4-bc82-4bf1-bac7-10d60093deec")
 	)
 	(gr_rect
-		(start 32.053487 16.116279)
-		(end 33.913952 16.209301)
+		(start 26.124464 15.948837)
+		(end 27.705859 16.027906)
 		(stroke
 			(width 0)
 			(type default)
@@ -10086,8 +10777,8 @@
 		(uuid "c0b34d78-7db4-40ac-8041-ea1167ec9c73")
 	)
 	(gr_rect
-		(start 16.611628 9.790698)
-		(end 18.193024 9.883721)
+		(start 12.998884 10.572093)
+		(end 14.343070 10.651163)
 		(stroke
 			(width 0)
 			(type default)
@@ -10097,8 +10788,8 @@
 		(uuid "c12940d9-5470-4ed6-b1cf-442b9f3aab06")
 	)
 	(gr_rect
-		(start 25.913952 18.906977)
-		(end 26.751162 20.395348)
+		(start 20.905859 18.320930)
+		(end 21.617488 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -10108,8 +10799,8 @@
 		(uuid "c18c91fc-708a-424a-a39d-952ac0e94e93")
 	)
 	(gr_rect
-		(start 15.495349 15.558140)
-		(end 17.169767 15.651163)
+		(start 12.050047 15.474419)
+		(end 13.473302 15.553489)
 		(stroke
 			(width 0)
 			(type default)
@@ -10119,8 +10810,8 @@
 		(uuid "c23e2959-a5bc-4d08-891a-c7eabb6f75d7")
 	)
 	(gr_rect
-		(start 20.518604 12.395349)
-		(end 21.727906 12.488373)
+		(start 16.319813 12.786047)
+		(end 17.347720 12.865117)
 		(stroke
 			(width 0)
 			(type default)
@@ -10130,8 +10821,8 @@
 		(uuid "c24dec12-124f-45f8-bc15-757a33820791")
 	)
 	(gr_rect
-		(start 33.076742 10.162791)
-		(end 34.379068 10.348837)
+		(start 26.994231 10.888372)
+		(end 28.101208 11.046511)
 		(stroke
 			(width 0)
 			(type default)
@@ -10141,8 +10832,8 @@
 		(uuid "c399d631-19a9-443f-92a8-ac39ca1e03c3")
 	)
 	(gr_rect
-		(start 16.797674 15.093024)
-		(end 17.913953 15.279069)
+		(start 13.157023 15.079070)
+		(end 14.105860 15.237209)
 		(stroke
 			(width 0)
 			(type default)
@@ -10152,8 +10843,8 @@
 		(uuid "c42bc290-7e96-4352-a104-8fa88adb89eb")
 	)
 	(gr_rect
-		(start 16.983721 13.511628)
-		(end 17.820931 13.604651)
+		(start 13.315163 13.734884)
+		(end 14.026791 13.813953)
 		(stroke
 			(width 0)
 			(type default)
@@ -10163,8 +10854,8 @@
 		(uuid "c61d920c-5022-4796-bb1d-cd1db4ba2ff2")
 	)
 	(gr_rect
-		(start 34.565115 17.511629)
-		(end 36.704650 17.604651)
+		(start 28.259348 17.134885)
+		(end 30.077952 17.213953)
 		(stroke
 			(width 0)
 			(type default)
@@ -10174,8 +10865,8 @@
 		(uuid "c74c4ea6-472d-49be-9260-df77398013d5")
 	)
 	(gr_rect
-		(start 19.402326 14.906976)
-		(end 20.518604 15.000001)
+		(start 15.370977 14.920930)
+		(end 16.319813 15.000001)
 		(stroke
 			(width 0)
 			(type default)
@@ -10185,8 +10876,8 @@
 		(uuid "c829bb1b-f9b4-4545-89d5-4a306c2695c3")
 	)
 	(gr_rect
-		(start 16.983721 14.627908)
-		(end 17.913953 14.813953)
+		(start 13.315163 14.683722)
+		(end 14.105860 14.841860)
 		(stroke
 			(width 0)
 			(type default)
@@ -10196,8 +10887,8 @@
 		(uuid "c8441c83-ce94-4b36-9c93-133798086ffd")
 	)
 	(gr_rect
-		(start 16.332558 15.744185)
-		(end 17.076744 15.837210)
+		(start 12.761674 15.632557)
+		(end 13.394232 15.711628)
 		(stroke
 			(width 0)
 			(type default)
@@ -10207,8 +10898,8 @@
 		(uuid "c88a4e1b-1b9d-4dd6-8686-0bebbde41825")
 	)
 	(gr_rect
-		(start 19.960465 15.093024)
-		(end 20.611627 15.279069)
+		(start 15.845395 15.079070)
+		(end 16.398883 15.237209)
 		(stroke
 			(width 0)
 			(type default)
@@ -10218,8 +10909,8 @@
 		(uuid "c9d042b5-926c-4f47-a403-688ccd739517")
 	)
 	(gr_rect
-		(start 33.076742 11.093023)
-		(end 35.123254 11.186046)
+		(start 26.994231 11.679070)
+		(end 28.733766 11.758139)
 		(stroke
 			(width 0)
 			(type default)
@@ -10229,8 +10920,8 @@
 		(uuid "cdb4eb91-16a9-4984-9062-665637917760")
 	)
 	(gr_rect
-		(start 25.913952 18.255813)
-		(end 27.495348 18.441861)
+		(start 20.905859 17.767441)
+		(end 22.250046 17.925582)
 		(stroke
 			(width 0)
 			(type default)
@@ -10240,8 +10931,8 @@
 		(uuid "cdf508f2-9c8a-4691-9c65-e60a62a3579d")
 	)
 	(gr_rect
-		(start 33.262790 14.813953)
-		(end 34.099999 14.906976)
+		(start 27.152372 14.841860)
+		(end 27.863999 14.920930)
 		(stroke
 			(width 0)
 			(type default)
@@ -10251,8 +10942,8 @@
 		(uuid "ce14e29f-a208-4d7b-a04b-45e5cd00151d")
 	)
 	(gr_rect
-		(start 21.262790 20.302325)
-		(end 22.100000 20.395348)
+		(start 16.952371 19.506976)
+		(end 17.664000 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -10262,8 +10953,8 @@
 		(uuid "cf099701-3666-47be-b134-5936b27e652d")
 	)
 	(gr_rect
-		(start 23.123254 11.186046)
-		(end 24.239534 11.558139)
+		(start 18.533766 11.758139)
+		(end 19.482604 12.074418)
 		(stroke
 			(width 0)
 			(type default)
@@ -10273,8 +10964,8 @@
 		(uuid "cf5dc3ec-ad94-4af4-baf1-19f97c657a19")
 	)
 	(gr_rect
-		(start 21.913954 14.255815)
-		(end 22.565116 15.000001)
+		(start 17.505861 14.367443)
+		(end 18.059349 15.000001)
 		(stroke
 			(width 0)
 			(type default)
@@ -10284,8 +10975,8 @@
 		(uuid "cf77605a-1e8f-4d1e-8e1d-ab4de181866d")
 	)
 	(gr_rect
-		(start 22.844186 14.720931)
-		(end 23.588372 14.813953)
+		(start 18.296558 14.762791)
+		(end 18.929116 14.841860)
 		(stroke
 			(width 0)
 			(type default)
@@ -10295,8 +10986,8 @@
 		(uuid "cffceec1-227a-4a5f-8751-9d16cc4b2080")
 	)
 	(gr_rect
-		(start 35.123254 15.744185)
-		(end 35.774418 16.488372)
+		(start 28.733766 15.632557)
+		(end 29.287255 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -10306,8 +10997,8 @@
 		(uuid "d2ecd9b9-bd7e-4b2e-93a5-a857a53e002c")
 	)
 	(gr_rect
-		(start 31.960465 18.069767)
-		(end 32.611626 18.162790)
+		(start 26.045395 17.609302)
+		(end 26.598882 17.688372)
 		(stroke
 			(width 0)
 			(type default)
@@ -10317,8 +11008,8 @@
 		(uuid "d3585998-d5b4-4990-85c9-90f5b9f3519a")
 	)
 	(gr_rect
-		(start 19.309301 20.302325)
-		(end 20.146511 20.395348)
+		(start 15.291906 19.506976)
+		(end 16.003534 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -10328,8 +11019,8 @@
 		(uuid "d3659401-2f95-42cd-9acb-d65c5fcdf9a8")
 	)
 	(gr_rect
-		(start 27.588371 16.488372)
-		(end 28.146510 16.581395)
+		(start 22.329115 16.265116)
+		(end 22.803534 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -10339,8 +11030,8 @@
 		(uuid "d3cc1622-3cd0-476e-8b8c-a9a3db1f5369")
 	)
 	(gr_rect
-		(start 31.960465 15.930233)
-		(end 32.983719 16.023256)
+		(start 26.045395 15.790698)
+		(end 26.915161 15.869768)
 		(stroke
 			(width 0)
 			(type default)
@@ -10350,8 +11041,8 @@
 		(uuid "d3fcfaf8-682c-4490-909c-b2f27cdb0e19")
 	)
 	(gr_rect
-		(start 20.611627 10.627907)
-		(end 22.193022 10.720930)
+		(start 16.398883 11.283721)
+		(end 17.743069 11.362790)
 		(stroke
 			(width 0)
 			(type default)
@@ -10361,8 +11052,8 @@
 		(uuid "d4b08b30-c305-48c9-9703-addb7cd897a7")
 	)
 	(gr_rect
-		(start 15.495349 15.651163)
-		(end 16.239535 16.488372)
+		(start 12.050047 15.553489)
+		(end 12.682605 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -10372,8 +11063,8 @@
 		(uuid "d54c5b82-06c5-413d-9b2a-c1305161fce2")
 	)
 	(gr_rect
-		(start 20.053488 15.372092)
-		(end 20.704651 15.558140)
+		(start 15.924465 15.316278)
+		(end 16.477953 15.474419)
 		(stroke
 			(width 0)
 			(type default)
@@ -10383,8 +11074,8 @@
 		(uuid "d84be5bd-88a6-49be-87b8-6eecf7ecbb01")
 	)
 	(gr_rect
-		(start 27.960464 20.209302)
-		(end 28.704651 20.395348)
+		(start 22.645394 19.427907)
+		(end 23.277953 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -10394,8 +11085,8 @@
 		(uuid "d941dba7-d692-42c6-9632-b157a6cfa7a2")
 	)
 	(gr_rect
-		(start 21.355813 9.883721)
-		(end 23.309302 9.976746)
+		(start 17.031441 10.651163)
+		(end 18.691907 10.730234)
 		(stroke
 			(width 0)
 			(type default)
@@ -10405,8 +11096,8 @@
 		(uuid "d9524e83-9f57-47e2-b2b7-05cfbcaefa68")
 	)
 	(gr_rect
-		(start 35.030231 20.302325)
-		(end 36.053486 20.395348)
+		(start 28.654696 19.506976)
+		(end 29.524463 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -10416,8 +11107,8 @@
 		(uuid "d9bb345c-aad2-47e1-84e7-1ddf00800284")
 	)
 	(gr_rect
-		(start 34.286045 17.976745)
-		(end 35.309301 18.069767)
+		(start 28.022138 17.530233)
+		(end 28.891906 17.609302)
 		(stroke
 			(width 0)
 			(type default)
@@ -10427,8 +11118,8 @@
 		(uuid "da31dcdb-68f5-464d-b950-fc8f809e5918")
 	)
 	(gr_rect
-		(start 34.286045 20.023256)
-		(end 36.518602 20.116279)
+		(start 28.022138 19.269768)
+		(end 29.919812 19.348837)
 		(stroke
 			(width 0)
 			(type default)
@@ -10438,8 +11129,8 @@
 		(uuid "dba474b0-86e2-4cdb-92e7-49a78f5717d9")
 	)
 	(gr_rect
-		(start 31.867440 15.558140)
-		(end 32.518603 15.744185)
+		(start 25.966324 15.474419)
+		(end 26.519813 15.632557)
 		(stroke
 			(width 0)
 			(type default)
@@ -10449,8 +11140,8 @@
 		(uuid "dbc8afef-26dd-4617-87cd-5dbc7ab89b52")
 	)
 	(gr_rect
-		(start 22.751163 12.488373)
-		(end 24.053488 12.581396)
+		(start 18.217489 12.865117)
+		(end 19.324465 12.944187)
 		(stroke
 			(width 0)
 			(type default)
@@ -10460,8 +11151,8 @@
 		(uuid "dc1171b0-bdb4-4a02-9039-76f89e6bddf8")
 	)
 	(gr_rect
-		(start 19.309301 17.232558)
-		(end 20.146511 18.348838)
+		(start 15.291906 16.897674)
+		(end 16.003534 17.846512)
 		(stroke
 			(width 0)
 			(type default)
@@ -10471,8 +11162,8 @@
 		(uuid "dc7d66a4-1ef7-42b8-a452-c05989fb95c2")
 	)
 	(gr_rect
-		(start 21.913954 15.372092)
-		(end 23.309302 15.465117)
+		(start 17.505861 15.316278)
+		(end 18.691907 15.395349)
 		(stroke
 			(width 0)
 			(type default)
@@ -10482,8 +11173,8 @@
 		(uuid "de9c5ad0-6dd5-4628-89c3-eace66e524a3")
 	)
 	(gr_rect
-		(start 15.774419 10.441862)
-		(end 18.937208 10.627907)
+		(start 12.287256 11.125583)
+		(end 14.975627 11.283721)
 		(stroke
 			(width 0)
 			(type default)
@@ -10493,8 +11184,8 @@
 		(uuid "deacc431-cf09-4431-ba67-7ad6401d3e73")
 	)
 	(gr_rect
-		(start 15.867442 12.767442)
-		(end 19.030233 12.860465)
+		(start 12.366326 13.102326)
+		(end 15.054698 13.181395)
 		(stroke
 			(width 0)
 			(type default)
@@ -10504,8 +11195,8 @@
 		(uuid "e0c83c3b-0f91-416c-96f7-0705da812e89")
 	)
 	(gr_rect
-		(start 23.030232 12.209303)
-		(end 24.146511 12.302326)
+		(start 18.454697 12.627908)
+		(end 19.403534 12.706977)
 		(stroke
 			(width 0)
 			(type default)
@@ -10515,8 +11206,8 @@
 		(uuid "e111887b-ee83-40d7-9724-ca1fd29ade99")
 	)
 	(gr_rect
-		(start 16.425581 9.883721)
-		(end 18.379069 9.976746)
+		(start 12.840744 10.651163)
+		(end 14.501209 10.730234)
 		(stroke
 			(width 0)
 			(type default)
@@ -10526,8 +11217,8 @@
 		(uuid "e140bdaf-f025-45b6-a83b-916a4e5669c6")
 	)
 	(gr_rect
-		(start 15.588371 12.209303)
-		(end 16.704651 12.302326)
+		(start 12.129115 12.627908)
+		(end 13.077953 12.706977)
 		(stroke
 			(width 0)
 			(type default)
@@ -10537,8 +11228,8 @@
 		(uuid "e202301e-ff5f-476c-9ea1-a27f161c2dc5")
 	)
 	(gr_rect
-		(start 25.913952 17.976745)
-		(end 27.216278 18.069767)
+		(start 20.905859 17.530233)
+		(end 22.012836 17.609302)
 		(stroke
 			(width 0)
 			(type default)
@@ -10548,8 +11239,8 @@
 		(uuid "e3d892b7-b02b-49fb-9baa-fd94cdc5e2a9")
 	)
 	(gr_rect
-		(start 35.588370 19.279070)
-		(end 36.704650 19.372093)
+		(start 29.129115 18.637209)
+		(end 30.077952 18.716279)
 		(stroke
 			(width 0)
 			(type default)
@@ -10559,8 +11250,8 @@
 		(uuid "e3e50688-7c49-4ef5-a9e5-e29e4ee9178d")
 	)
 	(gr_rect
-		(start 30.937208 20.209302)
-		(end 32.053487 20.302325)
+		(start 25.175627 19.427907)
+		(end 26.124464 19.506976)
 		(stroke
 			(width 0)
 			(type default)
@@ -10570,8 +11261,8 @@
 		(uuid "e4204405-cf1c-4501-84c9-a3a82fc17da2")
 	)
 	(gr_rect
-		(start 34.286045 18.069767)
-		(end 35.216277 18.162790)
+		(start 28.022138 17.609302)
+		(end 28.812835 17.688372)
 		(stroke
 			(width 0)
 			(type default)
@@ -10581,8 +11272,8 @@
 		(uuid "e5204d11-0cdd-4a5e-92c0-3750ff4b090c")
 	)
 	(gr_rect
-		(start 33.169765 9.697675)
-		(end 34.006974 9.790698)
+		(start 27.073300 10.493024)
+		(end 27.784928 10.572093)
 		(stroke
 			(width 0)
 			(type default)
@@ -10592,8 +11283,8 @@
 		(uuid "e58a2368-c84b-4ed0-98d6-47897bccc6ef")
 	)
 	(gr_rect
-		(start 28.611628 16.023256)
-		(end 29.355812 16.209301)
+		(start 23.198884 15.869768)
+		(end 23.831440 16.027906)
 		(stroke
 			(width 0)
 			(type default)
@@ -10603,8 +11294,8 @@
 		(uuid "e593a638-2cc5-4b27-9cae-f40a2ed645c3")
 	)
 	(gr_rect
-		(start 15.495349 11.465116)
-		(end 16.518605 11.837210)
+		(start 12.050047 11.995349)
+		(end 12.919814 12.311628)
 		(stroke
 			(width 0)
 			(type default)
@@ -10614,8 +11305,8 @@
 		(uuid "e5a68f63-15a0-4942-b750-e9deadddc192")
 	)
 	(gr_rect
-		(start 35.774418 17.976745)
-		(end 36.425579 18.069767)
+		(start 29.287255 17.530233)
+		(end 29.840742 17.609302)
 		(stroke
 			(width 0)
 			(type default)
@@ -10625,8 +11316,8 @@
 		(uuid "e720f3a9-a9a2-42a7-83f1-b785ff90f257")
 	)
 	(gr_rect
-		(start 27.495348 19.651163)
-		(end 28.704651 19.744186)
+		(start 22.250046 18.953489)
+		(end 23.277953 19.032558)
 		(stroke
 			(width 0)
 			(type default)
@@ -10636,8 +11327,8 @@
 		(uuid "e7d53bdd-92ab-4448-a0dc-9018ec572f54")
 	)
 	(gr_rect
-		(start 30.472092 19.930232)
-		(end 32.983719 20.023256)
+		(start 24.780278 19.190697)
+		(end 26.915161 19.269768)
 		(stroke
 			(width 0)
 			(type default)
@@ -10647,8 +11338,8 @@
 		(uuid "e998d33e-d076-4ed2-83f8-732dfef2ab00")
 	)
 	(gr_rect
-		(start 25.913952 18.720929)
-		(end 28.704651 18.906977)
+		(start 20.905859 18.162790)
+		(end 23.277953 18.320930)
 		(stroke
 			(width 0)
 			(type default)
@@ -10658,8 +11349,8 @@
 		(uuid "e9f179bf-c4fc-4a5f-ae99-b48d24ab99e0")
 	)
 	(gr_rect
-		(start 25.913952 18.162790)
-		(end 27.402325 18.255813)
+		(start 20.905859 17.688372)
+		(end 22.170976 17.767441)
 		(stroke
 			(width 0)
 			(type default)
@@ -10669,8 +11360,8 @@
 		(uuid "ea46494d-123a-4014-8f12-ca57e6c874d3")
 	)
 	(gr_rect
-		(start 35.309301 13.046512)
-		(end 36.611627 13.139535)
+		(start 28.891906 13.339535)
+		(end 29.998883 13.418605)
 		(stroke
 			(width 0)
 			(type default)
@@ -10680,8 +11371,8 @@
 		(uuid "ea553ddf-431c-4e8d-8499-f92cbb0a1c5a")
 	)
 	(gr_rect
-		(start 32.332556 20.209302)
-		(end 32.983719 20.395348)
+		(start 26.361673 19.427907)
+		(end 26.915161 19.586046)
 		(stroke
 			(width 0)
 			(type default)
@@ -10691,8 +11382,8 @@
 		(uuid "eb29b815-75bb-4361-b6ab-da5646ebe955")
 	)
 	(gr_rect
-		(start 34.472092 19.372093)
-		(end 34.844184 19.465116)
+		(start 28.180278 18.716279)
+		(end 28.496556 18.795349)
 		(stroke
 			(width 0)
 			(type default)
@@ -10702,8 +11393,8 @@
 		(uuid "eb60b120-c5c1-4a1b-8b88-da3ba3c9cbae")
 	)
 	(gr_rect
-		(start 25.913952 17.604651)
-		(end 26.937209 17.697674)
+		(start 20.905859 17.213953)
+		(end 21.775628 17.293023)
 		(stroke
 			(width 0)
 			(type default)
@@ -10713,8 +11404,8 @@
 		(uuid "eb62042d-d1dc-4c2d-aab2-22ea0935e594")
 	)
 	(gr_rect
-		(start 31.123255 17.232558)
-		(end 32.146510 17.325581)
+		(start 25.333767 16.897674)
+		(end 26.203533 16.976744)
 		(stroke
 			(width 0)
 			(type default)
@@ -10724,8 +11415,8 @@
 		(uuid "ec4a6489-251e-4112-b1ec-47cf4ea4f324")
 	)
 	(gr_rect
-		(start 17.913953 10.720930)
-		(end 18.658140 10.813955)
+		(start 14.105860 11.362790)
+		(end 14.738419 11.441862)
 		(stroke
 			(width 0)
 			(type default)
@@ -10735,8 +11426,8 @@
 		(uuid "ee265a43-af8a-44ed-ad8b-5e610380eedd")
 	)
 	(gr_rect
-		(start 20.146511 15.558140)
-		(end 20.704651 15.651163)
+		(start 16.003534 15.474419)
+		(end 16.477953 15.553489)
 		(stroke
 			(width 0)
 			(type default)
@@ -10746,8 +11437,8 @@
 		(uuid "ee32ee30-166e-4abe-a275-8498148f8f76")
 	)
 	(gr_rect
-		(start 19.123256 15.651163)
-		(end 20.797674 15.837210)
+		(start 15.133768 15.553489)
+		(end 16.557023 15.711628)
 		(stroke
 			(width 0)
 			(type default)
@@ -10757,8 +11448,8 @@
 		(uuid "eea98ddf-d689-4540-bbef-f2dfdb1a0a1c")
 	)
 	(gr_rect
-		(start 30.565115 17.511629)
-		(end 32.704649 17.604651)
+		(start 24.859348 17.134885)
+		(end 26.677952 17.213953)
 		(stroke
 			(width 0)
 			(type default)
@@ -10768,8 +11459,8 @@
 		(uuid "eef152b7-8914-4961-8fcb-0f9fa17079a9")
 	)
 	(gr_rect
-		(start 32.239533 16.302326)
-		(end 33.727906 16.395349)
+		(start 26.282603 16.106977)
+		(end 27.547720 16.186047)
 		(stroke
 			(width 0)
 			(type default)
@@ -10779,8 +11470,8 @@
 		(uuid "eef23521-6766-4e1b-83c4-bc2107fbdff4")
 	)
 	(gr_rect
-		(start 23.588372 17.232558)
-		(end 24.425582 17.325581)
+		(start 18.929116 16.897674)
+		(end 19.640745 16.976744)
 		(stroke
 			(width 0)
 			(type default)
@@ -10790,8 +11481,8 @@
 		(uuid "ef3eef4c-096a-4f34-89a9-e2e7947c96d8")
 	)
 	(gr_rect
-		(start 23.216279 16.302326)
-		(end 23.960464 16.488372)
+		(start 18.612837 16.106977)
+		(end 19.245394 16.265116)
 		(stroke
 			(width 0)
 			(type default)
@@ -10801,8 +11492,8 @@
 		(uuid "ef44a84c-6c50-4cfe-989d-c028ec4dfaf6")
 	)
 	(gr_rect
-		(start 21.169767 13.232558)
-		(end 23.402325 13.325582)
+		(start 16.873302 13.497674)
+		(end 18.770976 13.576745)
 		(stroke
 			(width 0)
 			(type default)
@@ -10812,8 +11503,8 @@
 		(uuid "ef56b84a-53ac-49a5-9a34-3a05f0eebcb4")
 	)
 	(gr_rect
-		(start 15.588371 16.488372)
-		(end 16.146512 16.581395)
+		(start 12.129115 16.265116)
+		(end 12.603535 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -10823,8 +11514,8 @@
 		(uuid "f02ea24a-374d-4aa7-aa3e-817e1ff50f80")
 	)
 	(gr_rect
-		(start 33.448836 15.558140)
-		(end 34.193022 15.744185)
+		(start 27.310511 15.474419)
+		(end 27.943069 15.632557)
 		(stroke
 			(width 0)
 			(type default)
@@ -10834,8 +11525,8 @@
 		(uuid "f107f33a-fad4-4ad5-8351-60adcda82ecc")
 	)
 	(gr_rect
-		(start 30.099999 19.186047)
-		(end 31.030231 19.372093)
+		(start 24.463999 18.558140)
+		(end 25.254696 18.716279)
 		(stroke
 			(width 0)
 			(type default)
@@ -10845,8 +11536,8 @@
 		(uuid "f2ac93b2-132e-44fa-abb6-760673bb0dd4")
 	)
 	(gr_rect
-		(start 21.913954 15.093024)
-		(end 23.309302 15.186047)
+		(start 17.505861 15.079070)
+		(end 18.691907 15.158140)
 		(stroke
 			(width 0)
 			(type default)
@@ -10856,8 +11547,8 @@
 		(uuid "f4317aca-7da5-44e0-bce9-eecc44308031")
 	)
 	(gr_rect
-		(start 30.844185 17.325581)
-		(end 32.332556 17.418604)
+		(start 25.096557 16.976744)
+		(end 26.361673 17.055813)
 		(stroke
 			(width 0)
 			(type default)
@@ -10867,8 +11558,8 @@
 		(uuid "f49b160d-f2af-407a-ac2e-57bc2a2384d5")
 	)
 	(gr_rect
-		(start 19.030233 15.837210)
-		(end 20.797674 15.930233)
+		(start 15.054698 15.711628)
+		(end 16.557023 15.790698)
 		(stroke
 			(width 0)
 			(type default)
@@ -10878,8 +11569,8 @@
 		(uuid "f4a1fc0f-7d49-44a4-9d8c-c4899b33c64e")
 	)
 	(gr_rect
-		(start 31.867440 15.744185)
-		(end 32.611626 15.837210)
+		(start 25.966324 15.632557)
+		(end 26.598882 15.711628)
 		(stroke
 			(width 0)
 			(type default)
@@ -10889,8 +11580,8 @@
 		(uuid "f4aeb5e6-1627-4fc8-9348-fcfb26d9377b")
 	)
 	(gr_rect
-		(start 27.867441 17.232558)
-		(end 28.704651 17.325581)
+		(start 22.566325 16.897674)
+		(end 23.277953 16.976744)
 		(stroke
 			(width 0)
 			(type default)
@@ -10900,8 +11591,8 @@
 		(uuid "f518d464-99b5-4ed5-82a5-ba510b56fd7c")
 	)
 	(gr_rect
-		(start 23.309302 16.488372)
-		(end 24.053488 16.581395)
+		(start 18.691907 16.265116)
+		(end 19.324465 16.344186)
 		(stroke
 			(width 0)
 			(type default)
@@ -10911,8 +11602,8 @@
 		(uuid "f629f101-9590-4a63-a455-4f870dd38479")
 	)
 	(gr_rect
-		(start 19.309301 19.279070)
-		(end 20.146511 20.209302)
+		(start 15.291906 18.637209)
+		(end 16.003534 19.427907)
 		(stroke
 			(width 0)
 			(type default)
@@ -10922,8 +11613,8 @@
 		(uuid "f7191ad2-5e67-40d6-9bc6-a3a81acc48f5")
 	)
 	(gr_rect
-		(start 27.030232 19.093022)
-		(end 28.704651 19.279070)
+		(start 21.854697 18.479069)
+		(end 23.277953 18.637209)
 		(stroke
 			(width 0)
 			(type default)
@@ -10933,8 +11624,8 @@
 		(uuid "f73f4b9b-92da-4c52-adea-0c32813e3349")
 	)
 	(gr_rect
-		(start 34.379068 18.534884)
-		(end 36.239534 18.627906)
+		(start 28.101208 18.004651)
+		(end 29.682604 18.083720)
 		(stroke
 			(width 0)
 			(type default)
@@ -10944,8 +11635,8 @@
 		(uuid "f75780b5-fc4e-413b-9366-6cea73cff45d")
 	)
 	(gr_rect
-		(start 32.239533 14.441860)
-		(end 33.727906 14.534883)
+		(start 26.282603 14.525581)
+		(end 27.547720 14.604651)
 		(stroke
 			(width 0)
 			(type default)
@@ -10955,8 +11646,8 @@
 		(uuid "fa1f4df7-7c40-42fe-bd4c-4fd60c1a7038")
 	)
 	(gr_rect
-		(start 30.286046 13.511628)
-		(end 31.216278 13.604651)
+		(start 24.622139 13.734884)
+		(end 25.412836 13.813953)
 		(stroke
 			(width 0)
 			(type default)
@@ -10966,8 +11657,8 @@
 		(uuid "fb9b5e3b-767f-4612-8d31-2a54c5b74f7f")
 	)
 	(gr_rect
-		(start 20.890697 12.953489)
-		(end 23.681395 13.046512)
+		(start 16.636092 13.260466)
+		(end 19.008186 13.339535)
 		(stroke
 			(width 0)
 			(type default)
@@ -10977,8 +11668,8 @@
 		(uuid "fbd1fdea-c85a-4749-8737-9734ffff4b61")
 	)
 	(gr_rect
-		(start 15.588371 12.395349)
-		(end 16.890699 12.488373)
+		(start 12.129115 12.786047)
+		(end 13.236094 12.865117)
 		(stroke
 			(width 0)
 			(type default)
@@ -10988,8 +11679,8 @@
 		(uuid "fc3cb47d-7fa0-4ee8-80f2-052f873549a7")
 	)
 	(gr_rect
-		(start 27.588371 14.348837)
-		(end 29.076744 14.441860)
+		(start 22.329115 14.446511)
+		(end 23.594232 14.525581)
 		(stroke
 			(width 0)
 			(type default)
@@ -10999,8 +11690,8 @@
 		(uuid "fc7496e7-e570-4f31-9eee-597128a5ee8f")
 	)
 	(gr_rect
-		(start 16.983721 9.697675)
-		(end 17.820931 9.790698)
+		(start 13.315163 10.493024)
+		(end 14.026791 10.572093)
 		(stroke
 			(width 0)
 			(type default)
@@ -11010,8 +11701,8 @@
 		(uuid "fcae48fb-346c-40a9-b47a-b93e3ceb3054")
 	)
 	(gr_rect
-		(start 34.658138 17.418604)
-		(end 36.518602 17.511629)
+		(start 28.338417 17.055813)
+		(end 29.919812 17.134885)
 		(stroke
 			(width 0)
 			(type default)
@@ -11021,8 +11712,8 @@
 		(uuid "fcb77e1a-b276-466f-9d41-988415171b0e")
 	)
 	(gr_rect
-		(start 35.495347 9.790698)
-		(end 36.611627 11.558139)
+		(start 29.050045 10.572093)
+		(end 29.998883 12.074418)
 		(stroke
 			(width 0)
 			(type default)
@@ -11032,8 +11723,8 @@
 		(uuid "fd6cbd48-2a00-4722-93d5-3a4dd8c98c61")
 	)
 	(gr_rect
-		(start 24.890698 14.255815)
-		(end 26.565116 14.720931)
+		(start 20.036093 14.367443)
+		(end 21.459349 14.762791)
 		(stroke
 			(width 0)
 			(type default)
@@ -11043,8 +11734,8 @@
 		(uuid "fd8494a7-0d60-4dab-9690-30782b72bb60")
 	)
 	(gr_rect
-		(start 25.913952 17.325581)
-		(end 26.751162 17.511629)
+		(start 20.905859 16.976744)
+		(end 21.617488 17.134885)
 		(stroke
 			(width 0)
 			(type default)
@@ -11054,8 +11745,8 @@
 		(uuid "fef667d8-f560-43b3-990f-a53b123cabd1")
 	)
 	(gr_rect
-		(start 34.565115 19.279070)
-		(end 34.658138 19.372093)
+		(start 28.259348 18.637209)
+		(end 28.338417 18.716279)
 		(stroke
 			(width 0)
 			(type default)
@@ -11065,8 +11756,8 @@
 		(uuid "ff1eda29-225b-4235-8967-a149fc70e5f9")
 	)
 	(gr_rect
-		(start 20.704651 10.441862)
-		(end 23.867441 10.534884)
+		(start 16.477953 11.125583)
+		(end 19.166325 11.204651)
 		(stroke
 			(width 0)
 			(type default)
@@ -11076,8 +11767,8 @@
 		(uuid "ff5870c8-74ee-47b8-a3ff-c36f334579e7")
 	)
 	(gr_rect
-		(start 33.076742 11.372094)
-		(end 35.309301 11.465116)
+		(start 26.994231 11.916280)
+		(end 28.891906 11.995349)
 		(stroke
 			(width 0)
 			(type default)
@@ -11087,8 +11778,8 @@
 		(uuid "ffc25986-98ad-4543-80bf-e163322e72ab")
 	)
 	(gr_rect
-		(start 23.123254 11.744187)
-		(end 24.239534 12.116280)
+		(start 18.533766 12.232559)
+		(end 19.482604 12.548838)
 		(stroke
 			(width 0)
 			(type default)
@@ -11137,6 +11828,95 @@
 		(layer "Edge.Cuts")
 		(uuid "a57aa486-5bde-4879-b5ca-f41e1e168c20")
 	)
+	(gr_text "${PB_VERSION}"
+		(at 22 37.7 0)
+		(layer "F.SilkS")
+		(uuid "89395320-3418-49e7-affb-b5dedea5cec8")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify right)
+		)
+	)
+	(gr_text "GND"
+		(at 94.1 3.22 90)
+		(layer "F.SilkS")
+		(uuid "a94b612c-619f-470b-9aa2-c02af76aad12")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "5V IN"
+		(at 94.1 8.3 90)
+		(layer "F.SilkS")
+		(uuid "348bc2c8-2d75-421d-bcc0-63bd537316ae")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "DIN"
+		(at 94.1 14.51 90)
+		(layer "F.SilkS")
+		(uuid "a133615f-7761-4048-afdf-59afc0506682")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 94.1 19.59 90)
+		(layer "F.SilkS")
+		(uuid "9cce08b8-85ae-4801-bff9-c197b5df1782")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "5V OUT"
+		(at 94.1 24.67 90)
+		(layer "F.SilkS")
+		(uuid "0951ec99-bed6-43fc-9992-22d9415c8347")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 94.1 30.87 90)
+		(layer "F.SilkS")
+		(uuid "44ca4c9f-e302-4a41-a382-6ade55af2f18")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "5V OUT"
+		(at 94.1 35.95 90)
+		(layer "F.SilkS")
+		(uuid "2da3e45e-dbc5-4739-8394-304fa0f38013")
+		(effects
+			(font
+				(size 0.9 0.9)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "github.com/colinmakerofthings/PixelBrain32"
 		(at 36.5 37.7 0)
 		(layer "F.SilkS")
@@ -11149,7 +11929,7 @@
 		)
 	)
 	(gr_text "F1 7.5A MAX"
-		(at 67.8 33.9 0)
+		(at 64.45 33.9 0)
 		(layer "F.SilkS")
 		(uuid "027847a3-fadb-47ae-8031-63451469a296")
 		(effects
@@ -11157,10 +11937,11 @@
 				(size 0.8 0.8)
 				(thickness 0.12)
 			)
+			(justify left)
 		)
 	)
 	(gr_text "F4 4A MAX"
-		(at 67.8 37.65 0)
+		(at 64.45 37.65 0)
 		(layer "F.SilkS")
 		(uuid "07371a83-2ee2-47ab-ad03-6c795a534f47")
 		(effects
@@ -11168,6 +11949,7 @@
 				(size 0.8 0.8)
 				(thickness 0.12)
 			)
+			(justify left)
 		)
 	)
 	(gr_text "C3"
@@ -11196,17 +11978,6 @@
 		(at 41 31.3 0)
 		(layer "F.SilkS")
 		(uuid "38d7d32a-7baa-482a-8b59-f729f8e75d56")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
-	(gr_text "J2 LED"
-		(at 94 19.59 90)
-		(layer "F.SilkS")
-		(uuid "3d48bf43-34d9-45d8-9d30-3af1d6ebca68")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -11248,7 +12019,7 @@
 		)
 	)
 	(gr_text "F2 1A MAX"
-		(at 67.8 35.15 0)
+		(at 64.45 35.15 0)
 		(layer "F.SilkS")
 		(uuid "77477d63-13ae-4192-a6cf-d35ad038d2f3")
 		(effects
@@ -11256,10 +12027,11 @@
 				(size 0.8 0.8)
 				(thickness 0.12)
 			)
+			(justify left)
 		)
 	)
 	(gr_text "F3 4A MAX"
-		(at 67.8 36.4 0)
+		(at 64.45 36.4 0)
 		(layer "F.SilkS")
 		(uuid "792f5972-b624-46d3-9597-e2b9ff166546")
 		(effects
@@ -11267,17 +12039,7 @@
 				(size 0.8 0.8)
 				(thickness 0.12)
 			)
-		)
-	)
-	(gr_text "J3 END"
-		(at 94 33.409999 90)
-		(layer "F.SilkS")
-		(uuid "940c6bb9-f85c-4da0-aa9d-4939dd340142")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
+			(justify left)
 		)
 	)
 	(gr_text "C1"
@@ -11368,17 +12130,6 @@
 			)
 		)
 	)
-	(gr_text "J1 5V IN"
-		(at 94 5.76 90)
-		(layer "F.SilkS")
-		(uuid "e9018703-dc8b-42f4-9b94-05c1241a8736")
-		(effects
-			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
-			)
-		)
-	)
 	(gr_text "SW1"
 		(at 9.6 33.549999 90)
 		(layer "F.SilkS")
@@ -11391,7 +12142,7 @@
 		)
 	)
 	(gr_text "NO USB WHEN\nEXT 5V ON"
-		(at 34.9 33.2 0)
+		(at 34.9 31.2 0)
 		(layer "F.SilkS")
 		(uuid "f46ae624-00d0-4ce4-9623-65c78edf1195")
 		(effects
@@ -11410,6 +12161,18 @@
 				(size 0.8 0.8)
 				(thickness 0.12)
 			)
+		)
+	)
+	(gr_text "EXT SW"
+		(at 34.8 34.7 0)
+		(layer "F.SilkS")
+		(uuid "5df7bf6d-2086-42e1-a0f5-251d3d2c40b0")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify left)
 		)
 	)
 	(segment
@@ -12116,6 +12879,30 @@
 		(net 11)
 		(uuid "c094f83b-d9fa-4ff8-9734-ad331480967f")
 	)
+	(segment
+		(start 30 34.7)
+		(end 23.5 34.7)
+		(width 0.4)
+		(layer "F.Cu")
+		(net 8)
+		(uuid "7ca4c22f-f62c-4490-a4a1-912c0a8e5f0e")
+	)
+	(segment
+		(start 23.5 34.7)
+		(end 22.2 33.4)
+		(width 0.4)
+		(layer "F.Cu")
+		(net 8)
+		(uuid "e3591fcf-fd35-4eb0-a966-2d05f0b4eb2b")
+	)
+	(segment
+		(start 22.2 33.4)
+		(end 22.2 31.3)
+		(width 0.4)
+		(layer "F.Cu")
+		(net 8)
+		(uuid "ef289f4c-b33e-4da7-b75a-3156512e8dec")
+	)
 	(zone
 		(net 0)
 		(net_name "")
@@ -12372,58 +13159,85 @@
 				(xy 19.312292 36.312518) (xy 19.437708 36.24011) (xy 19.54011 36.137708) (xy 19.612518 36.012292)
 				(xy 19.63873 35.914466) (xy 20.280821 36.556558) (xy 20.280822 36.556557) (xy 20.29738 36.533769)
 				(xy 20.297384 36.533762) (xy 20.397432 36.33741) (xy 20.465526 36.127835) (xy 20.5 35.910181) (xy 20.5 35.689818)
-				(xy 20.465526 35.472162) (xy 20.453582 35.4354) (xy 42.888861 35.4354) (xy 43.039362 35.512085)
-				(xy 43.218997 35.570451) (xy 43.405553 35.6) (xy 43.594447 35.6) (xy 43.781001 35.570452) (xy 43.960637 35.512084)
-				(xy 44.111137 35.4354) (xy 43.500001 34.824264) (xy 43.5 34.824264) (xy 42.888861 35.4354) (xy 20.453582 35.4354)
-				(xy 20.452059 35.430712) (xy 20.397432 35.262589) (xy 20.297386 35.066239) (xy 20.280821 35.043441)
+				(xy 20.465526 35.472164) (xy 20.397432 35.262589) (xy 20.297386 35.066239) (xy 20.280821 35.043441)
 				(xy 19.63873 35.685532) (xy 19.612518 35.587708) (xy 19.54011 35.462292) (xy 19.437708 35.35989)
 				(xy 19.312292 35.287482) (xy 19.214467 35.261269) (xy 19.856558 34.619178) (xy 19.856557 34.619177)
-				(xy 19.833759 34.602612) (xy 19.63741 34.502567) (xy 19.427835 34.434473) (xy 19.356401 34.423159)
-				(xy 19.210181 34.4) (xy 18.989819 34.4) (xy 18.772164 34.434473) (xy 18.562589 34.502567) (xy 18.366237 34.602614)
-				(xy 18.343441 34.619176) (xy 18.343441 34.619177) (xy 18.985533 35.261269) (xy 18.887708 35.287482)
-				(xy 18.762292 35.35989) (xy 18.65989 35.462292) (xy 18.587482 35.587708) (xy 18.561269 35.685533)
-				(xy 17.919177 35.043441) (xy 17.919176 35.043441) (xy 17.902614 35.066237) (xy 17.802567 35.262589)
-				(xy 17.734473 35.472164) (xy 17.7 35.689818) (xy 14 35.689818) (xy 13.965526 35.472164) (xy 13.897432 35.262589)
-				(xy 13.797386 35.066239) (xy 13.780821 35.043441) (xy 13.13873 35.685532) (xy 13.112518 35.587708)
-				(xy 13.04011 35.462292) (xy 12.937708 35.35989) (xy 12.812292 35.287482) (xy 12.714466 35.261269)
-				(xy 13.356558 34.619177) (xy 13.333759 34.602612) (xy 13.13741 34.502567) (xy 12.927835 34.434473)
-				(xy 12.710181 34.4) (xy 12.489819 34.4) (xy 12.272164 34.434473) (xy 12.062589 34.502567) (xy 11.866236 34.602615)
-				(xy 11.696885 34.725656) (xy 11.631079 34.749136) (xy 11.563025 34.733311) (xy 11.51433 34.683205)
-				(xy 11.5 34.625338) (xy 11.5 34.305552) (xy 42.3 34.305552) (xy 42.3 34.494447) (xy 42.329548 34.681002)
-				(xy 42.387914 34.860637) (xy 42.464598 35.011136) (xy 43.075736 34.4) (xy 43.023075 34.347339) (xy 43.1 34.347339)
-				(xy 43.1 34.452661) (xy 43.127259 34.554394) (xy 43.17992 34.645606) (xy 43.254394 34.72008) (xy 43.345606 34.772741)
-				(xy 43.447339 34.8) (xy 43.552661 34.8) (xy 43.654394 34.772741) (xy 43.745606 34.72008) (xy 43.82008 34.645606)
-				(xy 43.872741 34.554394) (xy 43.9 34.452661) (xy 43.9 34.399999) (xy 43.924264 34.399999) (xy 43.924264 34.4)
-				(xy 44.5354 35.011137) (xy 44.612084 34.860637) (xy 44.670452 34.681001) (xy 44.7 34.494447) (xy 44.7 34.305552)
-				(xy 44.670451 34.118997) (xy 44.612085 33.939362) (xy 44.5354 33.788861) (xy 43.924264 34.399999)
+				(xy 19.833759 34.602612) (xy 19.63741 34.502567) (xy 19.427835 34.434473) (xy 19.210181 34.4) (xy 18.989819 34.4)
+				(xy 18.772164 34.434473) (xy 18.562589 34.502567) (xy 18.366237 34.602614) (xy 18.343441 34.619176)
+				(xy 18.343441 34.619177) (xy 18.985533 35.261269) (xy 18.887708 35.287482) (xy 18.762292 35.35989)
+				(xy 18.65989 35.462292) (xy 18.587482 35.587708) (xy 18.561269 35.685533) (xy 17.919177 35.043441)
+				(xy 17.919176 35.043441) (xy 17.902614 35.066237) (xy 17.802567 35.262589) (xy 17.734473 35.472164)
+				(xy 17.7 35.689818) (xy 14 35.689818) (xy 13.965526 35.472164) (xy 13.897432 35.262589) (xy 13.797386 35.066239)
+				(xy 13.780821 35.043441) (xy 13.13873 35.685532) (xy 13.112518 35.587708) (xy 13.04011 35.462292)
+				(xy 12.937708 35.35989) (xy 12.812292 35.287482) (xy 12.714466 35.261269) (xy 13.356558 34.619177)
+				(xy 13.333759 34.602612) (xy 13.13741 34.502567) (xy 12.927835 34.434473) (xy 12.710181 34.4) (xy 12.489819 34.4)
+				(xy 12.272164 34.434473) (xy 12.062589 34.502567) (xy 11.866236 34.602615) (xy 11.696885 34.725656)
+				(xy 11.631079 34.749136) (xy 11.563025 34.733311) (xy 11.51433 34.683205) (xy 11.5 34.625338) (xy 11.5 33.805131)
+				(xy 28.8495 33.805131) (xy 28.8495 35.594856) (xy 28.849502 35.594882) (xy 28.852413 35.619987)
+				(xy 28.852415 35.619991) (xy 28.897793 35.722764) (xy 28.897794 35.722765) (xy 28.977235 35.802206)
+				(xy 29.080009 35.847585) (xy 29.105135 35.8505) (xy 30.894864 35.850499) (xy 30.894879 35.850497)
+				(xy 30.894882 35.850497) (xy 30.919987 35.847586) (xy 30.919988 35.847585) (xy 30.919991 35.847585)
+				(xy 31.022765 35.802206) (xy 31.102206 35.722765) (xy 31.147585 35.619991) (xy 31.1505 35.594865)
+				(xy 31.150499 35.242806) (xy 31.170183 35.17577) (xy 31.222987 35.130015) (xy 31.292146 35.120071)
+				(xy 31.355701 35.149096) (xy 31.384984 35.186515) (xy 31.467422 35.348312) (xy 31.467423 35.348312)
+				(xy 32.042094 34.773641) (xy 32.074075 34.892993) (xy 32.139901 35.007007) (xy 32.232993 35.100099)
+				(xy 32.347007 35.165925) (xy 32.466358 35.197905) (xy 31.891686 35.772576) (xy 32.060161 35.858417)
+				(xy 32.247294 35.919221) (xy 32.441618 35.95) (xy 32.638382 35.95) (xy 32.832705 35.919221) (xy 33.019835 35.858418)
+				(xy 33.188311 35.772575) (xy 32.851137 35.4354) (xy 42.888861 35.4354) (xy 43.039362 35.512085)
+				(xy 43.218997 35.570451) (xy 43.405553 35.6) (xy 43.594447 35.6) (xy 43.781001 35.570452) (xy 43.960637 35.512084)
+				(xy 44.111137 35.4354) (xy 43.500001 34.824264) (xy 43.5 34.824264) (xy 42.888861 35.4354) (xy 32.851137 35.4354)
+				(xy 32.613642 35.197905) (xy 32.732993 35.165925) (xy 32.847007 35.100099) (xy 32.940099 35.007007)
+				(xy 33.005925 34.892993) (xy 33.037905 34.773641) (xy 33.612575 35.348311) (xy 33.618798 35.3361)
+				(xy 33.698418 35.179835) (xy 33.759221 34.992705) (xy 33.79 34.798382) (xy 33.79 34.601617) (xy 33.759221 34.407294)
+				(xy 33.759221 34.407293) (xy 33.737033 34.339004) (xy 33.726164 34.305552) (xy 42.3 34.305552) (xy 42.3 34.494447)
+				(xy 42.329548 34.681002) (xy 42.387914 34.860637) (xy 42.464598 35.011136) (xy 43.075736 34.4) (xy 43.023075 34.347339)
+				(xy 43.1 34.347339) (xy 43.1 34.452661) (xy 43.127259 34.554394) (xy 43.17992 34.645606) (xy 43.254394 34.72008)
+				(xy 43.345606 34.772741) (xy 43.447339 34.8) (xy 43.552661 34.8) (xy 43.654394 34.772741) (xy 43.745606 34.72008)
+				(xy 43.82008 34.645606) (xy 43.872741 34.554394) (xy 43.9 34.452661) (xy 43.9 34.399999) (xy 43.924264 34.399999)
+				(xy 43.924264 34.4) (xy 44.5354 35.011137) (xy 44.612084 34.860637) (xy 44.670452 34.681001) (xy 44.7 34.494447)
+				(xy 44.7 34.305552) (xy 44.670451 34.118997) (xy 44.612085 33.939362) (xy 44.5354 33.788861) (xy 43.924264 34.399999)
 				(xy 43.9 34.399999) (xy 43.9 34.347339) (xy 43.872741 34.245606) (xy 43.82008 34.154394) (xy 43.745606 34.07992)
 				(xy 43.654394 34.027259) (xy 43.552661 34) (xy 43.447339 34) (xy 43.345606 34.027259) (xy 43.254394 34.07992)
 				(xy 43.17992 34.154394) (xy 43.127259 34.245606) (xy 43.1 34.347339) (xy 43.023075 34.347339) (xy 42.464598 33.788862)
-				(xy 42.387916 33.939359) (xy 42.387914 33.939362) (xy 42.329547 34.118997) (xy 42.3 34.305552) (xy 11.5 34.305552)
-				(xy 11.5 33.364598) (xy 42.888862 33.364598) (xy 43.5 33.975736) (xy 43.500001 33.975736) (xy 44.111136 33.364598)
-				(xy 43.960637 33.287914) (xy 43.781002 33.229548) (xy 43.594447 33.2) (xy 43.405553 33.2) (xy 43.218997 33.229547)
-				(xy 43.039362 33.287914) (xy 43.039359 33.287916) (xy 42.888862 33.364598) (xy 11.5 33.364598) (xy 11.5 32.338547)
-				(xy 11.519685 32.271508) (xy 11.572489 32.225753) (xy 11.641647 32.215809) (xy 11.705203 32.244834)
-				(xy 11.711681 32.250866) (xy 11.752786 32.291971) (xy 11.898655 32.397949) (xy 11.91839 32.412287)
-				(xy 12.032543 32.470451) (xy 12.100776 32.505218) (xy 12.100778 32.505218) (xy 12.100781 32.50522)
-				(xy 12.205137 32.539127) (xy 12.295465 32.568477) (xy 12.396557 32.584488) (xy 12.497648 32.6005)
-				(xy 12.497649 32.6005) (xy 12.702351 32.6005) (xy 12.702352 32.6005) (xy 12.904534 32.568477) (xy 13.099219 32.50522)
-				(xy 13.28161 32.412287) (xy 13.408811 32.319871) (xy 13.447213 32.291971) (xy 13.447215 32.291968)
-				(xy 13.447219 32.291966) (xy 13.591966 32.147219) (xy 13.591968 32.147215) (xy 13.591971 32.147213)
-				(xy 13.6645 32.047384) (xy 13.712287 31.98161) (xy 13.80522 31.799219) (xy 13.868477 31.604534)
-				(xy 13.9005 31.402352) (xy 13.9005 31.197648) (xy 17.7995 31.197648) (xy 17.7995 31.402351) (xy 17.831522 31.604534)
-				(xy 17.894781 31.799223) (xy 17.987715 31.981613) (xy 18.108028 32.147213) (xy 18.252786 32.291971)
-				(xy 18.398655 32.397949) (xy 18.41839 32.412287) (xy 18.532543 32.470451) (xy 18.600776 32.505218)
-				(xy 18.600778 32.505218) (xy 18.600781 32.50522) (xy 18.705137 32.539127) (xy 18.795465 32.568477)
-				(xy 18.896557 32.584488) (xy 18.997648 32.6005) (xy 18.997649 32.6005) (xy 19.202351 32.6005) (xy 19.202352 32.6005)
-				(xy 19.404534 32.568477) (xy 19.599219 32.50522) (xy 19.78161 32.412287) (xy 19.908811 32.319871)
-				(xy 19.947213 32.291971) (xy 19.947215 32.291968) (xy 19.947219 32.291966) (xy 20.091966 32.147219)
-				(xy 20.091968 32.147215) (xy 20.091971 32.147213) (xy 20.1645 32.047384) (xy 20.212287 31.98161)
-				(xy 20.30522 31.799219) (xy 20.368477 31.604534) (xy 20.4005 31.402352) (xy 20.4005 31.213389) (xy 21.0995 31.213389)
-				(xy 21.0995 31.386611) (xy 21.100741 31.394447) (xy 21.120626 31.52) (xy 21.126598 31.557701) (xy 21.180127 31.722445)
-				(xy 21.258768 31.876788) (xy 21.360586 32.016928) (xy 21.483072 32.139414) (xy 21.623212 32.241232)
-				(xy 21.777555 32.319873) (xy 21.942299 32.373402) (xy 22.113389 32.4005) (xy 22.11339 32.4005) (xy 22.28661 32.4005)
-				(xy 22.286611 32.4005) (xy 22.457701 32.373402) (xy 22.574658 32.3354) (xy 26.588861 32.3354) (xy 26.739362 32.412085)
+				(xy 42.387916 33.939359) (xy 42.387914 33.939362) (xy 42.329547 34.118997) (xy 42.3 34.305552) (xy 33.726164 34.305552)
+				(xy 33.698417 34.220159) (xy 33.612576 34.051687) (xy 33.612576 34.051686) (xy 33.037905 34.626357)
+				(xy 33.005925 34.507007) (xy 32.940099 34.392993) (xy 32.847007 34.299901) (xy 32.732993 34.234075)
+				(xy 32.613642 34.202094) (xy 33.188312 33.627423) (xy 33.188312 33.627422) (xy 33.01984 33.541583)
+				(xy 33.01983 33.541579) (xy 32.970448 33.525534) (xy 32.970447 33.525534) (xy 32.832703 33.480778)
+				(xy 32.638382 33.45) (xy 32.441618 33.45) (xy 32.247294 33.480778) (xy 32.060169 33.541579) (xy 32.060159 33.541583)
+				(xy 31.891686 33.627422) (xy 32.466358 34.202094) (xy 32.347007 34.234075) (xy 32.232993 34.299901)
+				(xy 32.139901 34.392993) (xy 32.074075 34.507007) (xy 32.042094 34.626358) (xy 31.467422 34.051686)
+				(xy 31.384984 34.213485) (xy 31.33701 34.264281) (xy 31.269189 34.281077) (xy 31.203054 34.25854)
+				(xy 31.159602 34.203825) (xy 31.150499 34.157191) (xy 31.150499 33.805143) (xy 31.150499 33.805136)
+				(xy 31.148612 33.788861) (xy 31.147586 33.780013) (xy 31.147585 33.780011) (xy 31.147585 33.780009)
+				(xy 31.102206 33.677235) (xy 31.022765 33.597794) (xy 31.022763 33.597793) (xy 30.919992 33.552415)
+				(xy 30.894865 33.5495) (xy 29.105143 33.5495) (xy 29.105117 33.549502) (xy 29.080012 33.552413)
+				(xy 29.080008 33.552415) (xy 28.977235 33.597793) (xy 28.897794 33.677234) (xy 28.852415 33.780006)
+				(xy 28.852415 33.780008) (xy 28.8495 33.805131) (xy 11.5 33.805131) (xy 11.5 33.364598) (xy 42.888862 33.364598)
+				(xy 43.5 33.975736) (xy 43.500001 33.975736) (xy 44.111136 33.364598) (xy 43.960637 33.287914) (xy 43.781002 33.229548)
+				(xy 43.594447 33.2) (xy 43.405553 33.2) (xy 43.218997 33.229547) (xy 43.039362 33.287914) (xy 43.039359 33.287916)
+				(xy 42.888862 33.364598) (xy 11.5 33.364598) (xy 11.5 32.338547) (xy 11.519685 32.271508) (xy 11.572489 32.225753)
+				(xy 11.641647 32.215809) (xy 11.705203 32.244834) (xy 11.711681 32.250866) (xy 11.752786 32.291971)
+				(xy 11.898655 32.397949) (xy 11.91839 32.412287) (xy 12.032543 32.470451) (xy 12.100776 32.505218)
+				(xy 12.100778 32.505218) (xy 12.100781 32.50522) (xy 12.205137 32.539127) (xy 12.295465 32.568477)
+				(xy 12.396557 32.584488) (xy 12.497648 32.6005) (xy 12.497649 32.6005) (xy 12.702351 32.6005) (xy 12.702352 32.6005)
+				(xy 12.904534 32.568477) (xy 13.099219 32.50522) (xy 13.28161 32.412287) (xy 13.408811 32.319871)
+				(xy 13.447213 32.291971) (xy 13.447215 32.291968) (xy 13.447219 32.291966) (xy 13.591966 32.147219)
+				(xy 13.591968 32.147215) (xy 13.591971 32.147213) (xy 13.6645 32.047384) (xy 13.712287 31.98161)
+				(xy 13.80522 31.799219) (xy 13.868477 31.604534) (xy 13.9005 31.402352) (xy 13.9005 31.197648) (xy 17.7995 31.197648)
+				(xy 17.7995 31.402351) (xy 17.831522 31.604534) (xy 17.894781 31.799223) (xy 17.987715 31.981613)
+				(xy 18.108028 32.147213) (xy 18.252786 32.291971) (xy 18.398655 32.397949) (xy 18.41839 32.412287)
+				(xy 18.532543 32.470451) (xy 18.600776 32.505218) (xy 18.600778 32.505218) (xy 18.600781 32.50522)
+				(xy 18.705137 32.539127) (xy 18.795465 32.568477) (xy 18.896557 32.584488) (xy 18.997648 32.6005)
+				(xy 18.997649 32.6005) (xy 19.202351 32.6005) (xy 19.202352 32.6005) (xy 19.404534 32.568477) (xy 19.599219 32.50522)
+				(xy 19.78161 32.412287) (xy 19.908811 32.319871) (xy 19.947213 32.291971) (xy 19.947215 32.291968)
+				(xy 19.947219 32.291966) (xy 20.091966 32.147219) (xy 20.091968 32.147215) (xy 20.091971 32.147213)
+				(xy 20.1645 32.047384) (xy 20.212287 31.98161) (xy 20.30522 31.799219) (xy 20.368477 31.604534)
+				(xy 20.4005 31.402352) (xy 20.4005 31.213389) (xy 21.0995 31.213389) (xy 21.0995 31.386611) (xy 21.100741 31.394447)
+				(xy 21.120626 31.52) (xy 21.126598 31.557701) (xy 21.180127 31.722445) (xy 21.258768 31.876788)
+				(xy 21.360586 32.016928) (xy 21.483072 32.139414) (xy 21.623212 32.241232) (xy 21.777555 32.319873)
+				(xy 21.942299 32.373402) (xy 22.113389 32.4005) (xy 22.11339 32.4005) (xy 22.28661 32.4005) (xy 22.286611 32.4005)
+				(xy 22.457701 32.373402) (xy 22.574658 32.3354) (xy 26.588861 32.3354) (xy 26.739362 32.412085)
 				(xy 26.918997 32.470451) (xy 27.105553 32.5) (xy 27.294447 32.5) (xy 27.481001 32.470452) (xy 27.660637 32.412084)
 				(xy 27.811137 32.3354) (xy 27.200001 31.724264) (xy 27.2 31.724264) (xy 26.588861 32.3354) (xy 22.574658 32.3354)
 				(xy 22.622445 32.319873) (xy 22.776788 32.241232) (xy 22.916928 32.139414) (xy 23.039414 32.016928)
@@ -12761,77 +13575,78 @@
 				(xy 86.168438 34.360122) (xy 86.027656 34.415639) (xy 85.907077 34.507077) (xy 85.815639 34.627656)
 				(xy 85.760122 34.768438) (xy 85.754188 34.817853) (xy 85.7495 34.856898) (xy 75.847628 34.856898)
 				(xy 75.818838 34.638211) (xy 75.756054 34.4039) (xy 75.663224 34.179788) (xy 75.541936 33.969711)
-				(xy 75.394265 33.777262) (xy 75.39426 33.777256) (xy 75.222743 33.605739) (xy 75.222736 33.605733)
-				(xy 75.030293 33.458067) (xy 75.030292 33.458066) (xy 75.030289 33.458064) (xy 74.820212 33.336776)
-				(xy 74.795638 33.326597) (xy 74.596104 33.243947) (xy 74.432093 33.2) (xy 74.361789 33.181162) (xy 74.361788 33.181161)
-				(xy 74.361785 33.181161) (xy 74.121289 33.1495) (xy 74.121288 33.1495) (xy 73.878712 33.1495) (xy 73.878711 33.1495)
-				(xy 73.638214 33.181161) (xy 73.403895 33.243947) (xy 73.179794 33.336773) (xy 73.179785 33.336777)
-				(xy 72.969706 33.458067) (xy 72.777263 33.605733) (xy 72.777256 33.605739) (xy 72.605739 33.777256)
-				(xy 72.605733 33.777263) (xy 72.458067 33.969706) (xy 72.458064 33.96971) (xy 72.458064 33.969711)
-				(xy 72.453537 33.977552) (xy 72.336777 34.179785) (xy 72.336773 34.179794) (xy 72.243947 34.403895)
-				(xy 72.181161 34.638214) (xy 72.1495 34.878711) (xy 52.111204 34.878711) (xy 52.139873 34.822445)
-				(xy 52.193402 34.657701) (xy 52.2205 34.486611) (xy 52.2205 34.313389) (xy 52.193402 34.142299)
-				(xy 52.139873 33.977555) (xy 52.061232 33.823212) (xy 51.959414 33.683072) (xy 51.836928 33.560586)
-				(xy 51.696788 33.458768) (xy 51.545399 33.381632) (xy 51.542447 33.380128) (xy 51.542446 33.380127)
-				(xy 51.542445 33.380127) (xy 51.377701 33.326598) (xy 51.377699 33.326597) (xy 51.377698 33.326597)
-				(xy 51.246271 33.305781) (xy 51.206611 33.2995) (xy 51.033389 33.2995) (xy 51.001192 33.304599)
-				(xy 50.862301 33.326597) (xy 50.697553 33.380127) (xy 50.696588 33.380527) (xy 50.696191 33.380569)
-				(xy 50.692922 33.381632) (xy 50.692698 33.380944) (xy 50.627118 33.387993) (xy 50.56464 33.356715)
-				(xy 50.561459 33.353645) (xy 50.036819 32.829005) (xy 50.003334 32.767682) (xy 50.0005 32.741324)
-				(xy 50.0005 32.013055) (xy 50.020185 31.946016) (xy 50.072989 31.900261) (xy 50.142147 31.890317)
-				(xy 50.205703 31.919342) (xy 50.224817 31.940169) (xy 50.280586 32.016928) (xy 50.403072 32.139414)
-				(xy 50.543212 32.241232) (xy 50.697555 32.319873) (xy 50.862299 32.373402) (xy 51.033389 32.4005)
-				(xy 51.03339 32.4005) (xy 51.20661 32.4005) (xy 51.206611 32.4005) (xy 51.377701 32.373402) (xy 51.542445 32.319873)
-				(xy 51.696788 32.241232) (xy 51.836928 32.139414) (xy 51.959414 32.016928) (xy 52.061232 31.876788)
-				(xy 52.139873 31.722445) (xy 52.193402 31.557701) (xy 52.2205 31.386611) (xy 52.2205 31.213389)
-				(xy 52.199472 31.080625) (xy 52.208426 31.011334) (xy 52.234261 30.973551) (xy 53.670995 29.536819)
-				(xy 53.732318 29.503334) (xy 53.758676 29.5005) (xy 54.422574 29.5005) (xy 54.489613 29.520185)
-				(xy 54.535368 29.572989) (xy 54.546192 29.63423) (xy 54.543441 29.669177) (xy 55.226358 30.352094)
-				(xy 55.107007 30.384075) (xy 54.992993 30.449901) (xy 54.899901 30.542993) (xy 54.834075 30.657007)
-				(xy 54.802094 30.776358) (xy 54.119177 30.093441) (xy 54.119176 30.093441) (xy 54.102614 30.116237)
-				(xy 54.002567 30.312589) (xy 53.934473 30.522164) (xy 53.9 30.739818) (xy 53.9 30.960181) (xy 53.934473 31.177835)
-				(xy 54.002567 31.38741) (xy 54.102612 31.583759) (xy 54.119177 31.606557) (xy 54.119178 31.606558)
-				(xy 54.802094 30.923641) (xy 54.834075 31.042993) (xy 54.899901 31.157007) (xy 54.992993 31.250099)
-				(xy 55.107007 31.315925) (xy 55.226358 31.347905) (xy 54.543441 32.030821) (xy 54.543441 32.030822)
-				(xy 54.566239 32.047386) (xy 54.762589 32.147432) (xy 54.972164 32.215526) (xy 55.189819 32.25)
-				(xy 55.410181 32.25) (xy 55.627835 32.215526) (xy 55.83741 32.147432) (xy 56.033762 32.047384) (xy 56.033769 32.04738)
-				(xy 56.056557 32.030822) (xy 56.056558 32.030821) (xy 55.373641 31.347905) (xy 55.492993 31.315925)
-				(xy 55.607007 31.250099) (xy 55.700099 31.157007) (xy 55.765925 31.042993) (xy 55.797905 30.923641)
-				(xy 56.480821 31.606558) (xy 56.480822 31.606557) (xy 56.49738 31.583769) (xy 56.497384 31.583762)
-				(xy 56.597432 31.38741) (xy 56.665526 31.177835) (xy 56.7 30.960181) (xy 56.7 30.739818) (xy 56.665526 30.522164)
-				(xy 56.597432 30.312589) (xy 56.497386 30.116239) (xy 56.480821 30.093441) (xy 55.797905 30.776357)
-				(xy 55.765925 30.657007) (xy 55.700099 30.542993) (xy 55.607007 30.449901) (xy 55.492993 30.384075)
-				(xy 55.373642 30.352094) (xy 55.668838 30.056898) (xy 58.9995 30.056898) (xy 58.9995 31.643102)
-				(xy 59.003059 31.672741) (xy 59.010122 31.731561) (xy 59.065639 31.872343) (xy 59.157077 31.992922)
-				(xy 59.277656 32.08436) (xy 59.277657 32.08436) (xy 59.277658 32.084361) (xy 59.418436 32.139877)
-				(xy 59.506898 32.1505) (xy 59.506903 32.1505) (xy 61.093097 32.1505) (xy 61.093102 32.1505) (xy 61.181564 32.139877)
-				(xy 61.322342 32.084361) (xy 61.442922 31.992922) (xy 61.534361 31.872342) (xy 61.589877 31.731564)
-				(xy 61.6005 31.643102) (xy 61.6005 30.056898) (xy 61.589877 29.968436) (xy 61.534361 29.827658)
-				(xy 61.53436 29.827657) (xy 61.53436 29.827656) (xy 61.442922 29.707077) (xy 61.322343 29.615639)
-				(xy 61.196193 29.565892) (xy 61.181564 29.560123) (xy 61.181563 29.560122) (xy 61.181561 29.560122)
-				(xy 61.135926 29.554642) (xy 61.093102 29.5495) (xy 59.506898 29.5495) (xy 59.467853 29.554188)
-				(xy 59.418438 29.560122) (xy 59.277656 29.615639) (xy 59.157077 29.707077) (xy 59.065639 29.827656)
-				(xy 59.010122 29.968438) (xy 59.004188 30.017853) (xy 58.9995 30.056898) (xy 55.668838 30.056898)
-				(xy 56.056558 29.669177) (xy 56.053808 29.634228) (xy 56.068173 29.565851) (xy 56.117224 29.516094)
-				(xy 56.177426 29.5005) (xy 57.31589 29.5005) (xy 57.315892 29.5005) (xy 57.443186 29.466392) (xy 57.557314 29.4005)
-				(xy 60.920995 26.036819) (xy 60.982318 26.003334) (xy 61.008676 26.0005) (xy 63.56589 26.0005) (xy 63.565892 26.0005)
-				(xy 63.693186 25.966392) (xy 63.807314 25.9005) (xy 65.420995 24.286819) (xy 65.482318 24.253334)
-				(xy 65.508676 24.2505) (xy 67.058965 24.2505) (xy 67.126004 24.270185) (xy 67.171759 24.322989)
-				(xy 67.181703 24.392147) (xy 67.152678 24.455703) (xy 67.0939 24.493477) (xy 67.091085 24.494267)
-				(xy 67.0879 24.495121) (xy 67.08544 24.49578) (xy 66.880713 24.580581) (xy 66.880703 24.580585)
-				(xy 66.688793 24.691384) (xy 66.512985 24.826286) (xy 66.512978 24.826292) (xy 66.356292 24.982978)
-				(xy 66.356286 24.982985) (xy 66.221384 25.158793) (xy 66.110585 25.350703) (xy 66.110581 25.350713)
-				(xy 66.02578 25.55544) (xy 65.968424 25.769495) (xy 65.939501 25.989189) (xy 65.9395 25.989205)
-				(xy 65.9395 26.210794) (xy 65.939501 26.21081) (xy 65.950126 26.291518) (xy 65.968425 26.430508)
-				(xy 65.998188 26.541583) (xy 66.02578 26.644559) (xy 66.110581 26.849286) (xy 66.110585 26.849296)
-				(xy 66.221384 27.041206) (xy 66.356286 27.217014) (xy 66.356292 27.217021) (xy 66.512978 27.373707)
-				(xy 66.512985 27.373713) (xy 66.688793 27.508615) (xy 66.880703 27.619414) (xy 66.880704 27.619414)
-				(xy 66.880707 27.619416) (xy 67.0401 27.685439) (xy 67.094503 27.72928) (xy 67.116568 27.795574)
-				(xy 67.099289 27.863273) (xy 67.048152 27.910884) (xy 67.0401 27.914561) (xy 66.880713 27.980581)
-				(xy 66.880703 27.980585) (xy 66.688793 28.091384) (xy 66.512985 28.226286) (xy 66.512978 28.226292)
-				(xy 66.356292 28.382978) (xy 66.356286 28.382985) (xy 66.221384 28.558793) (xy 66.110585 28.750703)
-				(xy 66.110581 28.750713) (xy 66.02578 28.95544) (xy 65.968424 29.169495) (xy 65.939501 29.389189)
-				(xy 65.9395 29.389205) (xy 65.9395 29.610794) (xy 65.939501 29.61081) (xy 65.968424 29.830504) (xy 66.02578 30.044559)
+				(xy 75.415659 33.805143) (xy 75.394266 33.777263) (xy 75.39426 33.777256) (xy 75.222743 33.605739)
+				(xy 75.222736 33.605733) (xy 75.030293 33.458067) (xy 75.030292 33.458066) (xy 75.030289 33.458064)
+				(xy 74.820212 33.336776) (xy 74.795638 33.326597) (xy 74.596104 33.243947) (xy 74.432093 33.2) (xy 74.361789 33.181162)
+				(xy 74.361788 33.181161) (xy 74.361785 33.181161) (xy 74.121289 33.1495) (xy 74.121288 33.1495)
+				(xy 73.878712 33.1495) (xy 73.878711 33.1495) (xy 73.638214 33.181161) (xy 73.403895 33.243947)
+				(xy 73.179794 33.336773) (xy 73.179785 33.336777) (xy 72.969706 33.458067) (xy 72.777263 33.605733)
+				(xy 72.777256 33.605739) (xy 72.605739 33.777256) (xy 72.605733 33.777263) (xy 72.458067 33.969706)
+				(xy 72.458064 33.96971) (xy 72.458064 33.969711) (xy 72.453537 33.977552) (xy 72.336777 34.179785)
+				(xy 72.336773 34.179794) (xy 72.243947 34.403895) (xy 72.181161 34.638214) (xy 72.1495 34.878711)
+				(xy 52.111204 34.878711) (xy 52.139873 34.822445) (xy 52.193402 34.657701) (xy 52.2205 34.486611)
+				(xy 52.2205 34.313389) (xy 52.193402 34.142299) (xy 52.139873 33.977555) (xy 52.061232 33.823212)
+				(xy 51.959414 33.683072) (xy 51.836928 33.560586) (xy 51.696788 33.458768) (xy 51.545399 33.381632)
+				(xy 51.542447 33.380128) (xy 51.542446 33.380127) (xy 51.542445 33.380127) (xy 51.377701 33.326598)
+				(xy 51.377699 33.326597) (xy 51.377698 33.326597) (xy 51.246271 33.305781) (xy 51.206611 33.2995)
+				(xy 51.033389 33.2995) (xy 51.001192 33.304599) (xy 50.862301 33.326597) (xy 50.697553 33.380127)
+				(xy 50.696588 33.380527) (xy 50.696191 33.380569) (xy 50.692922 33.381632) (xy 50.692698 33.380944)
+				(xy 50.627118 33.387993) (xy 50.56464 33.356715) (xy 50.561459 33.353645) (xy 50.036819 32.829005)
+				(xy 50.003334 32.767682) (xy 50.0005 32.741324) (xy 50.0005 32.013055) (xy 50.020185 31.946016)
+				(xy 50.072989 31.900261) (xy 50.142147 31.890317) (xy 50.205703 31.919342) (xy 50.224817 31.940169)
+				(xy 50.280586 32.016928) (xy 50.403072 32.139414) (xy 50.543212 32.241232) (xy 50.697555 32.319873)
+				(xy 50.862299 32.373402) (xy 51.033389 32.4005) (xy 51.03339 32.4005) (xy 51.20661 32.4005) (xy 51.206611 32.4005)
+				(xy 51.377701 32.373402) (xy 51.542445 32.319873) (xy 51.696788 32.241232) (xy 51.836928 32.139414)
+				(xy 51.959414 32.016928) (xy 52.061232 31.876788) (xy 52.139873 31.722445) (xy 52.193402 31.557701)
+				(xy 52.2205 31.386611) (xy 52.2205 31.213389) (xy 52.199472 31.080625) (xy 52.208426 31.011334)
+				(xy 52.234261 30.973551) (xy 53.670995 29.536819) (xy 53.732318 29.503334) (xy 53.758676 29.5005)
+				(xy 54.422574 29.5005) (xy 54.489613 29.520185) (xy 54.535368 29.572989) (xy 54.546192 29.63423)
+				(xy 54.543441 29.669177) (xy 55.226358 30.352094) (xy 55.107007 30.384075) (xy 54.992993 30.449901)
+				(xy 54.899901 30.542993) (xy 54.834075 30.657007) (xy 54.802094 30.776358) (xy 54.119177 30.093441)
+				(xy 54.119176 30.093441) (xy 54.102614 30.116237) (xy 54.002567 30.312589) (xy 53.934473 30.522164)
+				(xy 53.9 30.739818) (xy 53.9 30.960181) (xy 53.934473 31.177835) (xy 54.002567 31.38741) (xy 54.102612 31.583759)
+				(xy 54.119177 31.606557) (xy 54.119178 31.606558) (xy 54.802094 30.923641) (xy 54.834075 31.042993)
+				(xy 54.899901 31.157007) (xy 54.992993 31.250099) (xy 55.107007 31.315925) (xy 55.226358 31.347905)
+				(xy 54.543441 32.030821) (xy 54.543441 32.030822) (xy 54.566239 32.047386) (xy 54.762589 32.147432)
+				(xy 54.972164 32.215526) (xy 55.189819 32.25) (xy 55.410181 32.25) (xy 55.627835 32.215526) (xy 55.83741 32.147432)
+				(xy 56.033762 32.047384) (xy 56.033769 32.04738) (xy 56.056557 32.030822) (xy 56.056558 32.030821)
+				(xy 55.373641 31.347905) (xy 55.492993 31.315925) (xy 55.607007 31.250099) (xy 55.700099 31.157007)
+				(xy 55.765925 31.042993) (xy 55.797905 30.923641) (xy 56.480821 31.606558) (xy 56.480822 31.606557)
+				(xy 56.49738 31.583769) (xy 56.497384 31.583762) (xy 56.597432 31.38741) (xy 56.665526 31.177835)
+				(xy 56.7 30.960181) (xy 56.7 30.739818) (xy 56.665526 30.522164) (xy 56.597432 30.312589) (xy 56.497386 30.116239)
+				(xy 56.480821 30.093441) (xy 55.797905 30.776357) (xy 55.765925 30.657007) (xy 55.700099 30.542993)
+				(xy 55.607007 30.449901) (xy 55.492993 30.384075) (xy 55.373642 30.352094) (xy 55.668838 30.056898)
+				(xy 58.9995 30.056898) (xy 58.9995 31.643102) (xy 59.003059 31.672741) (xy 59.010122 31.731561)
+				(xy 59.065639 31.872343) (xy 59.157077 31.992922) (xy 59.277656 32.08436) (xy 59.277657 32.08436)
+				(xy 59.277658 32.084361) (xy 59.418436 32.139877) (xy 59.506898 32.1505) (xy 59.506903 32.1505)
+				(xy 61.093097 32.1505) (xy 61.093102 32.1505) (xy 61.181564 32.139877) (xy 61.322342 32.084361)
+				(xy 61.442922 31.992922) (xy 61.534361 31.872342) (xy 61.589877 31.731564) (xy 61.6005 31.643102)
+				(xy 61.6005 30.056898) (xy 61.589877 29.968436) (xy 61.534361 29.827658) (xy 61.53436 29.827657)
+				(xy 61.53436 29.827656) (xy 61.442922 29.707077) (xy 61.322343 29.615639) (xy 61.196193 29.565892)
+				(xy 61.181564 29.560123) (xy 61.181563 29.560122) (xy 61.181561 29.560122) (xy 61.135926 29.554642)
+				(xy 61.093102 29.5495) (xy 59.506898 29.5495) (xy 59.467853 29.554188) (xy 59.418438 29.560122)
+				(xy 59.277656 29.615639) (xy 59.157077 29.707077) (xy 59.065639 29.827656) (xy 59.010122 29.968438)
+				(xy 59.004188 30.017853) (xy 58.9995 30.056898) (xy 55.668838 30.056898) (xy 56.056558 29.669177)
+				(xy 56.053808 29.634228) (xy 56.068173 29.565851) (xy 56.117224 29.516094) (xy 56.177426 29.5005)
+				(xy 57.31589 29.5005) (xy 57.315892 29.5005) (xy 57.443186 29.466392) (xy 57.557314 29.4005) (xy 60.920995 26.036819)
+				(xy 60.982318 26.003334) (xy 61.008676 26.0005) (xy 63.56589 26.0005) (xy 63.565892 26.0005) (xy 63.693186 25.966392)
+				(xy 63.807314 25.9005) (xy 65.420995 24.286819) (xy 65.482318 24.253334) (xy 65.508676 24.2505)
+				(xy 67.058965 24.2505) (xy 67.126004 24.270185) (xy 67.171759 24.322989) (xy 67.181703 24.392147)
+				(xy 67.152678 24.455703) (xy 67.0939 24.493477) (xy 67.091085 24.494267) (xy 67.0879 24.495121)
+				(xy 67.08544 24.49578) (xy 66.880713 24.580581) (xy 66.880703 24.580585) (xy 66.688793 24.691384)
+				(xy 66.512985 24.826286) (xy 66.512978 24.826292) (xy 66.356292 24.982978) (xy 66.356286 24.982985)
+				(xy 66.221384 25.158793) (xy 66.110585 25.350703) (xy 66.110581 25.350713) (xy 66.02578 25.55544)
+				(xy 65.968424 25.769495) (xy 65.939501 25.989189) (xy 65.9395 25.989205) (xy 65.9395 26.210794)
+				(xy 65.939501 26.21081) (xy 65.950126 26.291518) (xy 65.968425 26.430508) (xy 65.998188 26.541583)
+				(xy 66.02578 26.644559) (xy 66.110581 26.849286) (xy 66.110585 26.849296) (xy 66.221384 27.041206)
+				(xy 66.356286 27.217014) (xy 66.356292 27.217021) (xy 66.512978 27.373707) (xy 66.512985 27.373713)
+				(xy 66.688793 27.508615) (xy 66.880703 27.619414) (xy 66.880704 27.619414) (xy 66.880707 27.619416)
+				(xy 67.0401 27.685439) (xy 67.094503 27.72928) (xy 67.116568 27.795574) (xy 67.099289 27.863273)
+				(xy 67.048152 27.910884) (xy 67.0401 27.914561) (xy 66.880713 27.980581) (xy 66.880703 27.980585)
+				(xy 66.688793 28.091384) (xy 66.512985 28.226286) (xy 66.512978 28.226292) (xy 66.356292 28.382978)
+				(xy 66.356286 28.382985) (xy 66.221384 28.558793) (xy 66.110585 28.750703) (xy 66.110581 28.750713)
+				(xy 66.02578 28.95544) (xy 65.968424 29.169495) (xy 65.939501 29.389189) (xy 65.9395 29.389205)
+				(xy 65.9395 29.610794) (xy 65.939501 29.61081) (xy 65.968424 29.830504) (xy 66.02578 30.044559)
 				(xy 66.110581 30.249286) (xy 66.110585 30.249296) (xy 66.221384 30.441206) (xy 66.356286 30.617014)
 				(xy 66.356292 30.617021) (xy 66.512978 30.773707) (xy 66.512985 30.773713) (xy 66.688793 30.908615)
 				(xy 66.880703 31.019414) (xy 66.880704 31.019414) (xy 66.880707 31.019416) (xy 67.085441 31.10422)
