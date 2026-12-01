@@ -211,6 +211,15 @@ OTA encryption is required. If the installed firmware does not already support e
 keeping the existing API key and OTA password during the intermediate update. That update may be sent in plaintext;
 use a trusted network. Alternatively, flash over USB with external power and the strip disconnected.
 
+## Contributing
+
+Changes to `main` require a pull request that is up to date and passes the Markdown and YAML checks. No reviewer
+approval is required. Force pushes and branch deletion are disabled; administrators can bypass these protections
+when necessary.
+
+The linked-issue requirement is tracked in [issue #26](https://github.com/colinmakerofthings/PixelBrain32/issues/26)
+and is not yet enforced.
+
 ## License
 
 See [LICENSE](LICENSE) for details.
