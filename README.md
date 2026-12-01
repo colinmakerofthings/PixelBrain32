@@ -84,10 +84,14 @@ to an enclosure, fit a 2-pin 2.54 mm header and connect a **normally open moment
 The design does not specify fixed fuse values. Choose standard automotive MINI blade fuses for each installation,
 but never above the board maximum for that position:
 
-For an estimate based on LED count and feed arrangement, run
+For an estimate based on LED count, feed arrangement and any known current or component limits, run
 [`tools/pixelbrain_power.py`](tools/pixelbrain_power.py), for example:
-`python tools/pixelbrain_power.py --leds 60 --feed single`. Treat its results as a starting point and verify the
-actual installation.
+`python tools/pixelbrain_power.py --leds 60 --feed single --per-led-current-ma 60 --idle-current-amps 0.3`.
+Use `--help` for total full-white current, F3 feed share and per-fuse component limits. The default assumes
+60 mA per LED at full white and zero idle current when unknown; a zero-idle assumption may underestimate the load.
+For unknown dual-feed sharing, the calculator sizes **each** branch for the entire strip load as an alternative
+case, while F1 counts the load once. Component limits not supplied remain unverified. Estimates are not electrical
+validation; check the actual installation.
 
 > [!TIP]
 > The calculator is optional; use the fuse guidance below to estimate manually, or ask GitHub Copilot to use the
@@ -100,20 +104,22 @@ actual installation.
 | F3 | Strip start feed (J2) | 4 A |
 | F4 | Strip end feed (J3) | 4 A |
 
-These maximums are the currents the draft's traces, terminals and ESP32 supply path were designed for.
+These are draft design targets for traces, terminals and the ESP32 supply path, not verified component ratings.
 
-1. **Estimate the strip current.** Allow 0.06 A per LED at full white (0.3 W per LED at 5 V for a typical LED strip).
-   For a rough estimate, scale that current by `led_brightness_limit` (for example, 80% means about 80% of the
-   full-white estimate). This setting uses ESPHome's firmware-side `color_correct` limit, so Home Assistant cannot
-   raise the output above it. The example defaults to `100%`, which does not reduce the load. Treat estimates as
-   approximate and verify actual current.
+1. **Estimate the strip current.** Prefer the actual strip's specified or measured full-white current, including
+   idle current; otherwise, 0.06 A per LED (0.3 W at 5 V) is a rough assumption. The calculator models reduced
+   brightness as idle current plus the remaining full-white current scaled by `led_brightness_limit`. Unknown idle
+   current is assumed to be zero, potentially underestimating load. The firmware uses ESPHome's `color_correct`
+   setting, but a brightness cap is not a measured current limiter. The example defaults to `100%`, which does not
+   reduce the load. Verify actual current.
 2. **Find the smallest suitable fuse.** A fuse should normally carry no more than about 75% of its rating
    continuously; check the fuse maker's derating for the ambient temperature. Divide the continuous current by 0.75
    and round up to the next standard MINI rating (1, 2, 3, 4, 5 or 7.5 A):
    - **F1:** the strip current plus about 0.5 A for the ESP32 and buffer.
    - **F3, start feed only:** the whole strip current. Leave J3 unconnected; F4 can be left empty.
-   - **F3 and F4, both ends fed:** start from half the strip current each. The split is rarely even, so measure
-     each feed at full brightness and move up a rating if either exceeds 75% of its fuse.
+   - **F3 and F4, both ends fed:** if the split is unknown, consider each feed carrying the full strip current.
+     If a split is supplied, it is only an estimate and can change with load; either feed may energise the strip
+     if the other fuse opens. Measure both feeds and check the fuse protection for these conditions.
    - **F2:** 1 A.
 3. **Check the upper limit.** Each fuse must not exceed its board maximum or the rating of the weakest wire,
    connector or strip copper it protects. If the smallest suitable fuse is above that limit, use heavier wiring,
@@ -121,7 +127,9 @@ These maximums are the currents the draft's traces, terminals and ESP32 supply p
 4. **Confirm by measurement.** Measure the current through each fuse at the highest brightness the firmware allows,
    and check that nothing runs hot.
 
-Starting points at full white with `led_brightness_limit: 100%` (no reduction):
+Illustrative starting points at full white with `led_brightness_limit: 100%` (no reduction). This table assumes
+60 mA per LED, zero idle current and an **even** dual-feed split; unlike the calculator's unknown-split default,
+the dual-feed column does not size each branch for the full strip current:
 
 | LEDs | Strip current | F1 | F3 and F4, both ends fed | F3, start feed only |
 | ------ | --------------- | ---- | -------------------------- | --------------------- |
@@ -131,9 +139,9 @@ Starting points at full white with `led_brightness_limit: 100%` (no reduction):
 | 85 | 5.1 A | 7.5 A | 4 A | Over 4 A: cap brightness at about 55% |
 | 90 | 5.4 A | Over 7.5 A: cap brightness at about 90% | 4 A | Over 4 A: cap brightness at about 55% |
 
-These are estimates, not approved values. A single feed can cause more voltage drop along a long strip; check the
-far end before relying on one feed for a long run. Use a second feed only when the strip length, load and measured
-voltage drop call for it.
+These are estimates, not approved values; the brightness figures also assume zero idle current. A single feed can
+cause more voltage drop along a long strip; check the far end before relying on one feed for a long run. Use a
+second feed only when the strip length, load and measured voltage drop call for it.
 
 ## Hardware files and assembly
 
