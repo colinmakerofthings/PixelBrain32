@@ -8,9 +8,9 @@ PixelBrain32 controls a single 5 V addressable LED strip using ESPHome and Home 
 - Power the controller and strip from one 5 V supply, with two separately fused strip power feeds.
 - Intended for WS2812E strips up to 3 m at 30 LEDs/m; the usable brightness depends on the load, wiring and fuses.
 
-![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
-
 ![3D rendering of the bare PixelBrain32 draft PCB without components](hardware/PixelBrain32-draft-preview.png)
+
+![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
 
 ## Getting started
 
@@ -31,8 +31,9 @@ After completing the hardware checks:
    [initial power checks](#power-and-safety) below before powering the assembled controller.
 5. Add the device through Home Assistant's ESPHome integration. Use the **LED Strip** light to control it.
 
-The LED timings in the example are tuned for WS2812E pixels; other pixel types may need different timings or colour
-order.
+> [!NOTE]
+> The LED timings in the example are tuned for WS2812E pixels; other pixel types may need different timings or
+> colour order.
 
 ## Connections
 
@@ -51,63 +52,45 @@ labelled on the board edge where the wire enters:
 | J3, LED end | 1 | 5V OUT | Strip far end 5 V |
 | J3, LED end | 2 | GND | Strip far end ground |
 
-Use the strip's data-direction arrows: J2 data goes to the first LED's **DIN**, not the far-end data output. Both
-power feeds must come from this same supply. Wire by the labels printed on the strip's pads, not by wire colour.
+### Power injection
 
-J3 does not have to connect to the physical end of the strip. To inject power partway along it, leave J2 at the
-strip input and connect J3's 5 V and GND to the corresponding pads at the injection point; leave the strip's
-power rails continuous. Keep the data connection at the strip's **DIN** and use the same supply for both feeds.
-For a uniformly loaded strip with short, similar-gauge feed wires, placing J3 roughly two-thirds of the way from
-J2 is a useful starting point. In that simplified estimate, F4 carries about two-thirds of the strip current.
-For 90 LEDs at the estimated 5.4 A full-white load, that is about 3.6 A—below F4's 4 A board maximum, but above
-the 3 A continuous planning target for a 4 A fuse. A 90% brightness cap still estimates about 3.2 A through F4;
-about 83% would bring that estimate to 3 A. These are rough estimates, not current limits or fuse requirements;
-check the fuse maker's time-current curve and derating. Measure the actual current through F3 and F4, because
-strip loading, copper and wire resistance can change the split. A midpoint injection would put roughly
-three-quarters of the load on F4 in the same estimate, so it is not suitable for 90 LEDs at full estimated load.
+J3 can provide a second power feed at the far end or partway along the same strip:
+
+1. Connect J2's 5 V, GND and data to the strip's input, with data connected to **DIN**.
+2. Connect J3's 5 V and GND to the matching pads at the chosen injection point. Keep the strip's power rails
+   continuous and use the same supply for both feeds.
+
+The feeds may carry different currents, especially when injecting partway along the strip. Measure both feeds at
+the highest permitted brightness and follow the [fuse guidance](#choosing-fuse-ratings) and
+[power and safety checks](#power-and-safety).
+
+### External switch
 
 J4, labelled **EXT SW**, is wired in parallel with SW1 (pin 1 to GPIO33, pin 2 to GND). To move the toggle button
 to an enclosure, fit a 2-pin 2.54 mm header and connect a **normally open momentary** panel switch to it with a
-2-pin Dupont lead; polarity does not matter. Do not use a latching switch, which would hold GPIO33 low. SW1 can
-stay fitted or be left off, and the existing ESPHome configuration works unchanged. Keep the lead short and away
-from the LED power wiring.
+2-pin Dupont lead; polarity does not matter.
 
 ### Power and safety
 
-- At the strip's advertised maximum of 0.3 W per LED, 90 LEDs can draw approximately **27 W / 5.4 A**, plus the
-  ESP32 and other losses. Actual current and the division between the two feeds vary. The strip manufacturer advises
-  against prolonged full-brightness mixed white; follow its thermal and mounting guidance.
-- A possible supply is the enclosed [PowerPax SW3100B](https://www.farnell.com/datasheets/3681049.pdf), rated
-  5 V / 10 A. It has a **4-pin DIN output**, not a barrel plug: obtain a compatible lead and connector rated for
-  the current and verify the manufacturer's pinout and polarity. Its specified overcurrent protection can be as high
-  as 180% of its rating; do not rely on it alone to protect downstream wiring.
-- Fuse ratings are chosen per installation; see [Choosing fuse ratings](#choosing-fuse-ratings). The current may not
-  split evenly between strip ends.
-- F1 cannot protect the supply cable upstream of the PCB. Fit appropriately rated overcurrent protection as close as
-  practicable to the supply's output connector, and size the whole cable and connector path for that protection.
-  Protection after the supply's molded lead cannot protect that lead; confirm its rating and built-in protection too.
-  For planning short copper power leads, 16 AWG is a starting point, not a substitute for checking the installation,
-  insulation, temperature, voltage drop, connector ratings and fuse behavior. Verify or upgrade the strip's factory
-  leads and connectors; do not assume they can carry the full load.
-- Both ends can feed the same strip. If one LED fuse opens, the other end can still energize it; parallel fault paths
-  and thin strip traces are not automatically protected by the LED feed fuses. Disconnect power before servicing.
-- There is **no reverse-polarity protection**. Check J1 polarity and the electrolytic capacitor's polarity before
-  connecting power. Do not connect mains voltage to the PCB.
-- **Never connect USB and the external 5 V supply at the same time.** For USB programming, disconnect the external
-  supply and all strip connections first. D1 reduces backfeeding toward the LED rail; it is not a power-source
-  interlock and does not make simultaneous USB/external operation safe. The buffer is unpowered during USB-only use,
-  so no strip output is expected; use the specified TI SN74AHCT125N rather than assuming any 125-family substitute
-  has the same unpowered-input behavior.
-
-After review, use a current-limited bench supply for initial tests. With the ESP32 and strip disconnected, check for
-shorts and verify connector and diode polarity. Then check the ESP32 supply, buffered signal and both fused outputs
-before attaching a strip. Validate voltage drop, fuse current sharing and temperatures with the actual installation;
-stop if anything overheats or behaves unexpectedly.
+- **Power supply:** regulated 5 V DC, rated for the LEDs' full load plus about 20% headroom. A typical LED strip
+  draws up to 0.3 W per LED at full white.
+- **Wiring:** size leads and connectors for the fused current, and protect the supply lead if it is not already.
+- **Polarity:** there is **no reverse-polarity protection**. Check J1 polarity before connecting power.
+- **USB:** never connect USB and the external 5 V supply at the same time.
+- **Servicing:** disconnect power before working on the wiring.
 
 ### Choosing fuse ratings
 
 The design does not specify fixed fuse values. Choose standard automotive MINI blade fuses for each installation,
 but never above the board maximum for that position:
+
+For an estimate based on LED count and feed arrangement, run
+[`tools/pixelbrain_power.py`](tools/pixelbrain_power.py), for example:
+`python tools/pixelbrain_power.py --leds 60 --feed single`. Treat its results as a starting point and verify the
+actual installation.
+
+> [!TIP]
+> The calculator is optional; use the fuse guidance below if you prefer to work through the estimate manually.
 
 | Fuse | Protects | Board maximum |
 | ------ | ---------- | --------------- |
@@ -116,10 +99,9 @@ but never above the board maximum for that position:
 | F3 | Strip start feed (J2) | 4 A |
 | F4 | Strip end feed (J3) | 4 A |
 
-These maximums are the currents the draft's traces, terminals and ESP32 supply path were laid out around. They are
-not a certified rating; do not fit a larger fuse without reviewing the PCB, J1–J3 and the wiring.
+These maximums are the currents the draft's traces, terminals and ESP32 supply path were laid out around.
 
-1. **Estimate the strip current.** Allow 0.06 A per LED at full white (the strip's advertised 0.3 W per LED at 5 V).
+1. **Estimate the strip current.** Allow 0.06 A per LED at full white (0.3 W per LED at 5 V for a typical LED strip).
    For a rough estimate, scale that current by `led_brightness_limit` (for example, 80% means about 80% of the
    full-white estimate). This setting uses ESPHome's firmware-side `color_correct` limit, so Home Assistant cannot
    raise the output above it. The example defaults to `100%`, which does not reduce the load. Treat estimates as
@@ -196,7 +178,10 @@ filled in automatically:
 - Run manually to print the 7-character commit hash and upload the files as a workflow artifact, without publishing
   a release.
 
-A manual KiCad export uses the project variable `PB_VERSION`, which defaults to `dev`.
+> [!NOTE]
+> A manual KiCad export uses the project variable `PB_VERSION`, which defaults to `dev`. Set it to the desired board
+> version before exporting a release board.
+
 Firmware uses separate `fw-v*` tags; see [RELEASING.md](RELEASING.md) for both release checklists.
 **Local fabrication-file check complete:** the development Gerber ZIP was compared with a fresh export from the
 current PCB; all 10 filenames and all non-timestamp content match. The ZIP contains separate PTH and NPTH drill
