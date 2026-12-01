@@ -217,8 +217,9 @@ Changes to `main` require a pull request that is up to date and passes the Markd
 approval is required. Force pushes and branch deletion are disabled; administrators can bypass these protections
 when necessary.
 
-The linked-issue requirement is tracked in [issue #26](https://github.com/colinmakerofthings/PixelBrain32/issues/26)
-and is not yet enforced.
+Include a GitHub closing reference such as `Fixes #123` in the pull request description to link the issue. GitHub
+closes the linked issue when the pull request is merged. A sidebar-only link or plain mention does not satisfy the
+linked-issue check.
 
 ## License
 
