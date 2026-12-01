@@ -8,12 +8,7 @@ PixelBrain32 controls a single 5 V addressable LED strip using ESPHome and Home 
 - Power the controller and strip from one 5 V supply, with two separately fused strip power feeds.
 - Intended for WS2812E strips up to 3 m at 30 LEDs/m; the usable brightness depends on the load, wiring and fuses.
 
-**Hardware status: draft.** This is not a fabrication-ready or safety-certified design. Do not order or energize
-the board until the [hardware checks](#hardware-files-and-assembly) are complete.
-
 ![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
-
-![Bird's-eye view of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-birds-eye.png)
 
 ![3D rendering of the bare PixelBrain32 draft PCB without components](hardware/PixelBrain32-draft-preview.png)
 
@@ -176,27 +171,6 @@ The [KiCad 9 project](hardware/PixelBrain32.kicad_pro), [schematic](hardware/Pix
 <details>
 <summary>Parts, checks before fabrication, and ordering files</summary>
 
-### Critical checks before fabrication
-
-The ESP32 fit and pinout, mounting/antenna clearances, and physical fit of the selected components have been checked.
-Repeat those checks if you change the ESP32 model or substitute components.
-
-1. The selected terminal blocks were checked for physical fit. Their listing specifies 5 mm pitch and 8 A; the PCB
-   uses 5.08 mm pitch and 1.3 mm drills. Verify current suitability for the installation. J1's listed 8 A leaves
-   little margin above the 7.5 A maximum input fuse; verify temperature rise, wiring and fuse time-current behavior,
-   or select a suitable higher-rated connector.
-2. **Power-path desk review complete; physical validation remains open.** KiCad ERC, DRC and schematic parity pass.
-   The reviewed layout has short 2.8 mm necks at the input and fuse bus, 4 mm input traces, a 5 mm main fuse bus,
-   3 mm LED branches, and a back-layer ground pour. These dimensions assume at least 1 oz copper; trace widths and
-   passing KiCad checks do not establish ampacity or temperature rise. J1's listed 8 A rating is close to F1's
-   7.5 A board maximum. At 90 LEDs, the estimated full-white strip load is 5.4 A, plus about 0.5 A for the
-   controller; use an appropriate brightness limit and verify the actual load. The two strip feeds can share
-   unevenly, and either feed can keep the strip energized if the other fuse opens. F1 does not protect the supply
-   lead before the board. See [Power and safety](#power-and-safety) and [Choosing fuse ratings](#choosing-fuse-ratings).
-3. Before treating the power design as validated, measure ESP32 VIN and the 3.3 V rail under Wi-Fi load and at the
-   lowest expected supply voltage, and check actual current sharing and temperatures with the intended installation.
-   D1's voltage drop reduces regulator headroom.
-
 ### Components
 
 Physical fit and ESP32 pinout have been checked for the selected hardware. Electrical ratings and suitability for
@@ -227,10 +201,12 @@ After the hardware checks, use the [fabrication workflow](.github/workflows/fabr
 schematic parity and export Gerber files with separate plated and non-plated drill files. The board version is
 filled in automatically:
 
-- Push a `v*` tag (for example `v1.0`) to print that version and attach a Gerber zip to the matching GitHub Release.
-- Run manually to print the 7-character commit hash and upload the files as a workflow artifact.
+- Push a hardware tag such as `hw-v1.0.0` to print `HW 1.0.0` and create a GitHub Release with a Gerber ZIP.
+- Run manually to print the 7-character commit hash and upload the files as a workflow artifact, without publishing
+  a release.
 
 A manual KiCad export uses the project variable `PB_VERSION`, which defaults to `dev`.
+Firmware uses separate `fw-v*` tags; see [RELEASING.md](RELEASING.md) for both release checklists.
 **Local fabrication-file check complete:** the development Gerber ZIP was compared with a fresh export from the
 current PCB; all 10 filenames and all non-timestamp content match. The ZIP contains separate PTH and NPTH drill
 files; its job file specifies a 95.25 x 39.25 mm, 1.6 mm, two-layer board with leaded HASL. The KiCad top and

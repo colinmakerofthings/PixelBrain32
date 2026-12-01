@@ -3,7 +3,7 @@ name: Fabrication
 "on":
   push:
     tags:
-      - "v*"
+      - "hw-v*"
   workflow_dispatch:
 
 permissions:
@@ -28,14 +28,20 @@ jobs:
         id: version
         shell: bash
         run: |
-          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             version="$GITHUB_REF_NAME"
+            if [[ ! "$version" =~ ^hw-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+              echo "Invalid hardware tag: expected hw-vX.Y.Z" >&2
+              exit 1
+            fi
+            label="HW ${version#hw-v}"
           else
             version="${GITHUB_SHA::7}"
+            label="$version"
           fi
-          echo "PB_VERSION=$version" >> "$GITHUB_ENV"
+          echo "PB_VERSION=$label" >> "$GITHUB_ENV"
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Board version label: $version"
+          echo "Board version label: $label"
 
       - name: Check schematic and board
         shell: bash
@@ -69,7 +75,7 @@ jobs:
   release:
     name: Release
     needs: gerbers
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/hw-v')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -86,8 +92,4 @@ jobs:
         run: |
           zip_file="PixelBrain32-gerbers-$VERSION.zip"
           (cd fab && zip -r "../$zip_file" .)
-          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$VERSION" "$zip_file" --clobber --repo "$GITHUB_REPOSITORY"
-          else
-            gh release create "$VERSION" "$zip_file" --verify-tag --generate-notes --repo "$GITHUB_REPOSITORY"
-          fi
+          gh release create "$VERSION" "$zip_file" --verify-tag --generate-notes --repo "$GITHUB_REPOSITORY"
