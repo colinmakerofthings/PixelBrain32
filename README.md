@@ -16,53 +16,43 @@ PixelBrain32 controls a single 5 V addressable LED strip using ESPHome and Home 
 
 After completing the hardware checks:
 
-1. Mount the board on standoffs **before** plugging in the ESP32; one mounting screw sits beneath it.
-   Use nylon screws and standoffs at H3 and H4 near the antenna. See the [fit-check models](hardware/enclosure/README.md)
-   and [1:1 paper template](hardware/enclosure/PixelBrain32-1to1-print.pdf) to check placement.
-2. Use ESPHome 2026.11.0 or later. Copy [pixelbrain32.yaml](pixelbrain32.yaml) into ESPHome and supply the Wi-Fi,
-   fallback access-point and API encryption secrets it references. OTA updates use the same API encryption key.
-   Set `num_leds` to the actual count; the example defaults to 60. Set `led_brightness_limit` to the maximum
-   brightness allowed by the firmware; it defaults to `100%` (no reduction). Keep GPIO16 for LED data, GPIO33 for
-   the button and GPIO32 for the status LED. Set `status_led_enabled: "false"` to disable the onboard LED.
+1. Mount the board on standoffs in its case **before** plugging in the ESP32; one mounting screw sits beneath it.
+   Use nylon screws and standoffs at H3 and H4 near the antenna.
+2. In ESPHome 2026.11.0 or later:
+   - Copy [pixelbrain32.yaml](pixelbrain32.yaml) into ESPHome and supply the Wi-Fi, fallback access-point and API
+     encryption secrets it references. OTA updates use the same API encryption key.
+   - Set `num_leds` to the actual count; the example defaults to 60.
+   - Set `led_brightness_limit` to the maximum brightness allowed by the firmware; it defaults to `100%`
+     (no reduction).
+   - Optionally, set `status_led_enabled: "false"` to disable the onboard LED.
 3. Flash the ESP32 over USB with the **external supply and all strip connections disconnected**.
    Disconnect USB before connecting the strip and external power.
 4. Follow the [connections](#connections), [fuse guidance](#choosing-fuse-ratings) and
    [initial power checks](#power-and-safety) below before powering the assembled controller.
-5. Add the device through Home Assistant's ESPHome integration. Use the **LED Strip** light to control it;
-   the physical button toggles it on and off. The lights stay off after a restart until switched on. The status LED
-   lights after ESPHome boots; it is not a power-present indicator and remains off while firmware is not running.
+5. Add the device through Home Assistant's ESPHome integration. Use the **LED Strip** light to control it.
 
-The RMT data timings in the example are for WS2812E pixels. Check the exact strip's datasheet and test it, especially
-when using a different pixel type.
-
-The fallback hotspot remains available if Wi-Fi fails, but its browser recovery portal is disabled to prevent
-unencrypted firmware uploads. To recover over the hotspot, first compile the updated configuration, connect the
-computer to the hotspot and run `esphome upload pixelbrain32.yaml --device 192.168.4.1` with the existing API key.
-Alternatively, reflash by USB.
-
-**Updating an existing device:** OTA encryption is now required. If the installed firmware does not already offer
-encrypted OTA, follow [ESPHome's migration steps](https://esphome.io/components/ota/esphome/#enabling-encryption-on-an-existing-device),
-keeping the existing API key and OTA password during the intermediate update. That update may be sent in plaintext;
-use a trusted network. Alternatively, flash over USB with external power and the strip disconnected.
+The LED timings in the example are tuned for WS2812E pixels; other pixel types may need different timings or colour
+order.
 
 ## Connections
 
-The usual arrangement powers **both ends of one strip**, not two independently controlled strips. Each screw
-is labelled on the board edge where the wire enters:
+For short or low-current strips, connect the power and data at J2 only; leave J3 unconnected and F4 empty. For
+longer or higher-current strips, J3 can provide a second power feed at the far end or partway along the same strip
+to help reduce voltage drop. It is not a connection for a second independently controlled strip. Each screw is
+labelled on the board edge where the wire enters:
 
-| Terminal | Pin | Board label | Connection | Typical strip wire |
-| ---------- | --- | ------------- | ------------ | -------------------- |
-| J1, power input | 1 | 5V IN | Regulated 5 V DC positive | — |
-| J1, power input | 2 | GND | Supply ground | — |
-| J2, LED start | 1 | 5V OUT | Strip input end 5 V | Red |
-| J2, LED start | 2 | GND | Strip input end ground | White or black |
-| J2, LED start | 3 | DIN | Strip data in | Green |
-| J3, LED end | 1 | 5V OUT | Strip far end 5 V | Red |
-| J3, LED end | 2 | GND | Strip far end ground | White or black |
+| Terminal | Pin | Board label | Connection |
+| ---------- | --- | ------------- | ------------ |
+| J1, power input | 1 | 5V IN | Regulated 5 V DC positive |
+| J1, power input | 2 | GND | Supply ground |
+| J2, LED start | 1 | 5V OUT | Strip input end 5 V |
+| J2, LED start | 2 | GND | Strip input end ground |
+| J2, LED start | 3 | DIN | Strip data in |
+| J3, LED end | 1 | 5V OUT | Strip far end 5 V |
+| J3, LED end | 2 | GND | Strip far end ground |
 
 Use the strip's data-direction arrows: J2 data goes to the first LED's **DIN**, not the far-end data output. Both
-power feeds must come from this same supply. Wire colors vary between strips; check the labels printed on the
-strip's pads rather than relying on wire colors.
+power feeds must come from this same supply. Wire by the labels printed on the strip's pads, not by wire colour.
 
 J3 does not have to connect to the physical end of the strip. To inject power partway along it, leave J2 at the
 strip input and connect J3's 5 V and GND to the corresponding pads at the injection point; leave the strip's
@@ -138,9 +128,9 @@ not a certified rating; do not fit a larger fuse without reviewing the PCB, J1�
    continuously; check the fuse maker's derating for the ambient temperature. Divide the continuous current by 0.75
    and round up to the next standard MINI rating (1, 2, 3, 4, 5 or 7.5 A):
    - **F1:** the strip current plus about 0.5 A for the ESP32 and buffer.
+   - **F3, start feed only:** the whole strip current. Leave J3 unconnected; F4 can be left empty.
    - **F3 and F4, both ends fed:** start from half the strip current each. The split is rarely even, so measure
      each feed at full brightness and move up a rating if either exceeds 75% of its fuse.
-   - **F3, start feed only:** the whole strip current. Leave J3 unconnected; F4 can be left empty.
    - **F2:** 1 A.
 3. **Check the upper limit.** Each fuse must not exceed its board maximum or the rating of the weakest wire,
    connector or strip copper it protects. If the smallest suitable fuse is above that limit, use heavier wiring,
@@ -158,8 +148,9 @@ Starting points at full white with `led_brightness_limit: 100%` (no reduction):
 | 85 | 5.1 A | 7.5 A | 4 A | Over 4 A: cap brightness at about 55% |
 | 90 | 5.4 A | Over 7.5 A: cap brightness at about 90% | 4 A | Over 4 A: cap brightness at about 55% |
 
-These are estimates, not approved values. A single feed also has more voltage drop along the strip; check the far
-end before relying on one feed for a long run.
+These are estimates, not approved values. A single feed can cause more voltage drop along a long strip; check the
+far end before relying on one feed for a long run. Use a second feed only when the strip length, load and measured
+voltage drop call for it.
 
 ## Hardware files and assembly
 
@@ -217,6 +208,22 @@ illustration; leaded HASL pads will appear silver.
 
 </details>
 <!-- markdownlint-enable MD033 -->
+
+## Troubleshooting
+
+### Wi-Fi recovery
+
+If Wi-Fi fails, the fallback hotspot remains available, but its browser recovery portal is disabled to prevent
+unencrypted firmware uploads. To recover over the hotspot, compile the updated configuration, connect the computer
+to the hotspot and run `esphome upload pixelbrain32.yaml --device 192.168.4.1` with the existing API key.
+Alternatively, reflash by USB.
+
+### Updating an existing device
+
+OTA encryption is required. If the installed firmware does not already support encrypted OTA, follow
+[ESPHome's migration steps](https://esphome.io/components/ota/esphome/#enabling-encryption-on-an-existing-device),
+keeping the existing API key and OTA password during the intermediate update. That update may be sent in plaintext;
+use a trusted network. Alternatively, flash over USB with external power and the strip disconnected.
 
 ## License
 
