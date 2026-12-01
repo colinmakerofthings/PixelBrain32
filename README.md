@@ -3,8 +3,7 @@
 PixelBrain32 controls a single 5 V addressable LED strip using ESPHome and Home Assistant.
 
 - Control on/off, brightness and colour from Home Assistant.
-- Toggle the lights with the onboard button or an optional case-mounted momentary button.
-- An onboard status LED indicates that ESPHome has booted; it can be disabled in the YAML configuration.
+- Set up with the included ESPHome configuration; adjust Wi-Fi, LED count and brightness limit.
 - Power the controller and strip from one 5 V supply, with two separately fused strip power feeds.
 - Intended for WS2812E strips up to 3 m at 30 LEDs/m; the usable brightness depends on the load, wiring and fuses.
 
@@ -16,7 +15,7 @@ PixelBrain32 controls a single 5 V addressable LED strip using ESPHome and Home 
 
 After completing the hardware checks:
 
-1. Mount the board on standoffs in its case **before** plugging in the ESP32; one mounting screw sits beneath it.
+1. Physically mount the board **before** plugging in the ESP32; one mounting screw sits beneath it.
    Use nylon screws and standoffs at H3 and H4 near the antenna.
 2. In ESPHome 2026.11.0 or later:
    - Copy [pixelbrain32.yaml](pixelbrain32.yaml) into ESPHome and supply the Wi-Fi, fallback access-point and API
@@ -29,7 +28,8 @@ After completing the hardware checks:
    Disconnect USB before connecting the strip and external power.
 4. Follow the [connections](#connections), [fuse guidance](#choosing-fuse-ratings) and
    [initial power checks](#power-and-safety) below before powering the assembled controller.
-5. Add the device through Home Assistant's ESPHome integration. Use the **LED Strip** light to control it.
+5. Once the ESP32 is online on Wi-Fi, add it to Home Assistant with the **ESPHome** integration. Control the strip
+   using its **LED Strip** light.
 
 > [!NOTE]
 > The LED timings in the example are tuned for WS2812E pixels; other pixel types may need different timings or
@@ -37,10 +37,8 @@ After completing the hardware checks:
 
 ## Connections
 
-For short or low-current strips, connect the power and data at J2 only; leave J3 unconnected and F4 empty. For
-longer or higher-current strips, J3 can provide a second power feed at the far end or partway along the same strip
-to help reduce voltage drop. It is not a connection for a second independently controlled strip. Each screw is
-labelled on the board edge where the wire enters:
+Use the terminal table to identify the supply and strip connections. Each screw is labelled on the board edge where
+the wire enters:
 
 | Terminal | Pin | Board label | Connection |
 | ---------- | --- | ------------- | ------------ |
@@ -54,27 +52,29 @@ labelled on the board edge where the wire enters:
 
 ### Power injection
 
-J3 can provide a second power feed at the far end or partway along the same strip:
+For short or low-current strips, connect power and data at J2 only; leave J3 unconnected and F4 empty. For longer or
+higher-current strips, J3 can provide an optional second power feed at the far end or partway along the same strip
+to help reduce voltage drop. It is not a connection for a second independently controlled strip.
 
 1. Connect J2's 5 V, GND and data to the strip's input, with data connected to **DIN**.
 2. Connect J3's 5 V and GND to the matching pads at the chosen injection point. Keep the strip's power rails
    continuous and use the same supply for both feeds.
 
-The feeds may carry different currents, especially when injecting partway along the strip. Measure both feeds at
-the highest permitted brightness and follow the [fuse guidance](#choosing-fuse-ratings) and
-[power and safety checks](#power-and-safety).
+> [!WARNING]
+> Current may not split evenly between J2 and J3. Check each feed against its fuse rating; see
+> [fuse guidance](#choosing-fuse-ratings).
 
 ### External switch
 
 J4, labelled **EXT SW**, is wired in parallel with SW1 (pin 1 to GPIO33, pin 2 to GND). To move the toggle button
 to an enclosure, fit a 2-pin 2.54 mm header and connect a **normally open momentary** panel switch to it with a
-2-pin Dupont lead; polarity does not matter.
+2-pin Dupont lead.
 
 ### Power and safety
 
 - **Power supply:** regulated 5 V DC, rated for the LEDs' full load plus about 20% headroom. A typical LED strip
   draws up to 0.3 W per LED at full white.
-- **Wiring:** size leads and connectors for the fused current, and protect the supply lead if it is not already.
+- **Wiring:** size leads and connectors for the fused current.
 - **Polarity:** there is **no reverse-polarity protection**. Check J1 polarity before connecting power.
 - **USB:** never connect USB and the external 5 V supply at the same time.
 - **Servicing:** disconnect power before working on the wiring.
@@ -90,7 +90,8 @@ For an estimate based on LED count and feed arrangement, run
 actual installation.
 
 > [!TIP]
-> The calculator is optional; use the fuse guidance below if you prefer to work through the estimate manually.
+> The calculator is optional; use the fuse guidance below to estimate manually, or ask GitHub Copilot to use the
+> PixelBrain32 installation planner skill.
 
 | Fuse | Protects | Board maximum |
 | ------ | ---------- | --------------- |
@@ -99,7 +100,7 @@ actual installation.
 | F3 | Strip start feed (J2) | 4 A |
 | F4 | Strip end feed (J3) | 4 A |
 
-These maximums are the currents the draft's traces, terminals and ESP32 supply path were laid out around.
+These maximums are the currents the draft's traces, terminals and ESP32 supply path were designed for.
 
 1. **Estimate the strip current.** Allow 0.06 A per LED at full white (0.3 W per LED at 5 V for a typical LED strip).
    For a rough estimate, scale that current by `led_brightness_limit` (for example, 80% means about 80% of the
