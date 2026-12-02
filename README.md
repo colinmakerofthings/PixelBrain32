@@ -7,7 +7,7 @@ PixelBrain32 controls a single 5 V addressable LED strip using ESPHome and Home 
 - Power the controller and strip from one 5 V supply, with two separately fused strip power feeds.
 - Intended for WS2812E strips up to 3 m at 30 LEDs/m; the usable brightness depends on the load, wiring and fuses.
 
-![3D rendering of the bare PixelBrain32 draft PCB without components](hardware/PixelBrain32-draft-preview.png)
+![3D rendering of the bare PixelBrain32 PCB without components, labelled HW 1.0.0](hardware/PixelBrain32-draft-preview.png)
 
 ![3D rendering of the populated PixelBrain32 draft PCB](hardware/PixelBrain32-3D-draft.png)
 
